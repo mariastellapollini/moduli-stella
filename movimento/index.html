@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il tuo movimento — Mariastella Pollini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ee;
+    --beige:#ead9c5;
+    --beige-soft:#f1e6d6;
+    --brown:#4a3527;
+    --brown-deep:#55402e;
+    --rule:#d9c6ac;
+    --green:#5c7a52;
+    --green-soft:#eaf0e6;
+    --max:720px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--cream);}
+  body{
+    font-family:'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--brown);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .topbar{display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:28px 24px 20px;}
+  .eyebrow{font-weight:700;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--brown);}
+  .mark{width:34px;height:34px;flex:none;}
+  .mark path{fill:none;stroke:var(--brown);stroke-width:5;}
+
+  .hero{background:var(--beige);padding:40px 24px 36px;}
+  .hero-inner{max-width:var(--max);margin:0 auto;}
+  .hero h1{font-size:clamp(24px,4vw,32px);font-weight:600;margin:0 0 14px;line-height:1.3;}
+  .hero p{font-size:16px;margin:0 0 10px;max-width:60ch;}
+
+  main{max-width:var(--max);margin:0 auto;padding:36px 24px 8px;}
+
+  .savebar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;justify-content:center;
+    background:var(--green-soft);color:var(--green);border-radius:10px;padding:10px 14px;margin-bottom:24px;
+    font-size:13.5px;font-weight:500;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .25s ease;pointer-events:none;}
+  .savebar.show{opacity:1;transform:translateY(0);}
+
+  .section{margin-bottom:38px;}
+  .section-title{font-weight:700;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--brown);
+    margin:0 0 18px;padding-bottom:8px;border-bottom:2px solid var(--rule);}
+  .text p{font-size:15px;margin:0 0 12px;}
+  .text ul{font-size:15px;margin:0 0 14px;padding-left:22px;}
+  .text li{margin-bottom:6px;}
+
+  .highlight{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px;}
+  .highlight .card{flex:1 1 220px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;}
+  .highlight .big{font-size:26px;font-weight:700;line-height:1.1;margin-bottom:6px;}
+  .highlight .card p{font-size:14px;margin:0;}
+  .plus{align-self:center;font-size:22px;font-weight:700;}
+
+  .quote{background:var(--brown-deep);color:#f6ecdf;border-radius:12px;padding:16px 20px;margin:4px 0 16px;font-size:15px;font-weight:500;}
+  .tip{background:#fff;border-left:4px solid var(--brown-deep);border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 14px;font-size:14.5px;}
+
+  .field{background:var(--beige-soft);border-radius:10px;padding:18px 20px;margin-bottom:14px;}
+  .field label, .field .label{display:block;font-weight:500;font-size:15px;margin-bottom:10px;}
+  .field .hint{font-weight:400;font-size:12.5px;color:#7a6754;margin-top:-6px;margin-bottom:10px;display:block;}
+  .field input[type="text"], .field textarea{width:100%;border:1px solid var(--rule);border-radius:8px;padding:11px 13px;
+    font-family:inherit;font-size:15px;color:var(--brown);background:#fff;}
+  .field textarea{min-height:70px;resize:vertical;}
+  .field input:focus, .field textarea:focus{outline:2px solid var(--brown-deep);outline-offset:1px;}
+  .field.step{background:#fff;border:2px solid var(--beige);}
+  .stepnum{display:inline-block;background:var(--brown-deep);color:#fbf5ea;border-radius:20px;font-size:12px;font-weight:600;padding:2px 10px;margin-bottom:8px;}
+
+  .checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;margin-bottom:8px;}
+  .checks input{margin-top:5px;accent-color:var(--brown-deep);width:17px;height:17px;flex:none;}
+
+  table.plan{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:10px;overflow:hidden;margin-bottom:8px;}
+  table.plan th{background:var(--beige);text-align:left;padding:10px 10px;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;}
+  table.plan td{padding:9px 10px;border-top:1px solid var(--beige-soft);vertical-align:top;}
+  table.plan td.tot{font-weight:700;white-space:nowrap;}
+  table.plan td.wk{font-weight:600;white-space:nowrap;}
+  .plan-input td{padding:6px;}
+  .plan-input input{width:100%;border:1px solid var(--rule);border-radius:7px;padding:8px 9px;font-family:inherit;font-size:14px;color:var(--brown);}
+
+  .bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin:8px 0 6px;padding:0 2px;}
+  .bars div{flex:1;background:var(--beige);border-radius:6px 6px 0 0;position:relative;}
+  .bars div span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;font-weight:600;}
+  .bars-lab{display:flex;gap:6px;font-size:11px;color:#7a6754;margin-bottom:16px;}
+  .bars-lab span{flex:1;text-align:center;}
+
+  .submit-row{text-align:center;margin:30px 0 10px;}
+  .submit-row .hint{display:block;font-size:12.5px;color:#7a6754;margin-top:10px;}
+  .signoff{text-align:center;font-size:16px;margin:30px 0 0;}
+  .signoff p{margin:2px 0;}
+  .signoff .firma{font-weight:600;}
+  button.submit{background:var(--brown-deep);color:#fbf5ea;border:none;border-radius:30px;font-family:inherit;font-weight:600;font-size:16px;padding:15px 42px;cursor:pointer;}
+  button.submit:hover{background:var(--brown);}
+
+  .thankyou{max-width:var(--max);margin:60px auto;padding:0 24px 60px;text-align:center;}
+  .thankyou h2{font-size:24px;margin-bottom:12px;}
+
+  .foot{display:flex;flex-wrap:wrap;margin-top:40px;}
+  .foot-left, .foot-right{flex:1 1 260px;padding:22px 24px;font-size:13px;}
+  .foot-left{background:var(--cream);color:var(--brown);}
+  .foot-right{background:var(--brown-deep);color:#f3e9db;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .foot-left p{margin:2px 0;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <span class="eyebrow">IL TUO MOVIMENTO</span>
+    <svg class="mark" viewBox="0 0 34 34"><path d="M4 4 H26 V26"/></svg>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Il tuo rapporto col movimento 🌿</h1>
+      <p>Qui trovi quanto movimento serve davvero per stare bene e, soprattutto, come arrivarci un passo alla volta, senza partire a bomba per poi mollare dopo due settimane.</p>
+      <p>Leggi con calma e scrivi le tue risposte negli spazi beige: si salva tutto da solo, puoi tornare quando vuoi e continuare da dove eri rimasta.</p>
+      <p>Quando hai finito premi il pulsante in fondo alla pagina: mi arriva tutto in un'unica email e ne parliamo insieme.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="savebar" id="savebar">✓ Salvato su questo telefono/computer</div>
+
+    <form id="mov-form" action="https://formsubmit.co/pollini-m@hotmail.com" method="POST">
+      <input type="hidden" name="_subject" id="subject-field" value="Il mio movimento" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value="https://mariastellapollini.github.io/moduli-stella/movimento/?inviato=1" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+      <div class="section">
+        <h2 class="section-title">I tuoi dati</h2>
+        <div class="field">
+          <label for="nome_cognome">Nome e cognome</label>
+          <input type="text" id="nome_cognome" name="nome_cognome" placeholder="es. Maria Rossi" />
+        </div>
+      </div>
+
+      <!-- 1. LINEE GUIDA -->
+      <div class="section">
+        <h2 class="section-title">1. Quanto movimento serve per stare bene</h2>
+        <div class="text">
+          <p>Partiamo da due parole che spesso usiamo come se fossero la stessa cosa.</p>
+          <ul>
+            <li><strong>Attività fisica</strong>: qualsiasi movimento del corpo. Camminare, pulire casa, portare fuori il cane, giocare coi bambini, curare l'orto.</li>
+            <li><strong>Esercizio fisico</strong>: movimento pianificato, strutturato e ripetuto nel tempo, fatto con l'intenzione di migliorare la forma fisica (una camminata a passo svelto programmata, un corso, una sessione coi pesi).</li>
+          </ul>
+          <p>Tutto conta come attività fisica. Per cambiare la composizione del corpo (meno grasso, più muscolo) però serve anche un po' di esercizio mirato.</p>
+          <p>Le linee guida dell'Organizzazione Mondiale della Sanità, per mantenere salute e forma, consigliano ogni settimana:</p>
+        </div>
+        <div class="highlight">
+          <div class="card"><div class="big">150-300 minuti</div><p>di attività cardiovascolare a intensità moderata (camminata a passo svelto, bici, nuoto)</p></div>
+          <div class="plus">+</div>
+          <div class="card"><div class="big">almeno 2 sessioni</div><p>di potenziamento muscolare che coinvolgano i principali gruppi muscolari</p></div>
+        </div>
+        <div class="text">
+          <p>Le due cose si sommano: la parte cardiovascolare aiuta a ridurre il grasso, il potenziamento aiuta a costruire muscolo.</p>
+          <p>Lo so, sembra tantissimo, e infatti quasi tutte ne facciamo meno. Respira: qui sotto vediamo come arrivarci con calma. Intanto una buona notizia: <strong>non esiste un minimo di minuti per sessione</strong>. Anche 10-15 minuti contano, e sono sempre meglio di zero.</p>
+          <p><strong>Il movimento di tutti i giorni</strong>, il più possibile: fare le scale invece dell'ascensore, parcheggiare un po' più lontano, scegliere la strada più lunga, andare a fare la spesa a piedi, una passeggiata col cane. Sono piccoli gesti che sommati fanno tanto.</p>
+        </div>
+        <div class="field">
+          <label for="mov_oggi">Oggi, in una settimana normale, quanto ti muovi?</label>
+          <span class="hint">Scrivi con parole tue: cosa fai, quante volte, per quanto tempo. Va benissimo anche "quasi niente".</span>
+          <textarea id="mov_oggi" name="movimento_oggi" placeholder="es. cammino 10 minuti per andare al lavoro, il resto della giornata sto seduta"></textarea>
+        </div>
+        <div class="field">
+          <label for="mov_quotidiano">Quale piccolo movimento di tutti i giorni potresti aggiungere da questa settimana?</label>
+          <textarea id="mov_quotidiano" name="movimento_quotidiano_da_aggiungere" placeholder="es. le scale in ufficio, la spesa a piedi il sabato"></textarea>
+        </div>
+      </div>
+
+      <!-- 2. RAPPORTO COL MOVIMENTO -->
+      <div class="section">
+        <h2 class="section-title">2. Il tuo rapporto col movimento</h2>
+        <div class="text">
+          <p>Prima di pensare ad allenarti, conviene guardare che rapporto hai col movimento. Per tante donne è sempre stato qualcosa da fare per forza, senza nessun piacere, e spesso senza nemmeno i risultati sperati.</p>
+          <p>Finché il rapporto è conflittuale, il movimento non dura abbastanza a lungo da dare risultati veri. Passare dal detestarlo al farlo quattro volte a settimana "perché si deve" non regge.</p>
+          <p>Da piccole muoversi era un gioco, legato al piacere. Crescendo si è legato al peso, alle regole, al senso del dovere e a volte alla vergogna (con un bel po' di abbonamenti in palestra mai usati).</p>
+          <p>Prenditi qualche minuto per queste domande. Non ci sono risposte giuste.</p>
+        </div>
+        <div class="field">
+          <label for="r1">Ti mette ansia pensare di fare movimento? Se sì, è per la fatica fisica o per come ti vedi/ti senti guardata?</label>
+          <textarea id="r1" name="rapporto_ansia"></textarea>
+        </div>
+        <div class="field">
+          <label for="r2">Senti di doverti muovere per "meritarti" il cibo, o per concederti di mangiare?</label>
+          <textarea id="r2" name="rapporto_meritarsi_cibo"></textarea>
+        </div>
+        <div class="field">
+          <label for="r3">Ti vergogni a fare movimento? Ti mette a disagio scegliere cosa indossare in palestra?</label>
+          <textarea id="r3" name="rapporto_vergogna"></textarea>
+        </div>
+        <div class="field">
+          <label for="r4">Per te il movimento è un dovere?</label>
+          <textarea id="r4" name="rapporto_dovere"></textarea>
+        </div>
+        <div class="field">
+          <label for="r5">Se il movimento non potesse cambiare il tuo corpo, che movimento faresti?</label>
+          <span class="hint">Qualche idea: padel, giocare col cane, tennis, pattinaggio, tessuti aerei, pole dance, balli di gruppo, yoga, pilates…</span>
+          <textarea id="r5" name="rapporto_se_non_cambiasse_il_corpo"></textarea>
+        </div>
+        <div class="field">
+          <label for="r6">Quante regole hai sul movimento? Scrivi quelle che ti vengono in mente.</label>
+          <span class="hint">es. "se non cammino almeno un'ora non serve", "devo andare almeno 3 volte a settimana", "lo yoga non conta"</span>
+          <textarea id="r6" name="rapporto_regole"></textarea>
+        </div>
+        <div class="tip">Un pensiero da lasciar andare: il movimento non ti dà il "permesso" di mangiare. Mangi perché hai fame, sia nei giorni in cui ti muovi sia in quelli in cui riposi.</div>
+      </div>
+
+      <!-- 3. OBIETTIVO DIMEZZATO -->
+      <div class="section">
+        <h2 class="section-title">3. In pratica: il tuo obiettivo</h2>
+        <div class="field step">
+          <span class="stepnum">Passo 1</span>
+          <label for="ob1">Pensa a un obiettivo di movimento che vorresti darti e scrivilo qui</label>
+          <span class="hint">Quanto a lungo e quante volte a settimana</span>
+          <textarea id="ob1" name="obiettivo_iniziale" placeholder="es. camminare 1 ora, 3 volte a settimana"></textarea>
+        </div>
+        <div class="field step">
+          <span class="stepnum">Passo 2</span>
+          <label for="ob2">Ok, ora dimezzalo</label>
+          <textarea id="ob2" name="obiettivo_dimezzato" placeholder="es. camminare 30 minuti, 1-2 volte a settimana"></textarea>
+        </div>
+        <div class="quote">Passo 3: non cercare di arrivare a quell'obiettivo.</div>
+        <div class="text">
+          <p>Se oggi parti da zero (a camminare non ci vai quasi mai, un peso non l'hai mai preso in mano) non devi partire a bomba. Passare da zero a cento è la ricetta perfetta per mollare.</p>
+          <p>All'inizio si va avanti a forza di volontà ed entusiasmo, e per un po' funziona. Poi la forza di volontà cala, salti una volta, poi una settimana, e molli tutto, a volte per anni.</p>
+          <p><strong>Datti obiettivi graduali.</strong> Se parti da zero, l'obiettivo iniziale può essere camminare <strong>15 minuti, una volta a settimana</strong>.</p>
+          <p>"Ma 15 minuti bastano?" No. "E allora posso farne di più?" No: prova a fare questi 15 minuti per le prossime <strong>4-8 settimane</strong>. Al massimo puoi allungare un po' la sessione (fino a 30 minuti). Solo quando l'abitudine è solida aggiungi un passo, per esempio 2 sessioni da 30 minuti.</p>
+        </div>
+        <div class="quote">Stai costruendo un'abitudine: concentrati sulla costanza.</div>
+        <div class="field">
+          <label for="ob3">Il tuo primo obiettivo piccolo (da tenere per 2 mesi)</label>
+          <textarea id="ob3" name="primo_obiettivo_piccolo" placeholder="es. 15 minuti di camminata il sabato mattina"></textarea>
+        </div>
+      </div>
+
+      <!-- 4. DA COSA PARTIRE -->
+      <div class="section">
+        <h2 class="section-title">4. Da cosa partire</h2>
+        <div class="text">
+          <p>Il risultato sul corpo dipende dalla costanza, e la costanza dipende da che rapporto hai col movimento e col cibo. Per questo si parte da qui.</p>
+        </div>
+
+        <div class="field">
+          <span class="stepnum">1</span>
+          <label for="p1">Dedica del tempo al movimento (invece di "ritagliarlo")</label>
+          <span class="hint">Organizza in anticipo una giornata comoda per te, con uno spazio pensato apposta per muoverti, non risicato ma piacevole. Quando e dove?</span>
+          <textarea id="p1" name="tempo_dedicato" placeholder="es. sabato alle 10, prima di fare la spesa"></textarea>
+        </div>
+        <div class="field">
+          <span class="stepnum">2</span>
+          <label for="p2">Fai una lista di attività che ti piacciono</label>
+          <span class="hint">es. ballare, trekking, giocare col cane, andare in bici, tennis</span>
+          <textarea id="p2" name="attivita_che_mi_piacciono"></textarea>
+        </div>
+        <div class="field">
+          <span class="stepnum">3</span>
+          <label for="p3">Fai una lista di quello che NON ti piace</label>
+          <span class="hint">Pensa a: da sola o in compagnia, al chiuso o all'aperto, alta o bassa intensità, gioco o non gioco, momento della giornata</span>
+          <textarea id="p3" name="cosa_non_mi_piace"></textarea>
+        </div>
+        <div class="field">
+          <span class="stepnum">4</span>
+          <label for="p4">Smonta le regole che hai in testa</label>
+          <span class="hint">Non è vero che se non vai almeno 2 volte non serve, che devi camminare almeno mezz'ora, che lo yoga non conta. Riprendi le tue regole della sezione 2: quale ti senti di lasciare andare?</span>
+          <textarea id="p4" name="regole_da_lasciare"></textarea>
+        </div>
+        <div class="field">
+          <span class="stepnum">5</span>
+          <span class="label">Riconosci i tuoi ostacoli</span>
+          <span class="hint">Spunta quelli in cui ti riconosci</span>
+          <div class="checks">
+            <label><input type="checkbox" name="ostacoli" value="Movimento come punizione (devo farlo per mangiare quel cibo, perché ieri mi sono riposata)"> Il movimento come punizione: "devo farlo per poter mangiare", "devo farlo perché ieri mi sono riposata"</label>
+            <label><input type="checkbox" name="ostacoli" value="Mentalità dieta (muovermi per compensare quello che mangio)"> Mentalità dieta: muovermi per compensare quello che ho mangiato</label>
+            <label><input type="checkbox" name="ostacoli" value="Paura di essere scoordinata o di stancarmi troppo"> Paura di essere scoordinata o di stancarmi troppo</label>
+            <label><input type="checkbox" name="ostacoli" value="Vergogna per i vestiti sportivi"> Vergogna per i vestiti sportivi</label>
+            <label><input type="checkbox" name="ostacoli" value="Ambienti pieni di specchi che mi mettono a disagio"> Ambienti pieni di specchi che mi mettono a disagio</label>
+          </div>
+          <textarea name="altri_ostacoli" placeholder="Altro? Scrivilo qui"></textarea>
+        </div>
+        <div class="field">
+          <span class="stepnum">6</span>
+          <label for="p6">Basta con la mentalità "fiammifero"</label>
+          <span class="hint">Gli obiettivi estremi ci accendono per qualche giorno e poi ci spengono. Se oggi non cammini nemmeno una volta a settimana, non partire con 3 ore da domani: scegli l'obiettivo più piccolo che ti viene in mente (per esempio 15 minuti una volta a settimana) e tienilo per 2 mesi. Qual è il tuo?</span>
+          <textarea id="p6" name="obiettivo_piu_piccolo"></textarea>
+        </div>
+        <div class="field">
+          <span class="stepnum">7</span>
+          <label for="p7">Usa quel tempo in base all'energia che hai</label>
+          <span class="hint">Certi giorni ti andrà di sfogarti in un corso, altri solo una passeggiata, altri un po' di stretching perché ti fa male il collo. Sii flessibile e chiediti cosa ti va in quel momento. Cosa potresti fare nei giorni "scarichi"?</span>
+          <textarea id="p7" name="giorni_poca_energia"></textarea>
+        </div>
+      </div>
+
+      <!-- 5. ESEMPIO STRUTTURA -->
+      <div class="section">
+        <h2 class="section-title">5. Un esempio di come crescere piano piano</h2>
+        <div class="text">
+          <p>Ecco come si può passare da 15 a 150 minuti di attività cardiovascolare a settimana, in circa 4 mesi. È solo un esempio: i tuoi tempi possono essere più lenti, e va benissimo.</p>
+        </div>
+        <div class="bars">
+          <div style="height:10%"><span>15</span></div>
+          <div style="height:20%"><span>30</span></div>
+          <div style="height:30%"><span>45</span></div>
+          <div style="height:40%"><span>60</span></div>
+          <div style="height:50%"><span>75</span></div>
+          <div style="height:70%"><span>105</span></div>
+          <div style="height:80%"><span>120</span></div>
+          <div style="height:100%"><span>150</span></div>
+        </div>
+        <div class="bars-lab"><span>sett. 1-2</span><span>3-4</span><span>5-6</span><span>7-8</span><span>9</span><span>10-11</span><span>12-14</span><span>15…</span></div>
+        <table class="plan">
+          <tr><th>Settimane</th><th>Sessioni</th><th>Totale</th></tr>
+          <tr><td class="wk">1-2</td><td>15 min il sabato alle 10</td><td class="tot">15 min</td></tr>
+          <tr><td class="wk">3-4</td><td>30 min il sabato alle 10</td><td class="tot">30 min</td></tr>
+          <tr><td class="wk">5-6</td><td>30 min il sabato + 15 min il mercoledì sera, prima di rientrare dal lavoro</td><td class="tot">45 min</td></tr>
+          <tr><td class="wk">7-8</td><td>30 min il sabato + 30 min il mercoledì sera</td><td class="tot">60 min</td></tr>
+          <tr><td class="wk">9</td><td>45 min il sabato + 30 min il mercoledì sera</td><td class="tot">75 min</td></tr>
+          <tr><td class="wk">10-11</td><td>45 min il sabato + 30 min il mercoledì sera + 30 min il lunedì in pausa pranzo</td><td class="tot">105 min</td></tr>
+          <tr><td class="wk">12-14</td><td>60 min il sabato + 30 min il mercoledì sera + 30 min il lunedì in pausa pranzo</td><td class="tot">120 min</td></tr>
+          <tr><td class="wk">15 in poi</td><td>60 min il sabato + 30 min il mercoledì sera + 30 min il lunedì in pausa pranzo + 30 min il venerdì mattina prima del lavoro</td><td class="tot">150 min</td></tr>
+        </table>
+      </div>
+
+      <!-- 6. IL TUO PIANO -->
+      <div class="section">
+        <h2 class="section-title">6. Il tuo piano</h2>
+        <div class="text">
+          <p>Ora prova a scrivere il tuo, partendo da dove sei oggi. Riempi solo le prime righe: le altre le scriviamo insieme man mano.</p>
+        </div>
+        <table class="plan plan-input">
+          <tr><th>Settimane</th><th>Quando e cosa</th><th>Minuti</th></tr>
+          <tr><td class="wk">1-2</td><td><input type="text" name="piano_sett_1_2" placeholder="es. sabato ore 10, camminata"></td><td><input type="text" name="piano_sett_1_2_min" placeholder="15"></td></tr>
+          <tr><td class="wk">3-4</td><td><input type="text" name="piano_sett_3_4"></td><td><input type="text" name="piano_sett_3_4_min"></td></tr>
+          <tr><td class="wk">5-6</td><td><input type="text" name="piano_sett_5_6"></td><td><input type="text" name="piano_sett_5_6_min"></td></tr>
+          <tr><td class="wk">7-8</td><td><input type="text" name="piano_sett_7_8"></td><td><input type="text" name="piano_sett_7_8_min"></td></tr>
+          <tr><td class="wk">9</td><td><input type="text" name="piano_sett_9"></td><td><input type="text" name="piano_sett_9_min"></td></tr>
+          <tr><td class="wk">10-11</td><td><input type="text" name="piano_sett_10_11"></td><td><input type="text" name="piano_sett_10_11_min"></td></tr>
+          <tr><td class="wk">12-14</td><td><input type="text" name="piano_sett_12_14"></td><td><input type="text" name="piano_sett_12_14_min"></td></tr>
+          <tr><td class="wk">15 in poi</td><td><input type="text" name="piano_sett_15"></td><td><input type="text" name="piano_sett_15_min"></td></tr>
+        </table>
+        <div class="field" style="margin-top:14px">
+          <label for="note">C'è qualcos'altro che vorresti dirmi sul movimento?</label>
+          <span class="hint">Facoltativo</span>
+          <textarea id="note" name="note"></textarea>
+        </div>
+      </div>
+
+      <div class="signoff">
+        <p>Un passo alla volta 🍃</p>
+        <p class="firma">Mariastella</p>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="submit">Invia le tue risposte</button>
+        <span class="hint">Mi arriva tutto in un'unica email. Puoi premerlo anche più di una volta: le tue risposte restano comunque salvate qui.</span>
+      </div>
+    </form>
+
+    <div class="thankyou" id="thankyou" hidden>
+      <h2>Ricevuto, grazie! 🌿</h2>
+      <p>Le tue risposte mi sono arrivate via email, le guardo con calma. Puoi continuare a scrivere qui e reinviarle quando vuoi: niente viene cancellato.</p>
+    </div>
+  </main>
+
+  <div class="foot">
+    <div class="foot-left">
+      <p>Mariastella Pollini - Biologa nutrizionista</p>
+      <p>pollini-m@hotmail.com</p>
+    </div>
+    <div class="foot-right">Materiale riservato al tuo percorso nutrizionale</div>
+  </div>
+
+<script>
+  var STORAGE_PREFIX = 'movimento::';
+  var form = document.getElementById('mov-form');
+  var savebar = document.getElementById('savebar');
+  var saveTimer = null;
+
+  function restoreSaved(){
+    try{
+      var checks = JSON.parse(localStorage.getItem(STORAGE_PREFIX + '_checks') || '[]');
+      Array.from(form.elements).forEach(function(el){
+        if(!el.name || el.name.charAt(0) === '_') return;
+        if(el.type === 'checkbox'){ el.checked = checks.indexOf(el.value) !== -1; return; }
+        var saved = localStorage.getItem(STORAGE_PREFIX + el.name);
+        if(saved !== null) el.value = saved;
+      });
+    }catch(e){}
+  }
+
+  function saveField(el){
+    try{
+      if(el.type === 'checkbox'){
+        var vals = Array.from(form.querySelectorAll('input[type=checkbox]:checked')).map(function(c){ return c.value; });
+        localStorage.setItem(STORAGE_PREFIX + '_checks', JSON.stringify(vals));
+      } else if(el.name){
+        localStorage.setItem(STORAGE_PREFIX + el.name, el.value);
+      }
+    }catch(e){}
+    savebar.classList.add('show');
+    if(saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){ savebar.classList.remove('show'); }, 1600);
+  }
+
+  restoreSaved();
+  form.addEventListener('input', function(e){ saveField(e.target); });
+  form.addEventListener('change', function(e){ if(e.target.type === 'checkbox') saveField(e.target); });
+
+  form.addEventListener('submit', function(){
+    var nome = form.elements['nome_cognome'];
+    var subj = document.getElementById('subject-field');
+    if(nome && nome.value.trim()) subj.value = 'Il mio movimento - ' + nome.value.trim();
+  });
+
+  if (location.search.indexOf('inviato=1') !== -1) {
+    document.getElementById('thankyou').hidden = false;
+    history.replaceState(null, '', location.pathname);
+    window.scrollTo(0,0);
+  }
+</script>
+</body>
+</html>
