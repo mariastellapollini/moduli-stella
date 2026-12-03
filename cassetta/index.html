@@ -44,6 +44,8 @@ table.cas{border-collapse:separate;border-spacing:5px;}
 .fi b{display:block;font-size:12.5px;font-weight:700;margin-top:2px;}
 .fi .ic{position:absolute;right:5px;top:5px;font-size:12px;}
 .fi.cB{background:var(--Bt);border-color:var(--B);}.fi.cG{background:var(--Gt);border-color:var(--G);}.fi.cA{background:var(--At);border-color:var(--A);}.fi.cV{background:var(--Vt);border-color:var(--V);}.fi.cR{background:var(--Rt);border-color:var(--R);}
+.fi.cN{background:#fff;border-color:var(--rule);}
+.esempio{background:var(--brown-deep);color:#fbf5ea;border-radius:12px;padding:13px 16px;font-size:14.5px;margin:16px 0 0;}
 .fi.on{box-shadow:inset 0 0 0 2px var(--green);}
 .fi.on .ic{display:none;}
 .fi.on::after{content:"✓";position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
@@ -101,6 +103,7 @@ details.notes li{margin-bottom:6px;}
 <header class="topbar"><span class="eyebrow">CASSETTA DEGLI ATTREZZI</span><svg class="mark" viewBox="0 0 34 34"><path d="M4 4 H26 V26"/></svg></header>
 <section class="hero"><div class="hero-inner">
 <h1 id="ciao">La tua cassetta degli attrezzi</h1>
+<p class="esempio" id="esempio" hidden>Questa è una cassetta di <b>esempio</b>, per farti vedere come funziona. La tua la personalizzo io e te la mando dopo la nostra call.</p>
 <p>Quando mangi qualcosa, toccalo nella tabella: la tua settimana si aggiorna da sola.</p>
 <p>Puoi scambiare gli alimenti dello stesso colore tra i giorni, ognuno con la sua grammatura. A ogni pasto mangi tutti i suoi colori.</p>
 <div class="legend">
@@ -184,7 +187,7 @@ details.notes li{margin-bottom:6px;}
       if (u) out.push(["uova", +u[1]]); else if (/UOV/.test(n)) out.push(["uova", 1]);
     }
     if (c === "V") out.push(["verdure", 1]);
-    if (c === "R" && /FRUTTA(?! SECCA)|FRUTTO|MELA|PERA|BANANA|KIWI|ARANCIA|MANDARIN|CLEMENTIN|FRAGOL|MIRTILL|LAMPONI|PESCA|ALBICOCC|SUSIN|PRUGN|CILIEG|ANANAS|MELONE|ANGURIA|UVA\b/.test(n) && !/SUCCO|SPREMUTA|MARMELLATA|CONFETTURA/.test(n)) out.push(["frutta", 1]);
+    if ((c === "R" || c === "N") && /FRUTTA(?! SECCA)|FRUTTO|MELA|PERA|BANANA|KIWI|ARANCIA|MANDARIN|CLEMENTIN|FRAGOL|MIRTILL|LAMPONI|PESCA|ALBICOCC|SUSIN|PRUGN|CILIEG|ANANAS|MELONE|ANGURIA|UVA\b/.test(n) && !/SUCCO|SPREMUTA|MARMELLATA|CONFETTURA/.test(n)) out.push(["frutta", 1]);
     if (mk !== "c" && /SNACK DOLCE|TORTA|GELATO|PANETTONE|PANDORO|PLUMCAKE|CROSTATA|PASTIERA|DOLCE DELLA/.test(n)) out.push(["dolci", 1]);
     if (mk !== "p") return out;
     if (c === "B") {
@@ -377,6 +380,7 @@ details.notes li{margin-bottom:6px;}
     st = {week:"", eaten:{}, man:{}, last:null};
     try { var raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch(e){}
     checkWeek(); save();
+    if (D.esempio) { $("esempio").hidden = false; $("ciao").textContent = "La cassetta degli attrezzi"; }
     if (D.n) { $("ciao").textContent = "Ciao " + D.n + " 👋"; document.title = "La cassetta di " + D.n; }
     (D.x || []).forEach(function(t){ var li = document.createElement("li"); li.textContent = t; $("notes").appendChild(li); });
     drawTable(); drawWeek(); spesa();
@@ -397,6 +401,7 @@ details.notes li{margin-bottom:6px;}
     return new Response(new Blob([b64bytes(h.slice(3))]).stream().pipeThrough(ds)).text().then(JSON.parse);
   }
 
+  if (window.CASSETTA) { start(window.CASSETTA); return; }
   var h = location.hash.slice(1);
   if (!h) { try { h = localStorage.getItem("cassetta::ultimo") || ""; } catch(e){} }
   if (!h) { fail("Per aprire la tua cassetta degli attrezzi usa il link personale che ti ho mandato su WhatsApp."); return; }
