@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#faf6ee;--beige:#ead9c5;--beige-soft:#f1e6d6;--brown:#4a3527;--brown-deep:#55402e;--rule:#d9c6ac;--rust:#9c6248;--green:#5c7a52;--green-soft:#eaf0e6;--muted:#7a6754;--max:720px;
---B:#2f86c1;--G:#f1c232;--A:#ef8f2f;--V:#5c9a43;--R:#d9605a;}
+--B:#2f86c1;--Bt:#e1eef8;--G:#e2b31c;--Gt:#fbf2cf;--A:#ec8a26;--At:#fce6cf;--V:#5c9a43;--Vt:#e2efd9;--R:#d6605a;--Rt:#f8dedc;--warm:#f6e3cf;}
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--cream);}
 body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--brown);line-height:1.5;-webkit-font-smoothing:antialiased;}
@@ -25,72 +25,60 @@ button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent
 .hero-inner{max-width:var(--max);margin:0 auto;}
 .hero h1{font-size:clamp(24px,6vw,32px);font-weight:700;margin:0 0 12px;line-height:1.2;}
 .hero p{font-size:15px;margin:0 0 8px;}
-.chip{max-width:100%;}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;}
 .legend span{display:flex;align-items:center;gap:6px;}
 .dot{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;}
 .dB{background:var(--B);}.dG{background:var(--G);}.dA{background:var(--A);}.dV{background:var(--V);}.dR{background:var(--R);}
-.bar{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:1px solid var(--rule);padding:10px 20px;}
-.tabs{max-width:var(--max);margin:0 auto;display:flex;gap:6px;}
-.tabs button{flex:1;font-weight:600;font-size:13.5px;border-radius:30px;padding:10px 6px;border:2px solid var(--brown-deep);background:transparent;cursor:pointer;}
-.tabs button.on{background:var(--brown-deep);color:#fbf5ea;}
-main{overflow-x:hidden;max-width:var(--max);margin:0 auto;padding:6px 20px 10px;}
-.sec-t{font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin:24px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--rule);}
-.sec-s{font-size:13.5px;color:var(--muted);margin:6px 0 12px;}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;}
-.chip{border:1.5px solid var(--rule);background:#fff;border-radius:30px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;}
-.chip.on{border-color:var(--brown-deep);background:var(--brown-deep);color:#fbf5ea;}
-.chip .dot{width:11px;height:11px;}
-.combo-l{font-size:13.5px;color:var(--muted);margin:16px 0 0;}
-.combo{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;}
-.combo .chip{max-width:100%;min-width:0;}
-.combo .chip .tx{min-width:0;}
-.combo .chip .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.meal-h{display:flex;align-items:center;gap:6px;margin:20px 0 4px;}
-.meal-h b{font-size:17px;margin-right:6px;}
-.nota{font-size:13px;font-style:italic;color:var(--muted);margin:2px 0 10px;}
-.slot{background:#fff;border:1px solid var(--beige-soft);border-radius:12px;margin-bottom:8px;overflow:hidden;}
-.slot-h{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;user-select:none;-webkit-user-select:none;}
-.slot-h .cat{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
-.slot-h .ch{font-size:15.5px;font-weight:500;}
-.slot-h .ch.vuoto{color:var(--rust);font-weight:600;}
-.slot-h .arw{margin-left:auto;color:#b8ab9b;font-size:18px;}
-.slot.ok{background:var(--green-soft);border-color:#c9d8bf;}
-.opts{list-style:none;margin:0;padding:0 8px 8px;}
-.opt{display:flex;align-items:center;gap:10px;padding:11px 8px;border-top:1px solid var(--beige-soft);font-size:15px;cursor:pointer;}
-.opt .q,.food .q{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:10px;}
-.opt.sel{color:var(--green);font-weight:600;}
-.opt small,.food small{display:block;font-size:12px;color:#8a7766;font-weight:400;}
-.done{display:none;margin:14px 0 6px;background:var(--green);color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:600;font-size:16px;}
-.done.on{display:block;}
-.libero{background:var(--beige-soft);border-radius:12px;padding:14px;font-size:14.5px;margin:14px 0;}
-.lnk{background:none;border:none;color:var(--rust);font-weight:600;font-size:14px;padding:8px 0;cursor:pointer;}
-.search{width:100%;border:1px solid var(--rule);border-radius:10px;padding:12px;font-family:inherit;font-size:16px;color:var(--brown);background:#fff;margin:12px 0 4px;}
-.grp-t{font-size:12px;font-weight:600;color:var(--rust);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px;}
-.food{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--beige-soft);border-radius:12px;padding:12px 14px;margin-bottom:7px;font-size:15px;cursor:pointer;}
-.sheet-bg{position:fixed;inset:0;background:rgba(74,53,39,.35);z-index:20;display:none;}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--cream);border-radius:18px 18px 0 0;max-height:82vh;overflow:auto;padding:18px 20px 28px;display:none;box-shadow:0 -6px 24px rgba(0,0,0,.12);}
-.sheet.on,.sheet-bg.on{display:block;}
-.sheet-in{max-width:var(--max);margin:0 auto;}
-.sheet h3{font-size:17px;margin:4px 0 4px;line-height:1.3;}
-.sheet .sub{font-size:13.5px;color:var(--muted);margin:0 0 12px;}
-.sheet .close{float:right;border:none;background:var(--beige);border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;}
-.wk{background:#fff;border:1px solid var(--beige-soft);border-radius:12px;padding:12px 14px;margin-bottom:7px;}
+main{max-width:var(--max);margin:0 auto;padding:6px 20px 10px;}
+.sec-t{font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--rule);}
+.sec-s{font-size:13.5px;color:var(--muted);margin:6px 0 10px;}
+/* tabella */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 14px 6px;}
+table.cas{border-collapse:separate;border-spacing:5px;}
+.cas thead th{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--brown-deep);color:#fbf5ea;border-radius:8px;padding:7px 6px;}
+.cas thead th.corner{background:var(--cream);position:sticky;left:0;z-index:3;}
+.cas th.meal{position:sticky;left:0;z-index:2;background:var(--beige);border-radius:8px;width:82px;min-width:82px;max-width:82px;padding:8px 7px;text-align:left;vertical-align:top;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;box-shadow:-6px 0 0 var(--cream);overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;font-size:11px;}
+.cas th.meal i{display:block;font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;font-size:11px;color:var(--muted);margin-top:4px;}
+.cas td{vertical-align:top;width:142px;min-width:142px;max-width:142px;padding:0;}
+.fi{position:relative;display:block;width:100%;text-align:left;border:none;border-left:5px solid;border-radius:8px;padding:7px 24px 7px 9px;margin:0 0 5px;font-size:12.5px;line-height:1.3;cursor:pointer;user-select:none;-webkit-user-select:none;}
+.fi b{display:block;font-size:12.5px;font-weight:700;margin-top:2px;}
+.fi .ic{position:absolute;right:5px;top:5px;font-size:12px;}
+.fi.cB{background:var(--Bt);border-color:var(--B);}.fi.cG{background:var(--Gt);border-color:var(--G);}.fi.cA{background:var(--At);border-color:var(--A);}.fi.cV{background:var(--Vt);border-color:var(--V);}.fi.cR{background:var(--Rt);border-color:var(--R);}
+.fi.on{box-shadow:inset 0 0 0 2px var(--green);}
+.fi.on .ic{display:none;}
+.fi.on::after{content:"✓";position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.fx{font-size:12px;font-style:italic;color:var(--muted);padding:2px 4px 6px;}
+.lib{background:var(--warm);border-radius:8px;padding:12px 9px;font-size:13px;font-weight:600;text-align:center;}
+.vu{color:#c9b9a5;text-align:center;padding:8px 0;font-size:13px;}
+.hint{font-size:12.5px;color:var(--muted);text-align:right;margin:2px 0 0;}
+/* settimana */
+.medie{background:var(--beige-soft);border-radius:12px;padding:14px 16px;font-size:14.5px;margin:12px 0 10px;}
+.medie p{margin:0 0 6px;}.medie p:last-child{margin:0;}
+.since{font-size:13px;color:var(--muted);margin:0 0 10px;}
+.wk{background:#fff;border:1px solid var(--beige-soft);border-radius:12px;padding:12px 12px 12px 14px;margin-bottom:8px;}
 .wk.sub{margin-left:22px;background:#fdfbf7;}
-.wk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
-.wk-h b{font-size:15px;font-weight:600;}
-.wk.sub .wk-h b{font-weight:500;font-size:14px;}
-.wk-h span{font-size:12.5px;color:var(--muted);text-align:right;}
-.wk-h span.ok{color:var(--green);font-weight:600;}
-.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-.pal button{width:34px;height:34px;border-radius:50%;border:2px solid var(--rule);background:#fff;cursor:pointer;padding:0;font-size:15px;color:#fff;}
-.pal button.on{background:var(--green);border-color:var(--green);}
-.pal button.on::after{content:"✓";}
-.pal button.min{border-style:dashed;border-color:var(--green);}
-.pal button.min.on{border-style:solid;}
-.reset{display:block;width:100%;margin:22px 0 6px;font-weight:600;font-size:15px;border-radius:30px;padding:12px 16px;border:2px solid var(--brown-deep);background:transparent;cursor:pointer;}
-.since{font-size:13px;color:var(--muted);text-align:center;margin:0 0 10px;}
-.spesa{display:block;text-align:center;background:var(--brown-deep);color:#fbf5ea;text-decoration:none;font-weight:600;font-size:15px;border-radius:30px;padding:13px 16px;margin:30px 0 8px;}
+.wk.ok{background:var(--green-soft);border-color:#c9d8bf;}
+.wk.over{background:var(--warm);border-color:#e9cfb3;}
+.wk-r{display:flex;align-items:center;gap:10px;}
+.wk-i{font-size:22px;flex:none;width:28px;text-align:center;}
+.wk.sub .wk-i{font-size:18px;}
+.wk-t{flex:1;min-width:0;}
+.wk-t b{display:block;font-size:15px;font-weight:600;line-height:1.25;}
+.wk.sub .wk-t b{font-size:14px;font-weight:500;}
+.wk-t span{display:block;font-size:12.5px;color:var(--muted);}
+.wk-n{font-weight:700;font-size:15px;white-space:nowrap;}
+.wk-b{display:flex;gap:6px;flex:none;}
+.wk-b button{width:36px;height:36px;border-radius:50%;border:2px solid var(--brown-deep);background:transparent;font-size:19px;font-weight:600;line-height:1;cursor:pointer;padding:0;}
+.wk-b button.plus{background:var(--brown-deep);color:#fbf5ea;}
+.pips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0 38px;}
+.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--rule);background:#fff;}
+.pips i.on{background:var(--green);border-color:var(--green);}
+.pips i.x{background:#d9a57c;border-color:#d9a57c;}
+.msg{font-size:13.5px;margin:8px 0 0 38px;}
+.msg.ok{color:var(--green);font-weight:600;}
+.last{font-size:13px;color:var(--rust);margin:6px 0 0 38px;}
+.reset{display:block;width:100%;margin:18px 0 6px;font-weight:600;font-size:15px;border-radius:30px;padding:12px 16px;border:2px solid var(--brown-deep);background:transparent;cursor:pointer;}
+.spesa{display:block;text-align:center;background:var(--brown-deep);color:#fbf5ea;text-decoration:none;font-weight:600;font-size:15px;border-radius:30px;padding:13px 16px;margin:28px 0 8px;}
 .others{font-size:13.5px;text-align:center;margin:0 0 20px;}
 .others a{color:var(--rust);font-weight:600;text-decoration:none;}
 details.notes{background:var(--beige-soft);border-radius:12px;padding:14px 16px;margin:20px 0;font-size:14px;}
@@ -99,6 +87,8 @@ details.notes ul{margin:10px 0 0;padding-left:18px;}
 details.notes li{margin-bottom:6px;}
 .foot-note{font-size:13px;color:var(--muted);margin:16px 0 10px;}
 .empty{background:var(--beige-soft);border-radius:12px;padding:18px;font-size:15px;margin:26px 0;}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--brown-deep);color:#fbf5ea;border-radius:30px;padding:11px 18px;font-size:14px;font-weight:500;opacity:0;transition:all .25s;z-index:30;max-width:90vw;text-align:center;pointer-events:none;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 .foot{display:flex;flex-wrap:wrap;margin-top:30px;}
 .foot-left,.foot-right{flex:1 1 260px;padding:20px 22px;font-size:13px;}
 .foot-left p{margin:2px 0;}
@@ -110,22 +100,31 @@ details.notes li{margin-bottom:6px;}
 <header class="topbar"><span class="eyebrow">CASSETTA DEGLI ATTREZZI</span><svg class="mark" viewBox="0 0 34 34"><path d="M4 4 H26 V26"/></svg></header>
 <section class="hero"><div class="hero-inner">
 <h1 id="ciao">La tua cassetta degli attrezzi</h1>
-<p>Puoi scambiare gli alimenti dello stesso colore, ognuno con la sua grammatura. L'unica regola: a ogni pasto ci sono tutti i suoi colori.</p>
+<p>Quando mangi qualcosa, toccalo nella tabella: la tua settimana si aggiorna da sola.</p>
+<p>Puoi scambiare gli alimenti dello stesso colore tra i giorni, ognuno con la sua grammatura. A ogni pasto mangi tutti i suoi colori.</p>
 <div class="legend">
 <span><i class="dot dB"></i>proteina</span><span><i class="dot dG"></i>carboidrato</span><span><i class="dot dA"></i>grasso</span><span><i class="dot dV"></i>verdura</span><span><i class="dot dR"></i>zucchero</span>
 </div>
 </div></section>
-<div class="bar" id="bar"><div class="tabs">
-<button type="button" data-tab="componi" class="on">Componi</button>
-<button type="button" data-tab="scambia">Scambia</button>
-<button type="button" data-tab="settimana">Settimana</button>
-</div></div>
 <main>
 <div id="err" class="empty" hidden></div>
-<section id="componi"></section>
-<section id="scambia" hidden></section>
-<section id="settimana" hidden></section>
-<div id="sotto" hidden>
+<div id="tutto" hidden>
+<h2 class="sec-t">La tua cassetta</h2>
+<p class="sec-s">Grammi a crudo. I giorni non vanno seguiti in ordine.</p>
+<div class="tw" id="tw"></div>
+<p class="hint">scorri per vedere tutti i giorni →</p>
+
+<h2 class="sec-t">La mia settimana</h2>
+<div class="medie">
+<p>Le frequenze sono <b>medie</b> e contano sul lungo periodo. Le teniamo sulla settimana solo per semplificarti la vita.</p>
+<p>Se una settimana vai oltre non succede niente: lo noti, e la settimana dopo riequilibri.</p>
+</div>
+<p class="sec-s">Toccando gli alimenti nella tabella il conto va avanti da solo. Usa il + per quello che non c'è nella tabella, come un dolce.</p>
+<p class="since" id="since"></p>
+<div id="week"></div>
+<button type="button" class="reset" id="nuova">Nuova settimana</button>
+<p class="sec-s" style="text-align:center">Ogni lunedì riparte da sola.</p>
+
 <details class="notes"><summary>Da ricordare</summary><ul id="notes">
 <li>Le grammature sono sempre <b>a crudo</b>, se non è scritto diversamente.</li>
 <li><b>Insaporitori</b>: quantità così piccole da non contare. Qualche goccia di cioccolato, una spolverata di cacao o di grana, un velo di burro, un cucchiaio di ricotta, mezzo cucchiaino di miele, un pezzettino di dado, un cucchiaio di olive.</li>
@@ -142,266 +141,210 @@ details.notes li{margin-bottom:6px;}
 <p class="foot-note">Si salva da sola su questo telefono. Per averla sempre a portata di mano: Condividi → Aggiungi alla schermata Home.</p>
 </div>
 </main>
-<div class="sheet-bg" id="sheetbg"></div>
-<div class="sheet" id="sheet"><div class="sheet-in" id="sheetin"></div></div>
+<div class="toast" id="toast"></div>
 <div class="foot"><div class="foot-left"><p><b>Mariastella Pollini</b> · Biologa nutrizionista</p><p>pollini-m@hotmail.com</p></div><div class="foot-right">Materiale riservato ai membri del percorso online</div></div>
 <script>
 (function(){
-  var ORD = ["B","G","A","V","R"];
-  var CAT = {B:"Proteina", G:"Carboidrato", A:"Grasso", V:"Verdura", R:"Zucchero"};
-  var GRP = {c:"Colazione", s:"Spuntini", pre:"Prima dell'allenamento", p:"Pranzo e cena"};
   var SPESA = "https://mariastellapollini.github.io/moduli-stella/spesa-";
   var STAG = [["inverno","❄️ Inverno"],["primavera","🌸 Primavera"],["estate","☀️ Estate"],["autunno","🍂 Autunno"]];
-  var D, st, KEY;
+  // frequenze: chiave, nome, icona, sotto-voce di, voce "da raggiungere", nota fissa
+  var CATS = [
+    ["pesce","Pesce","🐟","",1,""],
+    ["scatola","di cui in scatola","🥫","pesce",0,"tonno, sgombro…"],
+    ["carne","Carne","🍗","",0,""],
+    ["rossa","di cui rossa","🥩","carne",0,""],
+    ["uova","Uova","🥚","",0,"conta ogni uovo"],
+    ["legumi","Legumi","🫘","",1,""],
+    ["formaggi","Formaggi","🧀","",0,""],
+    ["patate","Patate o gnocchi","🥔","",0,""],
+    ["affettati","Affettati","🍖","",0,"2 volte da 50 g, 100 g in tutto"],
+    ["trasformata","Carne trasformata","🌭","",0,"50 g: guanciale, salsiccia…"],
+    ["pane","Sostituti del pane","🥨","",0,""],
+    ["dolci","Dolci","🍰","",0,"tocca + quando mangi un dolce"]
+  ];
+  var ICON = {}; CATS.forEach(function(c){ ICON[c[0]] = c[2]; });
+  var D, st, KEY, toastT;
 
   function $(id){ return document.getElementById(id); }
   function esc(t){ var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
-  function dot(c){ return '<i class="dot d' + c + '"></i>'; }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+  function norm(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase(); }
 
-  function b64bytes(s){
-    s = s.replace(/-/g, "+").replace(/_/g, "/");
-    while (s.length % 4) s += "=";
-    var bin = atob(s), u = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    return u;
-  }
-  function decode(h){
-    if (h.indexOf("z1.") !== 0) return Promise.reject(new Error("formato"));
-    var bytes = b64bytes(h.slice(3));
-    var ds = new DecompressionStream("deflate-raw");
-    return new Response(new Blob([bytes]).stream().pipeThrough(ds)).text().then(JSON.parse);
-  }
-
-  /* ---------- logica cassetta ---------- */
-  function food(i){ var a = D.a[i]; return {i:i, c:a[0], n:a[1], q:a[2] || ""}; }
-  function colorsOf(day){
-    var s = {};
-    day.forEach(function(i){ s[D.a[i][0]] = 1; });
-    return ORD.filter(function(c){ return s[c]; });
-  }
-  // combinazioni di colori di un pasto (giorni con lo stesso insieme di colori)
-  function combos(m){
-    var out = [], seen = {};
-    m.g.forEach(function(day){
-      if (day === "L" || !day.length) return;
-      var cs = colorsOf(day), k = cs.join("");
-      if (seen[k] != null) return;
-      seen[k] = out.length;
-      out.push({k:k, cols:cs, es:day.map(function(i){ return D.a[i][1]; })});
-    });
+  // a quali frequenze conta un alimento
+  function kind(t){ t = t.toLowerCase(); return /colazione/.test(t) ? "c" : /pranzo|cena/.test(t) ? "p" : "s"; }
+  function classify(f, mk){
+    var c = f[0], n = norm(f[1]), out = [];
+    if (c === "B") {
+      var u = n.match(/(\d+)\s*UOV/);
+      if (u) out.push(["uova", +u[1]]); else if (/UOV/.test(n)) out.push(["uova", 1]);
+    }
+    if (mk !== "c" && /SNACK DOLCE|TORTA|GELATO|PANETTONE|PANDORO|PLUMCAKE|CROSTATA|PASTIERA|DOLCE DELLA/.test(n)) out.push(["dolci", 1]);
+    if (mk !== "p") return out;
+    if (c === "B") {
+      if (/DI MAGRO/.test(n)) return out;
+      if (/LEGUM|LENTICCH|CECI|FAGIOL(?!INI)|PISELL|EDAMAME|LUPIN|TOFU|TEMPEH|CICERCH/.test(n)) out.push(["legumi", 1]);
+      else if (/AFFETTAT|BRESAOLA|PROSC|SALAME|SPECK|MORTADELLA|FESA/.test(n)) out.push(["affettati", 1]);
+      else if (/GUANCIALE|SALSICC|PANCETTA|WURSTEL/.test(n)) out.push(["trasformata", 1]);
+      else if (/PESCE|TONNO|SALMONE|SGOMBRO|MERLUZZO|ORATA|SPIGOLA|BRANZINO|POLPO|SEPPI|CALAMAR|COZZE|VONGOLE|GAMBER|ALICI|SARDE|PLATESSA|SOGLIOLA|NASELLO|SPADA|CROSTACE|MOLLUSCH/.test(n)) {
+        out.push(["pesce", 1]);
+        if (/VETRO|SCATOL/.test(n)) out.push(["scatola", 1]);
+      }
+      else if (/CARNE|POLLO|TACCHINO|MANZO|VITELLO|MAIALE|CONIGLIO|HAMBURGER|POLPETT|BISTECC|TAGLIATA/.test(n)) {
+        out.push(["carne", 1]);
+        if (/ROSSA|MANZO|VITELLO|MAIALE|HAMBURGER|BISTECC|TAGLIATA/.test(n)) out.push(["rossa", 1]);
+      }
+      else if (/FORMAGG|RICOTTA|MOZZARELLA|PRIMO SALE|FETA|SCAMORZA|PARMIGIANO|GRANA|STRACCHINO|CRESCENZA|BURRATA|GORGONZOLA|FIOCCHI DI LATTE/.test(n)) out.push(["formaggi", 1]);
+    }
+    if (c === "G") {
+      if (/PATATE|GNOCCHI/.test(n)) out.push(["patate", 1]);
+      if (/FRISELL|TARALL|GRISSIN|CRACKER|CROSTIN/.test(n)) out.push(["pane", 1]);
+    }
     return out;
   }
-  // alimenti di un colore che si possono usare in un pasto (stesso gruppo)
-  function pool(m, c){
-    var ids = {}, inThis = {};
-    D.p.forEach(function(mm){
-      var ok = mm.k === m.k || (m.k === "pre" && mm.k === "s" && (c === "G" || c === "R"));
-      if (!ok) return;
-      mm.g.forEach(function(day){
+
+  /* ---------- settimana ---------- */
+  function monday(d){
+    d = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+  function totals(){
+    var t = {};
+    D.d.forEach(function(m, mi){
+      var mk = kind(m.t);
+      m.g.forEach(function(day, di){
         if (day === "L") return;
-        day.forEach(function(i){ if (D.a[i][0] === c) { ids[i] = 1; if (mm === m) inThis[i] = 1; } });
+        day.forEach(function(f, fi){
+          if (!st.eaten[mi + "." + di + "." + fi]) return;
+          classify(f, mk).forEach(function(x){ t[x[0]] = (t[x[0]] || 0) + x[1]; });
+        });
       });
     });
-    var list = Object.keys(ids).map(Number);
-    // stesso alimento con grammature diverse: tengo quella di questo pasto
-    var byName = {};
-    list.forEach(function(i){ var n = D.a[i][1].toLowerCase(); (byName[n] = byName[n] || []).push(i); });
-    list = list.filter(function(i){
-      var same = byName[D.a[i][1].toLowerCase()];
-      if (same.length < 2) return true;
-      var here = same.filter(function(j){ return inThis[j]; });
-      return here.length ? inThis[i] : true;
-    });
-    return list.map(food).sort(function(x, y){ return x.n.localeCompare(y.n, "it"); });
-  }
-  // in quali pasti compare un alimento
-  function where(i){
-    var t = [];
-    D.p.forEach(function(m){
-      if (m.g.some(function(d){ return d !== "L" && d.indexOf(i) >= 0; }) && t.indexOf(m.t) < 0) t.push(m.t.toLowerCase());
-    });
+    Object.keys(st.man).forEach(function(k){ t[k] = (t[k] || 0) + st.man[k]; });
+    Object.keys(t).forEach(function(k){ if (t[k] < 0) t[k] = 0; });
     return t;
   }
-  function groupFoods(k){
-    var ids = {};
-    D.p.forEach(function(m){ if (m.k !== k) return; m.g.forEach(function(d){ if (d !== "L") d.forEach(function(i){ ids[i] = 1; }); }); });
-    return Object.keys(ids).map(Number).map(food);
+  function newWeek(){
+    st.last = totals(); st.eaten = {}; st.man = {}; st.week = monday(new Date());
   }
-  function dupLabel(f, list){
-    var dup = list.some(function(o){ return o.i !== f.i && o.n.toLowerCase() === f.n.toLowerCase(); });
-    return dup ? "a " + where(f.i).join(" e a ") : "";
+  function checkWeek(){
+    var w = monday(new Date());
+    if (!st.week) { st.week = w; return; }
+    if (st.week !== w) { newWeek(); save(); }
   }
-
-  /* ---------- Componi ---------- */
-  function drawComponi(){
-    var mi = st.meal || 0, m = D.p[mi];
-    var h = '<p class="sec-s" style="margin-top:16px">Scegli il pasto e tocca un alimento per ogni colore.</p><div class="chips">';
-    D.p.forEach(function(mm, j){
-      h += '<button type="button" class="chip' + (j === mi ? " on" : "") + '" data-meal="' + j + '">' + esc(mm.t) + '</button>';
-    });
-    h += "</div>";
-    var cb = combos(m);
-    var ck = st.combo[mi];
-    if (!cb.some(function(c){ return c.k === ck; })) ck = cb.length ? cb[0].k : "";
-    if (cb.length > 1) {
-      h += '<p class="combo-l">' + (m.k === "s" ? "Il tuo spuntino può essere:" : "Puoi farlo così:") + '</p><div class="chips combo">';
-      cb.forEach(function(c){
-        h += '<button type="button" class="chip' + (c.k === ck ? " on" : "") + '" data-combo="' + c.k + '">' +
-          c.cols.map(dot).join("") + '<span class="tx">' + esc(c.es.join(" + ").toLowerCase()) + '</span></button>';
-      });
-      h += "</div>";
-    }
-    var cur = cb.filter(function(c){ return c.k === ck; })[0];
-    if (cur) {
-      h += '<div class="meal-h"><b>' + esc(m.t) + '</b>' + cur.cols.map(dot).join("") + '</div>';
-      if (m.k === "pre") h += '<p class="nota">Solo carboidrati e zuccheri, niente proteine: le proteine dopo l’allenamento.</p>';
-      if (m.nota) h += '<p class="nota">' + esc(m.nota) + '</p>';
-      var tutti = true;
-      cur.cols.forEach(function(c){
-        var key = mi + "|" + ck + "|" + c, sel = st.pick[key], open = st.open === key;
-        var opts = pool(m, c);
-        var sf = sel != null && opts.some(function(o){ return o.i === sel; }) ? food(sel) : null;
-        if (!sf) tutti = false;
-        h += '<div class="slot' + (sf ? " ok" : "") + '"><div class="slot-h" data-slot="' + key + '">' + dot(c) +
-          '<div><div class="cat">' + CAT[c] + '</div><div class="ch' + (sf ? "" : " vuoto") + '">' +
-          (sf ? esc(sf.n) + (sf.q ? " · " + esc(sf.q) : "") : "Scegli") + '</div></div><span class="arw">' + (open ? "▴" : "▾") + '</span></div>';
-        if (open) {
-          h += '<ul class="opts">';
-          opts.forEach(function(o){
-            h += '<li class="opt' + (sf && sf.i === o.i ? " sel" : "") + '" data-pick="' + key + '" data-f="' + o.i + '"><span>' + esc(o.n) + '</span><span class="q">' + esc(o.q) + '</span></li>';
-          });
-          h += "</ul>";
-        }
-        h += "</div>";
-      });
-      h += '<div class="done' + (tutti ? " on" : "") + '">Pasto completo ✓</div>';
-      if (Object.keys(st.pick).some(function(k){ return k.indexOf(mi + "|" + ck + "|") === 0; }))
-        h += '<button type="button" class="lnk" data-clear="' + mi + "|" + ck + '">Ricomincia questo pasto</button>';
-    }
-    var nl = m.g.filter(function(d){ return d === "L"; }).length;
-    if (nl) h += '<p class="libero">' + (nl === 1 ? "Una volta" : nl + " volte") + ' a settimana questo pasto è <b>libero</b>: goditelo, senza colori da contare.</p>';
-    $("componi").innerHTML = h;
+  function rangeTxt(q){
+    var lo = q[0], hi = q[1];
+    if (lo && hi) return lo + "-" + hi;
+    if (hi) return "max " + hi;
+    return "almeno " + lo;
   }
-
-  $("componi").addEventListener("click", function(e){
-    var t;
-    if ((t = e.target.closest("[data-meal]"))) { st.meal = +t.dataset.meal; st.open = null; }
-    else if ((t = e.target.closest("[data-combo]"))) { st.combo[st.meal || 0] = t.dataset.combo; st.open = null; }
-    else if ((t = e.target.closest("[data-slot]"))) { st.open = st.open === t.dataset.slot ? null : t.dataset.slot; }
-    else if ((t = e.target.closest("[data-pick]"))) {
-      st.pick[t.dataset.pick] = +t.dataset.f;
-      // apro il prossimo colore ancora da scegliere
-      var p = t.dataset.pick.split("|"), m = D.p[+p[0]];
-      var cur = combos(m).filter(function(c){ return c.k === p[1]; })[0];
-      st.open = null;
-      if (cur) cur.cols.some(function(c){ var k = p[0] + "|" + p[1] + "|" + c; if (st.pick[k] == null) { st.open = k; return true; } });
-    }
-    else if ((t = e.target.closest("[data-clear]"))) {
-      Object.keys(st.pick).forEach(function(k){ if (k.indexOf(t.dataset.clear + "|") === 0) delete st.pick[k]; });
-      st.open = null;
-    }
-    else return;
-    save(); drawComponi();
-  });
-
-  /* ---------- Scambia ---------- */
-  function drawScambia(){
-    var h = '<input class="search" id="cerca" type="search" placeholder="Cerca un alimento…" autocomplete="off">' +
-      '<p class="sec-s">Tocca l’alimento che vuoi cambiare: vedi cosa puoi mettere al suo posto, ognuno con la sua grammatura.</p><div id="flist">';
-    ["c","s","pre","p"].forEach(function(k){
-      var list = groupFoods(k);
-      if (!list.length) return;
-      list.sort(function(x, y){ return ORD.indexOf(x.c) - ORD.indexOf(y.c) || x.n.localeCompare(y.n, "it"); });
-      h += '<div class="fg"><h3 class="grp-t">' + GRP[k] + '</h3>';
-      list.forEach(function(f){
-        var dl = dupLabel(f, list);
-        h += '<div class="food" data-k="' + k + '" data-f="' + f.i + '" data-s="' + esc(f.n.toLowerCase()) + '">' + dot(f.c) +
-          '<span>' + esc(f.n) + (dl ? "<small>" + esc(dl) + "</small>" : "") + '</span><span class="q">' + esc(f.q) + '</span></div>';
-      });
+  function freqTxt(k, q){
+    var lo = q[0], hi = q[1];
+    var s = lo && hi ? lo + "-" + hi + " volte a settimana" : hi ? "fino a " + hi + (hi === 1 ? " volta" : " volte") + " a settimana" : "almeno " + lo + (lo === 1 ? " volta" : " volte") + " a settimana";
+    if (k === "uova") s = "fino a " + hi + " uova a settimana";
+    if (k === "rossa") s = "al massimo " + hi + (hi === 1 ? " volta" : " volte");
+    return s;
+  }
+  function drawWeek(){
+    var t = totals(), h = "";
+    CATS.forEach(function(c){
+      var k = c[0], q = D.q[k];
+      if (!q) return;
+      var n = t[k] || 0, lo = q[0], hi = q[1], cls = "", msg = "";
+      if (hi && n > hi) {
+        cls = " over";
+        msg = '<p class="msg">Questa settimana un po’ di più. Nessun problema: la prossima riequilibri.</p>';
+      } else if (c[4] && lo) {
+        if (n >= lo) { cls = " ok"; msg = '<p class="msg ok">✓ ci sei</p>'; }
+        else msg = '<p class="msg">ancora ' + (lo - n) + "</p>";
+      }
+      var nota = (D.qn && D.qn[k]) || c[5];
+      h += '<div class="wk' + (c[3] ? " sub" : "") + cls + '"><div class="wk-r"><span class="wk-i">' + c[2] + '</span>' +
+        '<div class="wk-t"><b>' + esc(c[1]) + '</b><span>' + esc(freqTxt(k, q)) + (nota ? " · " + esc(nota) : "") + '</span></div>' +
+        '<span class="wk-n">' + n + '</span>' +
+        '<div class="wk-b"><button type="button" data-m="' + k + '" aria-label="togli">−</button><button type="button" class="plus" data-p="' + k + '" aria-label="aggiungi">+</button></div></div>';
+      var tot = Math.max(hi || lo, n);
+      h += '<div class="pips">';
+      for (var i = 0; i < tot; i++) h += '<i class="' + (i < n ? (hi && i >= hi ? "x" : "on") : "") + '"></i>';
+      h += "</div>" + msg;
+      // suggerimento dalla settimana scorsa
+      var l = st.last && st.last[k];
+      if (l != null && hi && l > hi) {
+        var a = Math.max(0, 2 * hi - l);
+        h += '<p class="last">La scorsa settimana: ' + l + ". Questa settimana prova con " + (a === 0 ? "0-1" : a + "-" + (a + 1)) + " e torni in media.</p>";
+      } else if (l != null && c[4] && lo && l < lo) {
+        var b = Math.min(hi || lo + 2, 2 * lo - l);
+        h += '<p class="last">La scorsa settimana: ' + l + ". Questa settimana prova ad arrivare a " + b + " e torni in media.</p>";
+      }
       h += "</div>";
     });
-    $("scambia").innerHTML = h + "</div>";
+    $("week").innerHTML = h;
+    var p = st.week.split("-");
+    $("since").textContent = "Settimana da lunedì " + new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("it-IT", {day:"numeric", month:"long"});
   }
-  function openSheet(k, i){
-    var f = food(i);
-    var m = D.p.filter(function(mm){ return mm.k === k; })[0];
-    var list = pool(m, f.c);
-    if (k === "p") list = groupFoods("p").filter(function(o){ return o.c === f.c; }).sort(function(x, y){ return x.n.localeCompare(y.n, "it"); });
-    var all = list;
-    list = list.filter(function(o){ return o.i !== f.i; });
-    var h = '<button type="button" class="close" data-close="1">×</button>' +
-      '<h3>' + dot(f.c) + ' Al posto di ' + esc(f.n.toLowerCase()) + (f.q ? " (" + esc(f.q) + ")" : "") + '</h3>' +
-      '<p class="sub">puoi mettere, ' + (k === "p" ? "a pranzo o a cena" : k === "c" ? "a colazione" : k === "s" ? "allo spuntino" : "prima dell’allenamento") + ':</p>';
-    if (!list.length) h += '<p class="sub">Per ora nella tua cassetta non ci sono altri alimenti di questo colore qui. Scrivimi e lo vediamo insieme.</p>';
-    list.forEach(function(o){
-      var dl = dupLabel(o, all);
-      h += '<div class="food">' + dot(o.c) + '<span>' + esc(o.n) + (dl ? "<small>" + esc(dl) + "</small>" : "") + '</span><span class="q">' + esc(o.q) + '</span></div>';
+  function toast(s){
+    var el = $("toast"); el.textContent = s; el.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function(){ el.classList.remove("on"); }, 1800);
+  }
+  function catName(k){ return CATS.filter(function(c){ return c[0] === k; })[0][1]; }
+
+  /* ---------- tabella ---------- */
+  function drawTable(){
+    var h = '<table class="cas"><thead><tr><th class="corner"></th>';
+    for (var d = 1; d <= 7; d++) h += "<th>" + d + "° giorno</th>";
+    h += "</tr></thead><tbody>";
+    D.d.forEach(function(m, mi){
+      var mk = kind(m.t);
+      h += '<tr><th class="meal">' + esc(m.t) + (m.nota ? "<i>" + esc(m.nota) + "</i>" : "") + "</th>";
+      for (var di = 0; di < 7; di++) {
+        var day = m.g[di];
+        h += "<td>";
+        if (day === "L") h += '<div class="lib">Pasto libero 🍕</div>';
+        else if (!day || !day.length) h += '<div class="vu">—</div>';
+        else day.forEach(function(f, fi){
+          if (!f[0]) { h += '<div class="fx">' + esc(f[1]) + "</div>"; return; }
+          var id = mi + "." + di + "." + fi;
+          var cl = classify(f, mk).filter(function(x){ return D.q[x[0]]; }), ic = cl.length ? ICON[cl[0][0]] : "";
+          h += '<button type="button" class="fi c' + f[0] + (st.eaten[id] ? " on" : "") + '" data-id="' + id + '">' +
+            esc(f[1]) + (f[2] ? "<b>" + esc(f[2]) + (/^\d+$/.test(f[2]) ? " g" : "") + "</b>" : "") +
+            (ic ? '<span class="ic">' + ic + "</span>" : "") + "</button>";
+        });
+        h += "</td>";
+      }
+      h += "</tr>";
     });
-    $("sheetin").innerHTML = h;
-    $("sheet").classList.add("on"); $("sheetbg").classList.add("on");
+    $("tw").innerHTML = h + "</tbody></table>";
   }
-  function closeSheet(){ $("sheet").classList.remove("on"); $("sheetbg").classList.remove("on"); }
-  $("scambia").addEventListener("click", function(e){
-    var t = e.target.closest(".food[data-f]");
-    if (t) openSheet(t.dataset.k, +t.dataset.f);
-  });
-  $("scambia").addEventListener("input", function(e){
-    if (e.target.id !== "cerca") return;
-    var q = e.target.value.trim().toLowerCase();
-    document.querySelectorAll("#flist .food").forEach(function(el){ el.hidden = q && el.dataset.s.indexOf(q) < 0; });
-    document.querySelectorAll("#flist .fg").forEach(function(g){ g.hidden = !g.querySelector(".food:not([hidden])"); });
-  });
-  $("sheetbg").addEventListener("click", closeSheet);
-  $("sheet").addEventListener("click", function(e){ if (e.target.closest("[data-close]")) closeSheet(); });
 
-  /* ---------- Settimana ---------- */
-  function rowHtml(key, label, n, min, txt, sub){
-    var c = st.w[key] || 0;
-    var ok = min && c >= min;
-    var h = '<div class="wk' + (sub ? " sub" : "") + '"><div class="wk-h"><b>' + esc(label) + '</b><span' + (ok ? ' class="ok"' : "") + '>' + (ok ? "✓ " : "") + esc(txt) + '</span></div><div class="pal">';
-    for (var i = 0; i < n; i++)
-      h += '<button type="button" aria-label="' + esc(label) + " " + (i + 1) + '" class="' + (i < c ? "on" : "") + (min && i < min ? " min" : "") + '" data-w="' + key + '" data-i="' + i + '"></button>';
-    return h + "</div></div>";
-  }
-  function drawSettimana(){
-    var h = '<p class="sec-s" style="margin-top:16px">Tocca un pallino ogni volta che lo mangi. I pallini tratteggiati sono quelli da raggiungere.</p>';
-    if (st.since) h += '<p class="since">Settimana iniziata ' + esc(st.since) + '</p>';
-    h += '<h2 class="sec-t">Quante volte a settimana</h2>';
-    (D.q || []).forEach(function(r, j){ h += rowHtml("q" + j, r[0], r[1], r[2], r[3], r[4]); });
-    if (D.m && D.m.length) {
-      h += '<h2 class="sec-t">Il resto della settimana</h2>';
-      D.m.forEach(function(r, j){ h += rowHtml("m" + j, r[0], r[1], 0, r[2], 0); });
-    }
-    h += '<button type="button" class="reset" id="nuova">Nuova settimana</button>';
-    $("settimana").innerHTML = h;
-  }
-  $("settimana").addEventListener("click", function(e){
-    var t = e.target.closest("[data-w]");
-    if (t) {
-      var k = t.dataset.w, i = +t.dataset.i, c = st.w[k] || 0;
-      st.w[k] = (i === c - 1) ? i : i + 1;
-      if (!st.since) st.since = "il " + new Date().toLocaleDateString("it-IT", {weekday:"long", day:"numeric", month:"long"});
-      save(); drawSettimana(); return;
-    }
-    if (e.target.id === "nuova") {
-      if (!confirm("Vuoi svuotare i pallini e ricominciare la settimana?")) return;
-      st.w = {}; st.since = ""; save(); drawSettimana();
+  $("tw").addEventListener("click", function(e){
+    var b = e.target.closest(".fi"); if (!b) return;
+    var w = st.week; checkWeek(); if (w !== st.week) drawTable();
+    var id = b.dataset.id, on = !st.eaten[id];
+    if (on) st.eaten[id] = 1; else delete st.eaten[id];
+    var el = document.querySelector('.fi[data-id="' + id + '"]'); if (el) el.classList.toggle("on", on);
+    var p = id.split("."), m = D.d[+p[0]], f = m.g[+p[1]][+p[2]];
+    var cl = classify(f, kind(m.t)).filter(function(x){ return D.q[x[0]]; });
+    save(); drawWeek();
+    if (cl.length) {
+      var k = cl[0][0], t = totals();
+      toast(on ? ICON[k] + " " + catName(k) + ": " + (t[k] || 0) + " questa settimana (" + rangeTxt(D.q[k]) + ")" : "Tolto");
     }
   });
-
-  /* ---------- schede ---------- */
-  function tab(name){
-    st.tab = name;
-    document.querySelectorAll(".tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === name); });
-    ["componi","scambia","settimana"].forEach(function(s){ $(s).hidden = s !== name; });
-    save();
-  }
-  document.querySelector(".tabs").addEventListener("click", function(e){
-    var b = e.target.closest("[data-tab]"); if (!b) return;
-    tab(b.dataset.tab);
-    var top = $("bar").offsetTop;
-    if (window.scrollY > top) window.scrollTo({top: top, behavior: "smooth"});
+  $("week").addEventListener("click", function(e){
+    var b = e.target.closest("[data-p],[data-m]"); if (!b) return;
+    var w = st.week; checkWeek(); if (w !== st.week) drawTable();
+    var k = b.dataset.p || b.dataset.m, t = totals();
+    if (b.dataset.p) st.man[k] = (st.man[k] || 0) + 1;
+    else if ((t[k] || 0) > 0) st.man[k] = (st.man[k] || 0) - 1;
+    save(); drawWeek();
+  });
+  $("nuova").addEventListener("click", function(){
+    if (!confirm("Vuoi ricominciare la settimana da zero?")) return;
+    newWeek(); save(); drawTable(); drawWeek();
+    window.scrollTo({top: $("tw").offsetTop - 80, behavior: "smooth"});
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && D) { var w = st.week; checkWeek(); if (w !== st.week) { drawTable(); drawWeek(); } }
   });
 
   function spesa(){
@@ -415,19 +358,28 @@ details.notes li{margin-bottom:6px;}
 
   function start(data){
     D = data;
-    KEY = "cassetta::" + (D.id || "x") + "::v1";
-    st = {tab:"componi", meal:0, combo:{}, pick:{}, open:null, w:{}, since:""};
+    KEY = "cassetta::" + (D.id || "x") + "::v2";
+    st = {week:"", eaten:{}, man:{}, last:null};
     try { var raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch(e){}
-    if (st.meal >= D.p.length) st.meal = 0;
+    checkWeek(); save();
     if (D.n) { $("ciao").textContent = "Ciao " + D.n + " 👋"; document.title = "La cassetta di " + D.n; }
     (D.x || []).forEach(function(t){ var li = document.createElement("li"); li.textContent = t; $("notes").appendChild(li); });
-    drawComponi(); drawScambia(); drawSettimana(); spesa();
-    $("sotto").hidden = false;
-    tab(st.tab || "componi");
+    drawTable(); drawWeek(); spesa();
+    $("tutto").hidden = false;
   }
-  function fail(msg){
-    $("err").innerHTML = msg; $("err").hidden = false;
-    document.querySelector(".bar").hidden = true;
+  function fail(msg){ $("err").innerHTML = msg; $("err").hidden = false; }
+
+  function b64bytes(s){
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+  function decode(h){
+    if (h.indexOf("z1.") !== 0) return Promise.reject(new Error("formato"));
+    var ds = new DecompressionStream("deflate-raw");
+    return new Response(new Blob([b64bytes(h.slice(3))]).stream().pipeThrough(ds)).text().then(JSON.parse);
   }
 
   var h = location.hash.slice(1);
