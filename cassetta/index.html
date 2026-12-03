@@ -74,6 +74,7 @@ table.cas{border-collapse:separate;border-spacing:5px;}
 .pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--rule);background:#fff;}
 .pips i.on{background:var(--green);border-color:var(--green);}
 .pips i.x{background:#d9a57c;border-color:#d9a57c;}
+.grp-t{font-size:12px;font-weight:600;color:var(--rust);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px;}
 .msg{font-size:13.5px;margin:8px 0 0 38px;}
 .msg.ok{color:var(--green);font-weight:600;}
 .last{font-size:13px;color:var(--rust);margin:6px 0 0 38px;}
@@ -149,6 +150,9 @@ details.notes li{margin-bottom:6px;}
   var STAG = [["inverno","❄️ Inverno"],["primavera","🌸 Primavera"],["estate","☀️ Estate"],["autunno","🍂 Autunno"]];
   // frequenze: chiave, nome, icona, sotto-voce di, voce "da raggiungere", nota fissa
   var CATS = [
+    ["verdure","Verdure","🥦","",1,"","almeno 2 volte al giorno"],
+    ["frutta","Frutta","🍎","",1,"","almeno 1 frutto al giorno"],
+    ["cereali","Cereali in chicco","🌾","",1,"riso, farro, orzo, quinoa, cous cous, pasta di riso, di farro, di grano saraceno",""],
     ["pesce","Pesce","🐟","",1,""],
     ["scatola","di cui in scatola","🥫","pesce",0,"tonno, sgombro…"],
     ["carne","Carne","🍗","",0,""],
@@ -160,6 +164,7 @@ details.notes li{margin-bottom:6px;}
     ["affettati","Affettati","🍖","",0,"2 volte da 50 g, 100 g in tutto"],
     ["trasformata","Carne trasformata","🌭","",0,"50 g: guanciale, salsiccia…"],
     ["pane","Sostituti del pane","🥨","",0,""],
+    ["piadine","Piadine, tacos, pane per hamburger","🌯","",0,""],
     ["dolci","Dolci","🍰","",0,"tocca + quando mangi un dolce"]
   ];
   var ICON = {}; CATS.forEach(function(c){ ICON[c[0]] = c[2]; });
@@ -178,6 +183,8 @@ details.notes li{margin-bottom:6px;}
       var u = n.match(/(\d+)\s*UOV/);
       if (u) out.push(["uova", +u[1]]); else if (/UOV/.test(n)) out.push(["uova", 1]);
     }
+    if (c === "V") out.push(["verdure", 1]);
+    if (c === "R" && /FRUTTA(?! SECCA)|FRUTTO|MELA|PERA|BANANA|KIWI|ARANCIA|MANDARIN|CLEMENTIN|FRAGOL|MIRTILL|LAMPONI|PESCA|ALBICOCC|SUSIN|PRUGN|CILIEG|ANANAS|MELONE|ANGURIA|UVA\b/.test(n) && !/SUCCO|SPREMUTA|MARMELLATA|CONFETTURA/.test(n)) out.push(["frutta", 1]);
     if (mk !== "c" && /SNACK DOLCE|TORTA|GELATO|PANETTONE|PANDORO|PLUMCAKE|CROSTATA|PASTIERA|DOLCE DELLA/.test(n)) out.push(["dolci", 1]);
     if (mk !== "p") return out;
     if (c === "B") {
@@ -198,6 +205,8 @@ details.notes li{margin-bottom:6px;}
     if (c === "G") {
       if (/PATATE|GNOCCHI/.test(n)) out.push(["patate", 1]);
       if (/FRISELL|TARALL|GRISSIN|CRACKER|CROSTIN/.test(n)) out.push(["pane", 1]);
+      if (/PIADIN|TACO|HAMBURGER|BURGER|TORTILL|WRAP/.test(n)) out.push(["piadine", 1]);
+      if (/RISO|FARRO|ORZO|QUINOA|COUS|MIGLIO|SARACENO|AMARANTO|BULGUR|SORGO|VENERE|TEFF|FREGOLA/.test(n)) out.push(["cereali", 1]);
     }
     return out;
   }
@@ -242,12 +251,16 @@ details.notes li{margin-bottom:6px;}
     var lo = q[0], hi = q[1];
     var s = lo && hi ? lo + "-" + hi + " volte a settimana" : hi ? "fino a " + hi + (hi === 1 ? " volta" : " volte") + " a settimana" : "almeno " + lo + (lo === 1 ? " volta" : " volte") + " a settimana";
     if (k === "uova") s = "fino a " + hi + " uova a settimana";
+    var cc = CATS.filter(function(c){ return c[0] === k; })[0];
+    if (cc && cc[6]) s = cc[6];
     if (k === "rossa") s = "al massimo " + hi + (hi === 1 ? " volta" : " volte");
     return s;
   }
   function drawWeek(){
-    var t = totals(), h = "";
+    var t = totals(), h = "", gruppi = {1:"", 0:""}, padre = {};
+    CATS.forEach(function(c){ padre[c[0]] = c; });
     CATS.forEach(function(c){
+      var g = c[3] ? padre[c[3]][4] : c[4], h = "";
       var k = c[0], q = D.q[k];
       if (!q) return;
       var n = t[k] || 0, lo = q[0], hi = q[1], cls = "", msg = "";
@@ -277,7 +290,9 @@ details.notes li{margin-bottom:6px;}
         h += '<p class="last">La scorsa settimana: ' + l + ". Questa settimana prova ad arrivare a " + b + " e torni in media.</p>";
       }
       h += "</div>";
+      gruppi[g] += h;
     });
+    h = (gruppi[1] ? '<h3 class="grp-t">Almeno</h3>' + gruppi[1] : "") + (gruppi[0] ? '<h3 class="grp-t">Fino a</h3>' + gruppi[0] : "");
     $("week").innerHTML = h;
     var p = st.week.split("-");
     $("since").textContent = "Settimana da lunedì " + new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("it-IT", {day:"numeric", month:"long"});
@@ -304,7 +319,7 @@ details.notes li{margin-bottom:6px;}
         else day.forEach(function(f, fi){
           if (!f[0]) { h += '<div class="fx">' + esc(f[1]) + "</div>"; return; }
           var id = mi + "." + di + "." + fi;
-          var cl = classify(f, mk).filter(function(x){ return D.q[x[0]]; }), ic = cl.length ? ICON[cl[0][0]] : "";
+          var cl = classify(f, mk).filter(function(x){ return D.q[x[0]]; }), ic = cl.filter(function(x){ return x[0] !== "verdure"; }).length ? ICON[cl.filter(function(x){ return x[0] !== "verdure"; })[0][0]] : "";
           h += '<button type="button" class="fi c' + f[0] + (st.eaten[id] ? " on" : "") + '" data-id="' + id + '">' +
             esc(f[1]) + (f[2] ? "<b>" + esc(f[2]) + (/^\d+$/.test(f[2]) ? " g" : "") + "</b>" : "") +
             (ic ? '<span class="ic">' + ic + "</span>" : "") + "</button>";
