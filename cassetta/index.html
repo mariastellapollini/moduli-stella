@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cassetta">
+<meta name="theme-color" content="#faf6ee">
+<meta name="robots" content="noindex">
+<title>La tua cassetta degli attrezzi - Mariastella Pollini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf6ee;--beige:#ead9c5;--beige-soft:#f1e6d6;--brown:#4a3527;--brown-deep:#55402e;--rule:#d9c6ac;--rust:#9c6248;--green:#5c7a52;--green-soft:#eaf0e6;--muted:#7a6754;--max:720px;
+--B:#2f86c1;--G:#f1c232;--A:#ef8f2f;--V:#5c9a43;--R:#d9605a;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--cream);}
+body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--brown);line-height:1.5;-webkit-font-smoothing:antialiased;}
+button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent;}
+.topbar{display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:24px 20px 18px;}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.12em;}
+.mark{width:30px;height:30px;}.mark path{fill:none;stroke:var(--brown);stroke-width:5;}
+.hero{background:var(--beige);padding:28px 20px 24px;}
+.hero-inner{max-width:var(--max);margin:0 auto;}
+.hero h1{font-size:clamp(24px,6vw,32px);font-weight:700;margin:0 0 12px;line-height:1.2;}
+.hero p{font-size:15px;margin:0 0 8px;}
+.chip{max-width:100%;}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;}
+.legend span{display:flex;align-items:center;gap:6px;}
+.dot{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;}
+.dB{background:var(--B);}.dG{background:var(--G);}.dA{background:var(--A);}.dV{background:var(--V);}.dR{background:var(--R);}
+.bar{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:1px solid var(--rule);padding:10px 20px;}
+.tabs{max-width:var(--max);margin:0 auto;display:flex;gap:6px;}
+.tabs button{flex:1;font-weight:600;font-size:13.5px;border-radius:30px;padding:10px 6px;border:2px solid var(--brown-deep);background:transparent;cursor:pointer;}
+.tabs button.on{background:var(--brown-deep);color:#fbf5ea;}
+main{overflow-x:hidden;max-width:var(--max);margin:0 auto;padding:6px 20px 10px;}
+.sec-t{font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin:24px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--rule);}
+.sec-s{font-size:13.5px;color:var(--muted);margin:6px 0 12px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;}
+.chip{border:1.5px solid var(--rule);background:#fff;border-radius:30px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.chip.on{border-color:var(--brown-deep);background:var(--brown-deep);color:#fbf5ea;}
+.chip .dot{width:11px;height:11px;}
+.combo-l{font-size:13.5px;color:var(--muted);margin:16px 0 0;}
+.combo{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;}
+.combo .chip{max-width:100%;min-width:0;}
+.combo .chip .tx{min-width:0;}
+.combo .chip .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.meal-h{display:flex;align-items:center;gap:6px;margin:20px 0 4px;}
+.meal-h b{font-size:17px;margin-right:6px;}
+.nota{font-size:13px;font-style:italic;color:var(--muted);margin:2px 0 10px;}
+.slot{background:#fff;border:1px solid var(--beige-soft);border-radius:12px;margin-bottom:8px;overflow:hidden;}
+.slot-h{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;user-select:none;-webkit-user-select:none;}
+.slot-h .cat{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+.slot-h .ch{font-size:15.5px;font-weight:500;}
+.slot-h .ch.vuoto{color:var(--rust);font-weight:600;}
+.slot-h .arw{margin-left:auto;color:#b8ab9b;font-size:18px;}
+.slot.ok{background:var(--green-soft);border-color:#c9d8bf;}
+.opts{list-style:none;margin:0;padding:0 8px 8px;}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 8px;border-top:1px solid var(--beige-soft);font-size:15px;cursor:pointer;}
+.opt .q,.food .q{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:10px;}
+.opt.sel{color:var(--green);font-weight:600;}
+.opt small,.food small{display:block;font-size:12px;color:#8a7766;font-weight:400;}
+.done{display:none;margin:14px 0 6px;background:var(--green);color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:600;font-size:16px;}
+.done.on{display:block;}
+.libero{background:var(--beige-soft);border-radius:12px;padding:14px;font-size:14.5px;margin:14px 0;}
+.lnk{background:none;border:none;color:var(--rust);font-weight:600;font-size:14px;padding:8px 0;cursor:pointer;}
+.search{width:100%;border:1px solid var(--rule);border-radius:10px;padding:12px;font-family:inherit;font-size:16px;color:var(--brown);background:#fff;margin:12px 0 4px;}
+.grp-t{font-size:12px;font-weight:600;color:var(--rust);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px;}
+.food{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--beige-soft);border-radius:12px;padding:12px 14px;margin-bottom:7px;font-size:15px;cursor:pointer;}
+.sheet-bg{position:fixed;inset:0;background:rgba(74,53,39,.35);z-index:20;display:none;}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--cream);border-radius:18px 18px 0 0;max-height:82vh;overflow:auto;padding:18px 20px 28px;display:none;box-shadow:0 -6px 24px rgba(0,0,0,.12);}
+.sheet.on,.sheet-bg.on{display:block;}
+.sheet-in{max-width:var(--max);margin:0 auto;}
+.sheet h3{font-size:17px;margin:4px 0 4px;line-height:1.3;}
+.sheet .sub{font-size:13.5px;color:var(--muted);margin:0 0 12px;}
+.sheet .close{float:right;border:none;background:var(--beige);border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;}
+.wk{background:#fff;border:1px solid var(--beige-soft);border-radius:12px;padding:12px 14px;margin-bottom:7px;}
+.wk.sub{margin-left:22px;background:#fdfbf7;}
+.wk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.wk-h b{font-size:15px;font-weight:600;}
+.wk.sub .wk-h b{font-weight:500;font-size:14px;}
+.wk-h span{font-size:12.5px;color:var(--muted);text-align:right;}
+.wk-h span.ok{color:var(--green);font-weight:600;}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.pal button{width:34px;height:34px;border-radius:50%;border:2px solid var(--rule);background:#fff;cursor:pointer;padding:0;font-size:15px;color:#fff;}
+.pal button.on{background:var(--green);border-color:var(--green);}
+.pal button.on::after{content:"✓";}
+.pal button.min{border-style:dashed;border-color:var(--green);}
+.pal button.min.on{border-style:solid;}
+.reset{display:block;width:100%;margin:22px 0 6px;font-weight:600;font-size:15px;border-radius:30px;padding:12px 16px;border:2px solid var(--brown-deep);background:transparent;cursor:pointer;}
+.since{font-size:13px;color:var(--muted);text-align:center;margin:0 0 10px;}
+.spesa{display:block;text-align:center;background:var(--brown-deep);color:#fbf5ea;text-decoration:none;font-weight:600;font-size:15px;border-radius:30px;padding:13px 16px;margin:30px 0 8px;}
+.others{font-size:13.5px;text-align:center;margin:0 0 20px;}
+.others a{color:var(--rust);font-weight:600;text-decoration:none;}
+details.notes{background:var(--beige-soft);border-radius:12px;padding:14px 16px;margin:20px 0;font-size:14px;}
+details.notes summary{font-weight:600;cursor:pointer;}
+details.notes ul{margin:10px 0 0;padding-left:18px;}
+details.notes li{margin-bottom:6px;}
+.foot-note{font-size:13px;color:var(--muted);margin:16px 0 10px;}
+.empty{background:var(--beige-soft);border-radius:12px;padding:18px;font-size:15px;margin:26px 0;}
+.foot{display:flex;flex-wrap:wrap;margin-top:30px;}
+.foot-left,.foot-right{flex:1 1 260px;padding:20px 22px;font-size:13px;}
+.foot-left p{margin:2px 0;}
+.foot-right{background:var(--brown-deep);color:#f3e9db;display:flex;align-items:center;justify-content:center;text-align:center;}
+[hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<header class="topbar"><span class="eyebrow">CASSETTA DEGLI ATTREZZI</span><svg class="mark" viewBox="0 0 34 34"><path d="M4 4 H26 V26"/></svg></header>
+<section class="hero"><div class="hero-inner">
+<h1 id="ciao">La tua cassetta degli attrezzi</h1>
+<p>Puoi scambiare gli alimenti dello stesso colore, ognuno con la sua grammatura. L'unica regola: a ogni pasto ci sono tutti i suoi colori.</p>
+<div class="legend">
+<span><i class="dot dB"></i>proteina</span><span><i class="dot dG"></i>carboidrato</span><span><i class="dot dA"></i>grasso</span><span><i class="dot dV"></i>verdura</span><span><i class="dot dR"></i>zucchero</span>
+</div>
+</div></section>
+<div class="bar" id="bar"><div class="tabs">
+<button type="button" data-tab="componi" class="on">Componi</button>
+<button type="button" data-tab="scambia">Scambia</button>
+<button type="button" data-tab="settimana">Settimana</button>
+</div></div>
+<main>
+<div id="err" class="empty" hidden></div>
+<section id="componi"></section>
+<section id="scambia" hidden></section>
+<section id="settimana" hidden></section>
+<div id="sotto" hidden>
+<details class="notes"><summary>Da ricordare</summary><ul id="notes">
+<li>Le grammature sono sempre <b>a crudo</b>, se non è scritto diversamente.</li>
+<li><b>Insaporitori</b>: quantità così piccole da non contare. Qualche goccia di cioccolato, una spolverata di cacao o di grana, un velo di burro, un cucchiaio di ricotta, mezzo cucchiaino di miele, un pezzettino di dado, un cucchiaio di olive.</li>
+<li>Puoi mettere due proteine nello stesso pasto: mezza porzione di una e mezza dell'altra.</li>
+<li>I fagiolini contano come verdura. Mais e patate come carboidrato.</li>
+<li>50 g di legumi secchi (o farina o pasta 100% di legumi) valgono circa 150 g di legumi cotti o in scatola. La pasta 100% di legumi è la proteina del pasto.</li>
+<li>Al posto di 150 g di legumi puoi usare un panetto di tofu o tempeh (75-100 g).</li>
+<li>Polenta: da cotta pesa circa 4 volte la farina. 50 g di farina sono circa 200 g di polenta pronta.</li>
+<li>Olio extravergine: 10 g sono un cucchiaio da minestra colmo.</li>
+<li>Sughi pronti come pesto o sugo di noci contano come grasso.</li>
+</ul></details>
+<a class="spesa" id="spesa" href="#">🛒 La tua lista della spesa</a>
+<p class="others" id="others"></p>
+<p class="foot-note">Si salva da sola su questo telefono. Per averla sempre a portata di mano: Condividi → Aggiungi alla schermata Home.</p>
+</div>
+</main>
+<div class="sheet-bg" id="sheetbg"></div>
+<div class="sheet" id="sheet"><div class="sheet-in" id="sheetin"></div></div>
+<div class="foot"><div class="foot-left"><p><b>Mariastella Pollini</b> · Biologa nutrizionista</p><p>pollini-m@hotmail.com</p></div><div class="foot-right">Materiale riservato ai membri del percorso online</div></div>
+<script>
+(function(){
+  var ORD = ["B","G","A","V","R"];
+  var CAT = {B:"Proteina", G:"Carboidrato", A:"Grasso", V:"Verdura", R:"Zucchero"};
+  var GRP = {c:"Colazione", s:"Spuntini", pre:"Prima dell'allenamento", p:"Pranzo e cena"};
+  var SPESA = "https://mariastellapollini.github.io/moduli-stella/spesa-";
+  var STAG = [["inverno","❄️ Inverno"],["primavera","🌸 Primavera"],["estate","☀️ Estate"],["autunno","🍂 Autunno"]];
+  var D, st, KEY;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(t){ var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function dot(c){ return '<i class="dot d' + c + '"></i>'; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+
+  function b64bytes(s){
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+  function decode(h){
+    if (h.indexOf("z1.") !== 0) return Promise.reject(new Error("formato"));
+    var bytes = b64bytes(h.slice(3));
+    var ds = new DecompressionStream("deflate-raw");
+    return new Response(new Blob([bytes]).stream().pipeThrough(ds)).text().then(JSON.parse);
+  }
+
+  /* ---------- logica cassetta ---------- */
+  function food(i){ var a = D.a[i]; return {i:i, c:a[0], n:a[1], q:a[2] || ""}; }
+  function colorsOf(day){
+    var s = {};
+    day.forEach(function(i){ s[D.a[i][0]] = 1; });
+    return ORD.filter(function(c){ return s[c]; });
+  }
+  // combinazioni di colori di un pasto (giorni con lo stesso insieme di colori)
+  function combos(m){
+    var out = [], seen = {};
+    m.g.forEach(function(day){
+      if (day === "L" || !day.length) return;
+      var cs = colorsOf(day), k = cs.join("");
+      if (seen[k] != null) return;
+      seen[k] = out.length;
+      out.push({k:k, cols:cs, es:day.map(function(i){ return D.a[i][1]; })});
+    });
+    return out;
+  }
+  // alimenti di un colore che si possono usare in un pasto (stesso gruppo)
+  function pool(m, c){
+    var ids = {}, inThis = {};
+    D.p.forEach(function(mm){
+      var ok = mm.k === m.k || (m.k === "pre" && mm.k === "s" && (c === "G" || c === "R"));
+      if (!ok) return;
+      mm.g.forEach(function(day){
+        if (day === "L") return;
+        day.forEach(function(i){ if (D.a[i][0] === c) { ids[i] = 1; if (mm === m) inThis[i] = 1; } });
+      });
+    });
+    var list = Object.keys(ids).map(Number);
+    // stesso alimento con grammature diverse: tengo quella di questo pasto
+    var byName = {};
+    list.forEach(function(i){ var n = D.a[i][1].toLowerCase(); (byName[n] = byName[n] || []).push(i); });
+    list = list.filter(function(i){
+      var same = byName[D.a[i][1].toLowerCase()];
+      if (same.length < 2) return true;
+      var here = same.filter(function(j){ return inThis[j]; });
+      return here.length ? inThis[i] : true;
+    });
+    return list.map(food).sort(function(x, y){ return x.n.localeCompare(y.n, "it"); });
+  }
+  // in quali pasti compare un alimento
+  function where(i){
+    var t = [];
+    D.p.forEach(function(m){
+      if (m.g.some(function(d){ return d !== "L" && d.indexOf(i) >= 0; }) && t.indexOf(m.t) < 0) t.push(m.t.toLowerCase());
+    });
+    return t;
+  }
+  function groupFoods(k){
+    var ids = {};
+    D.p.forEach(function(m){ if (m.k !== k) return; m.g.forEach(function(d){ if (d !== "L") d.forEach(function(i){ ids[i] = 1; }); }); });
+    return Object.keys(ids).map(Number).map(food);
+  }
+  function dupLabel(f, list){
+    var dup = list.some(function(o){ return o.i !== f.i && o.n.toLowerCase() === f.n.toLowerCase(); });
+    return dup ? "a " + where(f.i).join(" e a ") : "";
+  }
+
+  /* ---------- Componi ---------- */
+  function drawComponi(){
+    var mi = st.meal || 0, m = D.p[mi];
+    var h = '<p class="sec-s" style="margin-top:16px">Scegli il pasto e tocca un alimento per ogni colore.</p><div class="chips">';
+    D.p.forEach(function(mm, j){
+      h += '<button type="button" class="chip' + (j === mi ? " on" : "") + '" data-meal="' + j + '">' + esc(mm.t) + '</button>';
+    });
+    h += "</div>";
+    var cb = combos(m);
+    var ck = st.combo[mi];
+    if (!cb.some(function(c){ return c.k === ck; })) ck = cb.length ? cb[0].k : "";
+    if (cb.length > 1) {
+      h += '<p class="combo-l">' + (m.k === "s" ? "Il tuo spuntino può essere:" : "Puoi farlo così:") + '</p><div class="chips combo">';
+      cb.forEach(function(c){
+        h += '<button type="button" class="chip' + (c.k === ck ? " on" : "") + '" data-combo="' + c.k + '">' +
+          c.cols.map(dot).join("") + '<span class="tx">' + esc(c.es.join(" + ").toLowerCase()) + '</span></button>';
+      });
+      h += "</div>";
+    }
+    var cur = cb.filter(function(c){ return c.k === ck; })[0];
+    if (cur) {
+      h += '<div class="meal-h"><b>' + esc(m.t) + '</b>' + cur.cols.map(dot).join("") + '</div>';
+      if (m.k === "pre") h += '<p class="nota">Solo carboidrati e zuccheri, niente proteine: le proteine dopo l’allenamento.</p>';
+      if (m.nota) h += '<p class="nota">' + esc(m.nota) + '</p>';
+      var tutti = true;
+      cur.cols.forEach(function(c){
+        var key = mi + "|" + ck + "|" + c, sel = st.pick[key], open = st.open === key;
+        var opts = pool(m, c);
+        var sf = sel != null && opts.some(function(o){ return o.i === sel; }) ? food(sel) : null;
+        if (!sf) tutti = false;
+        h += '<div class="slot' + (sf ? " ok" : "") + '"><div class="slot-h" data-slot="' + key + '">' + dot(c) +
+          '<div><div class="cat">' + CAT[c] + '</div><div class="ch' + (sf ? "" : " vuoto") + '">' +
+          (sf ? esc(sf.n) + (sf.q ? " · " + esc(sf.q) : "") : "Scegli") + '</div></div><span class="arw">' + (open ? "▴" : "▾") + '</span></div>';
+        if (open) {
+          h += '<ul class="opts">';
+          opts.forEach(function(o){
+            h += '<li class="opt' + (sf && sf.i === o.i ? " sel" : "") + '" data-pick="' + key + '" data-f="' + o.i + '"><span>' + esc(o.n) + '</span><span class="q">' + esc(o.q) + '</span></li>';
+          });
+          h += "</ul>";
+        }
+        h += "</div>";
+      });
+      h += '<div class="done' + (tutti ? " on" : "") + '">Pasto completo ✓</div>';
+      if (Object.keys(st.pick).some(function(k){ return k.indexOf(mi + "|" + ck + "|") === 0; }))
+        h += '<button type="button" class="lnk" data-clear="' + mi + "|" + ck + '">Ricomincia questo pasto</button>';
+    }
+    var nl = m.g.filter(function(d){ return d === "L"; }).length;
+    if (nl) h += '<p class="libero">' + (nl === 1 ? "Una volta" : nl + " volte") + ' a settimana questo pasto è <b>libero</b>: goditelo, senza colori da contare.</p>';
+    $("componi").innerHTML = h;
+  }
+
+  $("componi").addEventListener("click", function(e){
+    var t;
+    if ((t = e.target.closest("[data-meal]"))) { st.meal = +t.dataset.meal; st.open = null; }
+    else if ((t = e.target.closest("[data-combo]"))) { st.combo[st.meal || 0] = t.dataset.combo; st.open = null; }
+    else if ((t = e.target.closest("[data-slot]"))) { st.open = st.open === t.dataset.slot ? null : t.dataset.slot; }
+    else if ((t = e.target.closest("[data-pick]"))) {
+      st.pick[t.dataset.pick] = +t.dataset.f;
+      // apro il prossimo colore ancora da scegliere
+      var p = t.dataset.pick.split("|"), m = D.p[+p[0]];
+      var cur = combos(m).filter(function(c){ return c.k === p[1]; })[0];
+      st.open = null;
+      if (cur) cur.cols.some(function(c){ var k = p[0] + "|" + p[1] + "|" + c; if (st.pick[k] == null) { st.open = k; return true; } });
+    }
+    else if ((t = e.target.closest("[data-clear]"))) {
+      Object.keys(st.pick).forEach(function(k){ if (k.indexOf(t.dataset.clear + "|") === 0) delete st.pick[k]; });
+      st.open = null;
+    }
+    else return;
+    save(); drawComponi();
+  });
+
+  /* ---------- Scambia ---------- */
+  function drawScambia(){
+    var h = '<input class="search" id="cerca" type="search" placeholder="Cerca un alimento…" autocomplete="off">' +
+      '<p class="sec-s">Tocca l’alimento che vuoi cambiare: vedi cosa puoi mettere al suo posto, ognuno con la sua grammatura.</p><div id="flist">';
+    ["c","s","pre","p"].forEach(function(k){
+      var list = groupFoods(k);
+      if (!list.length) return;
+      list.sort(function(x, y){ return ORD.indexOf(x.c) - ORD.indexOf(y.c) || x.n.localeCompare(y.n, "it"); });
+      h += '<div class="fg"><h3 class="grp-t">' + GRP[k] + '</h3>';
+      list.forEach(function(f){
+        var dl = dupLabel(f, list);
+        h += '<div class="food" data-k="' + k + '" data-f="' + f.i + '" data-s="' + esc(f.n.toLowerCase()) + '">' + dot(f.c) +
+          '<span>' + esc(f.n) + (dl ? "<small>" + esc(dl) + "</small>" : "") + '</span><span class="q">' + esc(f.q) + '</span></div>';
+      });
+      h += "</div>";
+    });
+    $("scambia").innerHTML = h + "</div>";
+  }
+  function openSheet(k, i){
+    var f = food(i);
+    var m = D.p.filter(function(mm){ return mm.k === k; })[0];
+    var list = pool(m, f.c);
+    if (k === "p") list = groupFoods("p").filter(function(o){ return o.c === f.c; }).sort(function(x, y){ return x.n.localeCompare(y.n, "it"); });
+    var all = list;
+    list = list.filter(function(o){ return o.i !== f.i; });
+    var h = '<button type="button" class="close" data-close="1">×</button>' +
+      '<h3>' + dot(f.c) + ' Al posto di ' + esc(f.n.toLowerCase()) + (f.q ? " (" + esc(f.q) + ")" : "") + '</h3>' +
+      '<p class="sub">puoi mettere, ' + (k === "p" ? "a pranzo o a cena" : k === "c" ? "a colazione" : k === "s" ? "allo spuntino" : "prima dell’allenamento") + ':</p>';
+    if (!list.length) h += '<p class="sub">Per ora nella tua cassetta non ci sono altri alimenti di questo colore qui. Scrivimi e lo vediamo insieme.</p>';
+    list.forEach(function(o){
+      var dl = dupLabel(o, all);
+      h += '<div class="food">' + dot(o.c) + '<span>' + esc(o.n) + (dl ? "<small>" + esc(dl) + "</small>" : "") + '</span><span class="q">' + esc(o.q) + '</span></div>';
+    });
+    $("sheetin").innerHTML = h;
+    $("sheet").classList.add("on"); $("sheetbg").classList.add("on");
+  }
+  function closeSheet(){ $("sheet").classList.remove("on"); $("sheetbg").classList.remove("on"); }
+  $("scambia").addEventListener("click", function(e){
+    var t = e.target.closest(".food[data-f]");
+    if (t) openSheet(t.dataset.k, +t.dataset.f);
+  });
+  $("scambia").addEventListener("input", function(e){
+    if (e.target.id !== "cerca") return;
+    var q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll("#flist .food").forEach(function(el){ el.hidden = q && el.dataset.s.indexOf(q) < 0; });
+    document.querySelectorAll("#flist .fg").forEach(function(g){ g.hidden = !g.querySelector(".food:not([hidden])"); });
+  });
+  $("sheetbg").addEventListener("click", closeSheet);
+  $("sheet").addEventListener("click", function(e){ if (e.target.closest("[data-close]")) closeSheet(); });
+
+  /* ---------- Settimana ---------- */
+  function rowHtml(key, label, n, min, txt, sub){
+    var c = st.w[key] || 0;
+    var ok = min && c >= min;
+    var h = '<div class="wk' + (sub ? " sub" : "") + '"><div class="wk-h"><b>' + esc(label) + '</b><span' + (ok ? ' class="ok"' : "") + '>' + (ok ? "✓ " : "") + esc(txt) + '</span></div><div class="pal">';
+    for (var i = 0; i < n; i++)
+      h += '<button type="button" aria-label="' + esc(label) + " " + (i + 1) + '" class="' + (i < c ? "on" : "") + (min && i < min ? " min" : "") + '" data-w="' + key + '" data-i="' + i + '"></button>';
+    return h + "</div></div>";
+  }
+  function drawSettimana(){
+    var h = '<p class="sec-s" style="margin-top:16px">Tocca un pallino ogni volta che lo mangi. I pallini tratteggiati sono quelli da raggiungere.</p>';
+    if (st.since) h += '<p class="since">Settimana iniziata ' + esc(st.since) + '</p>';
+    h += '<h2 class="sec-t">Quante volte a settimana</h2>';
+    (D.q || []).forEach(function(r, j){ h += rowHtml("q" + j, r[0], r[1], r[2], r[3], r[4]); });
+    if (D.m && D.m.length) {
+      h += '<h2 class="sec-t">Il resto della settimana</h2>';
+      D.m.forEach(function(r, j){ h += rowHtml("m" + j, r[0], r[1], 0, r[2], 0); });
+    }
+    h += '<button type="button" class="reset" id="nuova">Nuova settimana</button>';
+    $("settimana").innerHTML = h;
+  }
+  $("settimana").addEventListener("click", function(e){
+    var t = e.target.closest("[data-w]");
+    if (t) {
+      var k = t.dataset.w, i = +t.dataset.i, c = st.w[k] || 0;
+      st.w[k] = (i === c - 1) ? i : i + 1;
+      if (!st.since) st.since = "il " + new Date().toLocaleDateString("it-IT", {weekday:"long", day:"numeric", month:"long"});
+      save(); drawSettimana(); return;
+    }
+    if (e.target.id === "nuova") {
+      if (!confirm("Vuoi svuotare i pallini e ricominciare la settimana?")) return;
+      st.w = {}; st.since = ""; save(); drawSettimana();
+    }
+  });
+
+  /* ---------- schede ---------- */
+  function tab(name){
+    st.tab = name;
+    document.querySelectorAll(".tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === name); });
+    ["componi","scambia","settimana"].forEach(function(s){ $(s).hidden = s !== name; });
+    save();
+  }
+  document.querySelector(".tabs").addEventListener("click", function(e){
+    var b = e.target.closest("[data-tab]"); if (!b) return;
+    tab(b.dataset.tab);
+    var top = $("bar").offsetTop;
+    if (window.scrollY > top) window.scrollTo({top: top, behavior: "smooth"});
+  });
+
+  function spesa(){
+    var mo = new Date().getMonth();
+    var s = mo === 11 || mo < 2 ? 0 : mo < 5 ? 1 : mo < 8 ? 2 : 3;
+    $("spesa").href = SPESA + STAG[s][0] + "/";
+    $("spesa").textContent = "🛒 La tua lista della spesa " + STAG[s][1].split(" ")[0];
+    $("others").innerHTML = "Le altre stagioni: " + STAG.filter(function(x, j){ return j !== s; })
+      .map(function(x){ return '<a href="' + SPESA + x[0] + '/">' + x[1] + "</a>"; }).join(" · ");
+  }
+
+  function start(data){
+    D = data;
+    KEY = "cassetta::" + (D.id || "x") + "::v1";
+    st = {tab:"componi", meal:0, combo:{}, pick:{}, open:null, w:{}, since:""};
+    try { var raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch(e){}
+    if (st.meal >= D.p.length) st.meal = 0;
+    if (D.n) { $("ciao").textContent = "Ciao " + D.n + " 👋"; document.title = "La cassetta di " + D.n; }
+    (D.x || []).forEach(function(t){ var li = document.createElement("li"); li.textContent = t; $("notes").appendChild(li); });
+    drawComponi(); drawScambia(); drawSettimana(); spesa();
+    $("sotto").hidden = false;
+    tab(st.tab || "componi");
+  }
+  function fail(msg){
+    $("err").innerHTML = msg; $("err").hidden = false;
+    document.querySelector(".bar").hidden = true;
+  }
+
+  var h = location.hash.slice(1);
+  if (!h) { try { h = localStorage.getItem("cassetta::ultimo") || ""; } catch(e){} }
+  if (!h) { fail("Per aprire la tua cassetta degli attrezzi usa il link personale che ti ho mandato su WhatsApp."); return; }
+  if (typeof DecompressionStream === "undefined") { fail("Questo browser è un po’ vecchio per aprire la cassetta. Prova ad aggiornare il telefono, oppure scrivimi."); return; }
+  decode(h).then(function(data){
+    try { localStorage.setItem("cassetta::ultimo", h); } catch(e){}
+    start(data);
+  }).catch(function(){
+    fail("Il link sembra incompleto. Riaprilo dal messaggio che ti ho mandato, toccandolo direttamente.");
+  });
+})();
+</script>
+</body>
+</html>
