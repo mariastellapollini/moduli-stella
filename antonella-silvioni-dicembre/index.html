@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecco su cosa lavoriamo questo mese · Mariastella Pollini</title>
+<style>
+  :root{
+    --cream:#f2ead9;
+    --cream-card:#e9ded0;
+    --cream-card-2:#efe6d6;
+    --sage:#7f9574;
+    --sage-deep:#5c7052;
+    --mocha:#6b5039;
+    --mocha-deep:#4f3a29;
+    --terracotta:#b76a45;
+    --ink:#2b241a;
+    --ink-soft:#5a4d3d;
+    --rule:#d8c9ac;
+    --max:760px;
+  }
+  :root[data-theme="dark"]{
+    --cream:#1d1912;
+    --cream-card:#2a231a;
+    --cream-card-2:#251f17;
+    --sage:#93a687;
+    --sage-deep:#a9baa0;
+    --terracotta:#d99269;
+    --ink:#ecdfc9;
+    --ink-soft:#c9b89e;
+    --rule:#3c3324;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --cream:#1d1912;
+      --cream-card:#2a231a;
+      --cream-card-2:#251f17;
+      --sage:#93a687;
+      --sage-deep:#a9baa0;
+      --terracotta:#d99269;
+      --ink:#ecdfc9;
+      --ink-soft:#c9b89e;
+      --rule:#3c3324;
+    }
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    margin:0;
+  }
+  .page{max-width:var(--max);margin:0 auto;padding:0 24px 96px;}
+  .cover{padding:64px 24px 40px;text-align:center;}
+  .eyebrow{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:13px;letter-spacing:0.32em;text-transform:uppercase;color:var(--sage-deep);margin:0 0 18px;}
+  h1.title{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:700;font-size:clamp(30px,6vw,46px);letter-spacing:0.02em;margin:0 0 8px;text-wrap:balance;color:var(--ink);}
+  .subtitle{font-size:18px;color:var(--ink-soft);max-width:520px;margin:0 auto;text-wrap:balance;}
+  .cover-rule{width:64px;height:2px;background:var(--terracotta);margin:28px auto;border:none;}
+  .by-line{font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sage-deep);}
+  .section-bar{background:var(--sage);color:#fbf7ee;padding:14px 22px;border-radius:2px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:48px 0 24px;break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid;}
+  :root[data-theme="dark"] .section-bar{color:#20291c;}
+  @media (prefers-color-scheme: dark){ .section-bar{color:#20291c;} }
+  .section-bar h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:15px;letter-spacing:0.28em;text-transform:uppercase;margin:0;color:inherit;}
+  .section-bar .tag{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.85;color:inherit;white-space:nowrap;}
+  p{margin:0 0 16px;max-width:65ch;}
+  .lede{font-size:17px;color:var(--ink-soft);text-align:center;}
+
+  .checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .checklist li{display:flex;align-items:flex-start;gap:14px;background:var(--cream-card);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;break-inside:avoid;page-break-inside:avoid;}
+  .checklist .mark{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--sage);color:#fbf7ee;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;}
+  :root[data-theme="dark"] .checklist .mark{color:#20291c;}
+  @media (prefers-color-scheme: dark){ .checklist .mark{color:#20291c;} }
+  .checklist .txt{margin:0;}
+  .checklist .txt b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px;}
+  .checklist .txt span{display:block;color:var(--ink-soft);font-size:13.5px;}
+
+  .tip{background:var(--mocha);color:#f6ecdd;border-radius:4px;padding:16px 20px;margin:28px 0 0;font-size:14.5px;break-inside:avoid;page-break-inside:avoid;text-align:center;}
+  .tip p{margin:0;max-width:none;color:#f6ecdd;}
+  .tip p strong{color:#fff;}
+  .closing{text-align:center;padding:56px 24px 8px;}
+  .closing p{margin:0 auto 14px;max-width:52ch;}
+  .signature{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--sage-deep);margin-top:20px;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <p class="eyebrow">Mariastella Pollini · Biologa Nutrizionista</p>
+    <h1 class="title">Ecco su cosa<br>lavoriamo questo mese</h1>
+    <p class="subtitle">Antonella</p>
+    <hr class="cover-rule">
+    <p class="by-line">Recap della nostra chiacchierata</p>
+  </div>
+
+  <p class="lede">Oggi l&#39;hai detto tu: dopo una giornata di corse, <strong>il cibo è il tuo momento di relax</strong>. Adesso lavoriamo su due cose: <strong>togliere la fatica decisionale</strong> preparando prima tempo e ambiente, e <strong>cavalcare l&#39;onda</strong> dell&#39;impulso.</p>
+
+  <div class="section-bar">
+    <h2>I tuoi prossimi step</h2>
+    <span class="tag">Da fare questo mese</span>
+  </div>
+
+  <ul class="checklist">
+    <li>
+      <span class="mark">✓</span>
+      <p class="txt"><b>Questo ponte vai alla Feltrinelli</b><span>Prenditi due ore senza fretta: leggi le trame, guarda le recensioni, lasciati ispirare. Libri di carta, il Kindle lascialo stare. Compra una pila che ti basti almeno per due mesi.</span></p>
+    </li>
+    <li>
+      <span class="mark">✓</span>
+      <p class="txt"><b>Crea il tuo angolo lettura</b><span>Uno spazio della casa solo tuo, già pronto, dove leggi solo tu e solo quei libri. Così mentre torni a casa sai già dove vai e hai voglia di andare avanti con la storia.</span></p>
+    </li>
+    <li>
+      <span class="mark">✓</span>
+      <p class="txt"><b>Mezz&#39;ora in calendario, tutti i giorni</b><span>Mettila in agenda come l&#39;appuntamento di oggi con me, per esempio dalle 17:30 alle 18 mentre tua figlia è in piscina. Telefono lontano, niente notifiche, non sei reperibile. In casa dillo chiaro: fa parte del percorso con la nutrizionista, dai pure la colpa a me.</span></p>
+    </li>
+    <li>
+      <span class="mark">✓</span>
+      <p class="txt"><b>Cavalca l&#39;onda dell&#39;impulso</b><span>Quando arriva la voglia di aprire il frigo, fermati e chiediti: cosa sto provando adesso? Ansia, agitazione, stress? Cosa succede se aspetto? L&#39;impulso sale, arriva al picco e in 15-20 minuti si infrange. Stacci sopra e scrivimi su WhatsApp, a flusso, quello che ti passa per la testa: non mi disturbi, leggo anche il giorno dopo.</span></p>
+    </li>
+    <li>
+      <span class="mark">✓</span>
+      <p class="txt"><b>Usa la lista della spesa interattiva</b><span>Nel tuo spazio personale, Modulo 1, sezione Fai la spesa: apri la lista dell&#39;inverno e nell&#39;ultima pagina trovi il link. Salvala sulla home del telefono e segna quello che finisce. In casa tieni sempre gli alimenti salva tempo: verdura già tagliata, gnocchi, pasta ripiena, legumi in scatola, uova, mozzarella, primo sale, ricotta.</span></p>
+    </li>
+    <li>
+      <span class="mark">✓</span>
+      <p class="txt"><b>Cena in 5 minuti, per tutta la famiglia</b><span>Serata piadina: macinata in padella con la verza e salsa di soia, piadine grandi per loro e quella da 80 g per te. Serata gnocchi con ragù di lenticchie. Parti da quello che mangiano loro e completalo con i colori della tua cassetta e le tue porzioni.</span></p>
+    </li>
+    <li>
+      <span class="mark">✓</span>
+      <p class="txt"><b>Il pane nel piatto prima di iniziare</b><span>La cena di ieri era perfetta: cavolfiore, due uova, olio e pecorino, c&#39;erano tutti i colori. Pesa una volta il tuo pane per capire quante fette fanno 50 g (circa due), mettile nel piatto e falle durare. Mangia piano: 20 masticazioni a boccone, almeno 20 minuti a pasto.</span></p>
+    </li>
+    <li>
+      <span class="mark">✓</span>
+      <p class="txt"><b>Prendi le circonferenze</b><span>Ti serve un metro da sarta lungo, quello che hai arriva solo a 100 cm. Le istruzioni sono nel tuo spazio personale, sezione &quot;I tuoi dati fisici&quot;. La bilancia per ora lasciala da parte.</span></p>
+    </li>
+
+  </ul>
+
+  <div class="tip">
+    <p><strong>Prossima call:</strong> giovedì 21 gennaio, ore 17:00. Il primo passo è già questo ponte, in libreria: goditelo.</p>
+  </div>
+
+  <div class="closing">
+    <p class="signature">Ci vediamo in call,<br>Mariastella 🍃</p>
+  </div>
+
+</div>
+</body>
+</html>
