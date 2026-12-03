@@ -264,7 +264,7 @@ details.notes li{margin-bottom:6px;}
       var k = c[0], q = D.q[k];
       if (!q) return;
       var n = t[k] || 0, lo = q[0], hi = q[1], cls = "", msg = "";
-      if (hi && n > hi) {
+      if (hi && n > hi && !c[4]) {
         cls = " over";
         msg = '<p class="msg">Questa settimana un po’ di più. Nessun problema: la prossima riequilibri.</p>';
       } else if (c[4] && lo) {
@@ -278,11 +278,11 @@ details.notes li{margin-bottom:6px;}
         '<div class="wk-b"><button type="button" data-m="' + k + '" aria-label="togli">−</button><button type="button" class="plus" data-p="' + k + '" aria-label="aggiungi">+</button></div></div>';
       var tot = Math.max(hi || lo, n);
       h += '<div class="pips">';
-      for (var i = 0; i < tot; i++) h += '<i class="' + (i < n ? (hi && i >= hi ? "x" : "on") : "") + '"></i>';
+      for (var i = 0; i < tot; i++) h += '<i class="' + (i < n ? (hi && i >= hi && !c[4] ? "x" : "on") : "") + '"></i>';
       h += "</div>" + msg;
       // suggerimento dalla settimana scorsa
       var l = st.last && st.last[k];
-      if (l != null && hi && l > hi) {
+      if (l != null && hi && l > hi && !c[4]) {
         var a = Math.max(0, 2 * hi - l);
         h += '<p class="last">La scorsa settimana: ' + l + ". Questa settimana prova con " + (a === 0 ? "0-1" : a + "-" + (a + 1)) + " e torni in media.</p>";
       } else if (l != null && c[4] && lo && l < lo) {
