@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cassetta">
+<meta name="theme-color" content="#faf6ee">
+<meta name="robots" content="noindex">
+<title>La tua cassetta degli attrezzi - Mariastella Pollini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf6ee;--beige:#ead9c5;--beige-soft:#f1e6d6;--brown:#4a3527;--brown-deep:#55402e;--rule:#d9c6ac;--rust:#9c6248;--green:#5c7a52;--green-soft:#eaf0e6;--muted:#7a6754;--max:720px;
+--B:#2f86c1;--Bt:#e1eef8;--G:#e2b31c;--Gt:#fbf2cf;--A:#ec8a26;--At:#fce6cf;--V:#5c9a43;--Vt:#e2efd9;--R:#d6605a;--Rt:#f8dedc;--warm:#f6e3cf;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--cream);}
+body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--brown);line-height:1.5;-webkit-font-smoothing:antialiased;}
+button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent;}
+.topbar{display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:24px 20px 18px;}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.12em;}
+.mark{width:30px;height:30px;}.mark path{fill:none;stroke:var(--brown);stroke-width:5;}
+.hero{background:var(--beige);padding:28px 20px 24px;}
+.hero-inner{max-width:var(--max);margin:0 auto;}
+.hero h1{font-size:clamp(24px,6vw,32px);font-weight:700;margin:0 0 12px;line-height:1.2;}
+.hero p{font-size:15px;margin:0 0 8px;}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;}
+.legend span{display:flex;align-items:center;gap:6px;}
+.dot{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;}
+.dB{background:var(--B);}.dG{background:var(--G);}.dA{background:var(--A);}.dV{background:var(--V);}.dR{background:var(--R);}
+main{max-width:var(--max);margin:0 auto;padding:6px 20px 10px;}
+.sec-t{font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--rule);}
+.sec-s{font-size:13.5px;color:var(--muted);margin:6px 0 10px;}
+/* tabella */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 14px 6px;}
+table.cas{border-collapse:separate;border-spacing:5px;}
+.cas thead th{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--brown-deep);color:#fbf5ea;border-radius:8px;padding:7px 6px;}
+.cas thead th.corner{background:var(--cream);position:sticky;left:0;z-index:3;}
+.cas th.meal{position:sticky;left:0;z-index:2;background:var(--beige);border-radius:8px;width:82px;min-width:82px;max-width:82px;padding:8px 7px;text-align:left;vertical-align:top;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;box-shadow:-6px 0 0 var(--cream);overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;font-size:11px;}
+.cas th.meal i{display:block;font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;font-size:11px;color:var(--muted);margin-top:4px;}
+.cas td{vertical-align:top;width:142px;min-width:142px;max-width:142px;padding:0;}
+.fi{position:relative;display:block;width:100%;text-align:left;border:none;border-left:5px solid;border-radius:8px;padding:7px 24px 7px 9px;margin:0 0 5px;font-size:12.5px;line-height:1.3;cursor:pointer;user-select:none;-webkit-user-select:none;}
+.fi b{display:block;font-size:12.5px;font-weight:700;margin-top:2px;}
+.fi .ic{position:absolute;right:5px;top:5px;font-size:12px;}
+.fi.cB{background:var(--Bt);border-color:var(--B);}.fi.cG{background:var(--Gt);border-color:var(--G);}.fi.cA{background:var(--At);border-color:var(--A);}.fi.cV{background:var(--Vt);border-color:var(--V);}.fi.cR{background:var(--Rt);border-color:var(--R);}
+.fi.cN{background:#fff;border-color:var(--rule);}
+.esempio{background:var(--brown-deep);color:#fbf5ea;border-radius:12px;padding:13px 16px;font-size:14.5px;margin:16px 0 0;}
+.fi.on{box-shadow:inset 0 0 0 2px var(--green);}
+.fi.on .ic{display:none;}
+.fi.on::after{content:"✓";position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.fx{font-size:12px;font-style:italic;color:var(--muted);padding:2px 4px 6px;}
+.lib{background:var(--warm);border-radius:8px;padding:12px 9px;font-size:13px;font-weight:600;text-align:center;}
+.vu{color:#c9b9a5;text-align:center;padding:8px 0;font-size:13px;}
+.hint{font-size:12.5px;color:var(--muted);text-align:right;margin:2px 0 0;}
+/* settimana */
+.medie{background:var(--beige-soft);border-radius:12px;padding:14px 16px;font-size:14.5px;margin:12px 0 10px;}
+.medie p{margin:0 0 6px;}.medie p:last-child{margin:0;}
+.since{font-size:13px;color:var(--muted);margin:0 0 10px;}
+.wk{background:#fff;border:1px solid var(--beige-soft);border-radius:12px;padding:12px 12px 12px 14px;margin-bottom:8px;}
+.wk.sub{margin-left:22px;background:#fdfbf7;}
+.wk.ok{background:var(--green-soft);border-color:#c9d8bf;}
+.wk.over{background:var(--warm);border-color:#e9cfb3;}
+.wk-r{display:flex;align-items:center;gap:10px;}
+.wk-i{font-size:22px;flex:none;width:28px;text-align:center;}
+.wk.sub .wk-i{font-size:18px;}
+.wk-t{flex:1;min-width:0;}
+.wk-t b{display:block;font-size:15px;font-weight:600;line-height:1.25;}
+.wk.sub .wk-t b{font-size:14px;font-weight:500;}
+.wk-t span{display:block;font-size:12.5px;color:var(--muted);}
+.wk-n{font-weight:700;font-size:15px;white-space:nowrap;}
+.wk-b{display:flex;gap:6px;flex:none;}
+.wk-b button{width:36px;height:36px;border-radius:50%;border:2px solid var(--brown-deep);background:transparent;font-size:19px;font-weight:600;line-height:1;cursor:pointer;padding:0;}
+.wk-b button.plus{background:var(--brown-deep);color:#fbf5ea;}
+.pips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0 38px;}
+.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--rule);background:#fff;}
+.pips i.on{background:var(--green);border-color:var(--green);}
+.pips i.x{background:#d9a57c;border-color:#d9a57c;}
+.grp-t{font-size:12px;font-weight:600;color:var(--rust);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px;}
+.msg{font-size:13.5px;margin:8px 0 0 38px;}
+.msg.ok{color:var(--green);font-weight:600;}
+.last{font-size:13px;color:var(--rust);margin:6px 0 0 38px;}
+.reset{display:block;width:100%;margin:18px 0 6px;font-weight:600;font-size:15px;border-radius:30px;padding:12px 16px;border:2px solid var(--brown-deep);background:transparent;cursor:pointer;}
+.spesa{display:block;text-align:center;background:var(--brown-deep);color:#fbf5ea;text-decoration:none;font-weight:600;font-size:15px;border-radius:30px;padding:13px 16px;margin:28px 0 8px;}
+.others{font-size:13.5px;text-align:center;margin:0 0 20px;}
+.others a{color:var(--rust);font-weight:600;text-decoration:none;}
+details.notes{background:var(--beige-soft);border-radius:12px;padding:14px 16px;margin:20px 0;font-size:14px;}
+details.notes summary{font-weight:600;cursor:pointer;}
+details.notes ul{margin:10px 0 0;padding-left:18px;}
+details.notes li{margin-bottom:6px;}
+.foot-note{font-size:13px;color:var(--muted);margin:16px 0 10px;}
+.empty{background:var(--beige-soft);border-radius:12px;padding:18px;font-size:15px;margin:26px 0;}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--brown-deep);color:#fbf5ea;border-radius:30px;padding:11px 18px;font-size:14px;font-weight:500;opacity:0;transition:all .25s;z-index:30;max-width:90vw;text-align:center;pointer-events:none;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+.foot{display:flex;flex-wrap:wrap;margin-top:30px;}
+.foot-left,.foot-right{flex:1 1 260px;padding:20px 22px;font-size:13px;}
+.foot-left p{margin:2px 0;}
+.foot-right{background:var(--brown-deep);color:#f3e9db;display:flex;align-items:center;justify-content:center;text-align:center;}
+[hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<header class="topbar"><span class="eyebrow">CASSETTA DEGLI ATTREZZI</span><svg class="mark" viewBox="0 0 34 34"><path d="M4 4 H26 V26"/></svg></header>
+<section class="hero"><div class="hero-inner">
+<h1 id="ciao">La tua cassetta degli attrezzi</h1>
+<p class="esempio" id="esempio" hidden>Questa è una cassetta di <b>esempio</b>, per farti vedere come funziona. La tua la personalizzo io e te la mando dopo la nostra call.</p>
+<p>Quando mangi qualcosa, toccalo nella tabella: la tua settimana si aggiorna da sola.</p>
+<p>Puoi scambiare gli alimenti dello stesso colore tra i giorni, ognuno con la sua grammatura. A ogni pasto mangi tutti i suoi colori.</p>
+<div class="legend">
+<span><i class="dot dB"></i>proteina</span><span><i class="dot dG"></i>carboidrato</span><span><i class="dot dA"></i>grasso</span><span><i class="dot dV"></i>verdura</span><span><i class="dot dR"></i>zucchero</span>
+</div>
+</div></section>
+<main>
+<div id="err" class="empty" hidden></div>
+<div id="tutto" hidden>
+<h2 class="sec-t">La tua cassetta</h2>
+<p class="sec-s">Grammi a crudo. I giorni non vanno seguiti in ordine.</p>
+<div class="tw" id="tw"></div>
+<p class="hint">scorri per vedere tutti i giorni →</p>
+
+<h2 class="sec-t">La mia settimana</h2>
+<div class="medie">
+<p>Le frequenze sono <b>medie</b> e contano sul lungo periodo. Le teniamo sulla settimana solo per semplificarti la vita.</p>
+<p>Se una settimana vai oltre non succede niente: lo noti, e la settimana dopo riequilibri.</p>
+</div>
+<p class="sec-s">Toccando gli alimenti nella tabella il conto va avanti da solo. Usa il + per quello che non c'è nella tabella, come un dolce.</p>
+<p class="since" id="since"></p>
+<div id="week"></div>
+<button type="button" class="reset" id="nuova">Nuova settimana</button>
+<p class="sec-s" style="text-align:center">Ogni lunedì riparte da sola.</p>
+
+<details class="notes"><summary>Da ricordare</summary><ul id="notes">
+<li>Le grammature sono sempre <b>a crudo</b>, se non è scritto diversamente.</li>
+<li><b>Insaporitori</b>: quantità così piccole da non contare. Qualche goccia di cioccolato, una spolverata di cacao o di grana, un velo di burro, un cucchiaio di ricotta, mezzo cucchiaino di miele, un pezzettino di dado, un cucchiaio di olive.</li>
+<li>Puoi mettere due proteine nello stesso pasto: mezza porzione di una e mezza dell'altra.</li>
+<li>I fagiolini contano come verdura. Mais e patate come carboidrato.</li>
+<li>50 g di legumi secchi (o farina o pasta 100% di legumi) valgono circa 150 g di legumi cotti o in scatola. La pasta 100% di legumi è la proteina del pasto.</li>
+<li>Al posto di 150 g di legumi puoi usare un panetto di tofu o tempeh (75-100 g).</li>
+<li>Polenta: da cotta pesa circa 4 volte la farina. 50 g di farina sono circa 200 g di polenta pronta.</li>
+<li>Olio extravergine: 10 g sono un cucchiaio da minestra colmo.</li>
+<li>Sughi pronti come pesto o sugo di noci contano come grasso.</li>
+</ul></details>
+<a class="spesa" id="spesa" href="#">🛒 La tua lista della spesa</a>
+<p class="others" id="others"></p>
+<p class="foot-note">Si salva da sola su questo telefono. Per averla sempre a portata di mano: Condividi → Aggiungi alla schermata Home.</p>
+</div>
+</main>
+<div class="toast" id="toast"></div>
+<div class="foot"><div class="foot-left"><p><b>Mariastella Pollini</b> · Biologa nutrizionista</p><p>pollini-m@hotmail.com</p></div><div class="foot-right">Materiale riservato ai membri del percorso online</div></div>
+<script>window.CASSETTA={"v":2,"d":[{"t":"Colazione","g":[[["B","Kefir bianco da bere","250"],["G","1 brioche o fetta di torta o altro prodotto da forno",""]],[["B","Latte parz. scremato o di soia","250"],["G","Fiocchi di avena/ museli o granole confezionate o cereali soffiati (es.: riso soffiato o farro soffiato al cacao)","30"],["R","Frutta","150"]],[["B","Yogurt greco bianco 0-5%","150"],["G","Pane integrale","50"],["R","1-2 cucchiaini di marmellata o miele","30"]],[["B","100 g yogurt greco biaco + 50ml albume",""],["G","Farine normali o integrali","30"],["R","1 cucchiaio di sciroppo d'acero/agave","10"]],[["B","Latte parz. scremato o di soia","250"],["G","3-4 fette biscottate integrali o gallette","30"],["R","Monoporzione di marmellata","30"]],[["B","Yogurt bianco magro o intero","150"],["G","Biscotti secchi o frollini (2-3 volte a sett)","30"]],[["B","Ricotta","100"],["G","Pane integrale","50"],["R","Frutta","150"]]],"nota":"Tè, caffè e tisane senza zucchero"},{"t":"Spuntino opzionale","g":[[["R","Frutta","150"]],[["A","1 noce o 15 pistacchi o 5 mandorle o 5 anacardi o 5 nocciole","10"]],[["R","Frutta","150"]],[["A","1 noce o 15 pistacchi o 5 mandorle o 5 anacardi o 5 nocciole","10"]],[["R","Frutta","150"]],[["A","1 noce o 15 pistacchi o 5 mandorle o 5 anacardi o 5 nocciole","10"]],[["R","Frutta","150"]]]},{"t":"Pranzo","g":[[["G","Pasta integrale o di grano saraceno","50"],["B","Tonno/salmone/ sgombro in vetro o salmone affumicato","80"],["A","2 cucchiai di philadelphia o di panna da cucina","20"],["V","Verdure","200"]],[["G","Riso normale o integrale","50"],["B","Carne bianca","150"],["A","1 cucchiaio di olio extrav. di oliva","10"],["V","Verdure","200"]],[["G","Quinoa o cous cous di mais","50"],["B","100 g formaggio magro o 50 g grasso",""],["A","1 cucchiaio di olio extrav. di oliva","10"],["V","Verdure","200"]],[["G","Pane integrale o (pezzo di) pizza/ focaccia/ pinsa","80"],["B","3 uova","150"],["A","1 cucchiaio di olio extrav. di oliva","10"],["V","Verdure","200"]],[["G","Pasta normale o integrale","50"],["B","Legumi cotti (ceci, fagioli, lenticchie, soia, cicerchie) in scatola o vetro","150"],["A","1 cucchiaio di olio extrav. di oliva","10"],["V","Verdure","200"]],[["G","Pasta fresca","80"],["B","Pesce (polpo, seppie, cozze, vongole, gamberi)","100"],["A","1 cucchiaio di olio extrav. di oliva","10"],["V","Verdure","200"]],[["G","Patate","200"],["B","Carne rossa","100"],["A","1 cucchiaio di olio extrav. di oliva","10"],["V","Verdure","200"]]],"nota":"+ insaporitori"},{"t":"Spuntino","g":[[["N","Monoporzione di triangolini di mais o pop corn o taralli o patatine (fino a 2 volte a settimana)","20"]],[["N","Frutta","150"]],[["","Vedi lista snack dolci in \"lista della spesa\"",""]],[["N","2 noci o 15 pistacchi o 10 mandorle o 10 anacardi","10"]],[["N","Frutta","150"]],[["N","Yogurt bianco magro o intero o 1 yogurt greco o 1 budino proteico","125"]],[["N","Frutta","150"]]]},{"t":"Cena","g":[[["G","Pasta ripiena (tortelli o ravioli)","150"],["B","Di magro o di carne",""],["A","Burro","10"],["V","Verdure","200"]],[["G","Quinoa o cous cous di mais","50"],["B","Pesce grasso (salmone, tonno, spada, orata)","150"],["A","Avocado","50"],["V","Verdure","200"]],[["G","Pasta normale o integrale","50"],["B","Pasta 100% di legumi * (legumi = proteine)","50"],["A","1 cucchiaio di pesto o sugo pronto (es.: sugo alle noci)","15"],["V","Verdure","200"]],[["G","Gnocchi di patate","150"],["B","100 g formaggio magro o 50 g grasso",""],["A","1 cucchiaio di olio extrav. di oliva","10"],["V","Verdure","200"]],[["G","1 piadina piccola integrale o 1 tacos o panino piccolo per hamburger","80"],["B","100 g affettato (o 50 g carne trasformata)",""],["A","1 cucchiaio di maionese o 1 sottiletta/fetta di formaggio",""],["V","Verdure","200"]],[["G","Riso normale o integrale","50"],["B","3 uova","150"],["A","1 cucchiaio di olio extrav. di oliva","10"],["V","Verdure","200"]],[["G","Polenta","50"],["B","Pesce (merluzzo, sogliola, platessa)","150"],["A","1 cucchiaio di olio extrav. di oliva","10"],["V","Verdure","200"]]],"nota":"+ insaporitori"}],"q":{"verdure":[14,0],"frutta":[7,0],"cereali":[7,0],"pesce":[3,4],"scatola":[0,2],"carne":[0,3],"rossa":[0,1],"uova":[0,6],"legumi":[2,3],"formaggi":[0,2],"patate":[0,2],"affettati":[0,2],"trasformata":[0,1],"pane":[0,1],"piadine":[0,1],"dolci":[2,3]},"qn":{"formaggi":"100 g se magro, 50 g se grasso","pane":"40 g di friselle, taralli, grissini, crackers, crostini"},"x":["Nota bene: la sera prima è possibile cucinare i carboidrati per il pranzo a lavoro del giorno dopo (es.: cucino 100 g di farro. 50 per la sera e 50 per il gg dopo.)"],"id":"esempio","esempio":1};</script>
+<script>
+(function(){
+  var SPESA = "https://mariastellapollini.github.io/moduli-stella/spesa-";
+  var STAG = [["inverno","❄️ Inverno"],["primavera","🌸 Primavera"],["estate","☀️ Estate"],["autunno","🍂 Autunno"]];
+  // frequenze: chiave, nome, icona, sotto-voce di, voce "da raggiungere", nota fissa
+  var CATS = [
+    ["verdure","Verdure","🥦","",1,"","almeno 2 volte al giorno"],
+    ["frutta","Frutta","🍎","",1,"","almeno 1 frutto al giorno"],
+    ["cereali","Cereali in chicco","🌾","",1,"riso, farro, orzo, quinoa, cous cous, pasta di riso, di farro, di grano saraceno",""],
+    ["pesce","Pesce","🐟","",1,""],
+    ["scatola","di cui in scatola","🥫","pesce",0,"tonno, sgombro…"],
+    ["carne","Carne","🍗","",0,""],
+    ["rossa","di cui rossa","🥩","carne",0,""],
+    ["uova","Uova","🥚","",0,"conta ogni uovo"],
+    ["legumi","Legumi","🫘","",1,""],
+    ["formaggi","Formaggi","🧀","",0,""],
+    ["patate","Patate o gnocchi","🥔","",0,""],
+    ["affettati","Affettati","🍖","",0,"2 volte da 50 g, 100 g in tutto"],
+    ["trasformata","Carne trasformata","🌭","",0,"50 g: guanciale, salsiccia…"],
+    ["pane","Sostituti del pane","🥨","",0,""],
+    ["piadine","Piadine, tacos, pane per hamburger","🌯","",0,""],
+    ["dolci","Dolci","🍰","",0,"tocca + quando mangi un dolce"]
+  ];
+  var ICON = {}; CATS.forEach(function(c){ ICON[c[0]] = c[2]; });
+  var D, st, KEY, toastT;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(t){ var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+  function norm(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase(); }
+
+  // a quali frequenze conta un alimento
+  function kind(t){ t = t.toLowerCase(); return /colazione/.test(t) ? "c" : /pranzo|cena/.test(t) ? "p" : "s"; }
+  function classify(f, mk){
+    var c = f[0], n = norm(f[1]), out = [];
+    if (c === "B") {
+      var u = n.match(/(\d+)\s*UOV/);
+      if (u) out.push(["uova", +u[1]]); else if (/UOV/.test(n)) out.push(["uova", 1]);
+    }
+    if (c === "V") out.push(["verdure", 1]);
+    if ((c === "R" || c === "N") && /FRUTTA(?! SECCA)|FRUTTO|MELA|PERA|BANANA|KIWI|ARANCIA|MANDARIN|CLEMENTIN|FRAGOL|MIRTILL|LAMPONI|PESCA|ALBICOCC|SUSIN|PRUGN|CILIEG|ANANAS|MELONE|ANGURIA|UVA\b/.test(n) && !/SUCCO|SPREMUTA|MARMELLATA|CONFETTURA/.test(n)) out.push(["frutta", 1]);
+    if (mk !== "c" && /SNACK DOLCE|TORTA|GELATO|PANETTONE|PANDORO|PLUMCAKE|CROSTATA|PASTIERA|DOLCE DELLA/.test(n)) out.push(["dolci", 1]);
+    if (mk !== "p") return out;
+    if (c === "B") {
+      if (/DI MAGRO/.test(n)) return out;
+      if (/LEGUM|LENTICCH|CECI|FAGIOL(?!INI)|PISELL|EDAMAME|LUPIN|TOFU|TEMPEH|CICERCH/.test(n)) out.push(["legumi", 1]);
+      else if (/AFFETTAT|BRESAOLA|PROSC|SALAME|SPECK|MORTADELLA|FESA/.test(n)) out.push(["affettati", 1]);
+      else if (/GUANCIALE|SALSICC|PANCETTA|WURSTEL/.test(n)) out.push(["trasformata", 1]);
+      else if (/PESCE|TONNO|SALMONE|SGOMBRO|MERLUZZO|ORATA|SPIGOLA|BRANZINO|POLPO|SEPPI|CALAMAR|COZZE|VONGOLE|GAMBER|ALICI|SARDE|PLATESSA|SOGLIOLA|NASELLO|SPADA|CROSTACE|MOLLUSCH/.test(n)) {
+        out.push(["pesce", 1]);
+        if (/VETRO|SCATOL/.test(n)) out.push(["scatola", 1]);
+      }
+      else if (/CARNE|POLLO|TACCHINO|MANZO|VITELLO|MAIALE|CONIGLIO|HAMBURGER|POLPETT|BISTECC|TAGLIATA/.test(n)) {
+        out.push(["carne", 1]);
+        if (/ROSSA|MANZO|VITELLO|MAIALE|HAMBURGER|BISTECC|TAGLIATA/.test(n)) out.push(["rossa", 1]);
+      }
+      else if (/FORMAGG|RICOTTA|MOZZARELLA|PRIMO SALE|FETA|SCAMORZA|PARMIGIANO|GRANA|STRACCHINO|CRESCENZA|BURRATA|GORGONZOLA|FIOCCHI DI LATTE/.test(n)) out.push(["formaggi", 1]);
+    }
+    if (c === "G") {
+      if (/PATATE|GNOCCHI/.test(n)) out.push(["patate", 1]);
+      if (/FRISELL|TARALL|GRISSIN|CRACKER|CROSTIN/.test(n)) out.push(["pane", 1]);
+      if (/PIADIN|TACO|HAMBURGER|BURGER|TORTILL|WRAP/.test(n)) out.push(["piadine", 1]);
+      if (/RISO|FARRO|ORZO|QUINOA|COUS|MIGLIO|SARACENO|AMARANTO|BULGUR|SORGO|VENERE|TEFF|FREGOLA/.test(n)) out.push(["cereali", 1]);
+    }
+    return out;
+  }
+
+  /* ---------- settimana ---------- */
+  function monday(d){
+    d = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+  function totals(){
+    var t = {};
+    D.d.forEach(function(m, mi){
+      var mk = kind(m.t);
+      m.g.forEach(function(day, di){
+        if (day === "L") return;
+        day.forEach(function(f, fi){
+          if (!st.eaten[mi + "." + di + "." + fi]) return;
+          classify(f, mk).forEach(function(x){ t[x[0]] = (t[x[0]] || 0) + x[1]; });
+        });
+      });
+    });
+    Object.keys(st.man).forEach(function(k){ t[k] = (t[k] || 0) + st.man[k]; });
+    Object.keys(t).forEach(function(k){ if (t[k] < 0) t[k] = 0; });
+    return t;
+  }
+  function newWeek(){
+    st.last = totals(); st.eaten = {}; st.man = {}; st.week = monday(new Date());
+  }
+  function checkWeek(){
+    var w = monday(new Date());
+    if (!st.week) { st.week = w; return; }
+    if (st.week !== w) { newWeek(); save(); }
+  }
+  function rangeTxt(q){
+    var lo = q[0], hi = q[1];
+    if (lo && hi) return lo + "-" + hi;
+    if (hi) return "max " + hi;
+    return "almeno " + lo;
+  }
+  function freqTxt(k, q){
+    var lo = q[0], hi = q[1];
+    var s = lo && hi ? lo + "-" + hi + " volte a settimana" : hi ? "fino a " + hi + (hi === 1 ? " volta" : " volte") + " a settimana" : "almeno " + lo + (lo === 1 ? " volta" : " volte") + " a settimana";
+    if (k === "uova") s = "fino a " + hi + " uova a settimana";
+    var cc = CATS.filter(function(c){ return c[0] === k; })[0];
+    if (cc && cc[6]) s = cc[6];
+    if (k === "rossa") s = "al massimo " + hi + (hi === 1 ? " volta" : " volte");
+    return s;
+  }
+  function drawWeek(){
+    var t = totals(), h = "", gruppi = {1:"", 0:""}, padre = {};
+    CATS.forEach(function(c){ padre[c[0]] = c; });
+    CATS.forEach(function(c){
+      var g = c[3] ? padre[c[3]][4] : c[4], h = "";
+      var k = c[0], q = D.q[k];
+      if (!q) return;
+      var n = t[k] || 0, lo = q[0], hi = q[1], cls = "", msg = "";
+      if (hi && n > hi && !c[4]) {
+        cls = " over";
+        msg = '<p class="msg">Questa settimana un po’ di più. Nessun problema: la prossima riequilibri.</p>';
+      } else if (c[4] && lo) {
+        if (n >= lo) { cls = " ok"; msg = '<p class="msg ok">✓ ci sei</p>'; }
+        else msg = '<p class="msg">ancora ' + (lo - n) + "</p>";
+      }
+      var nota = (D.qn && D.qn[k]) || c[5];
+      h += '<div class="wk' + (c[3] ? " sub" : "") + cls + '"><div class="wk-r"><span class="wk-i">' + c[2] + '</span>' +
+        '<div class="wk-t"><b>' + esc(c[1]) + '</b><span>' + esc(freqTxt(k, q)) + (nota ? " · " + esc(nota) : "") + '</span></div>' +
+        '<span class="wk-n">' + n + '</span>' +
+        '<div class="wk-b"><button type="button" data-m="' + k + '" aria-label="togli">−</button><button type="button" class="plus" data-p="' + k + '" aria-label="aggiungi">+</button></div></div>';
+      var tot = Math.max(hi || lo, n);
+      h += '<div class="pips">';
+      for (var i = 0; i < tot; i++) h += '<i class="' + (i < n ? (hi && i >= hi && !c[4] ? "x" : "on") : "") + '"></i>';
+      h += "</div>" + msg;
+      // suggerimento dalla settimana scorsa
+      var l = st.last && st.last[k];
+      if (l != null && hi && l > hi && !c[4]) {
+        var a = Math.max(0, 2 * hi - l);
+        h += '<p class="last">La scorsa settimana: ' + l + ". Questa settimana prova con " + (a === 0 ? "0-1" : a + "-" + (a + 1)) + " e torni in media.</p>";
+      } else if (l != null && c[4] && lo && l < lo) {
+        var b = Math.min(hi || lo + 2, 2 * lo - l);
+        h += '<p class="last">La scorsa settimana: ' + l + ". Questa settimana prova ad arrivare a " + b + " e torni in media.</p>";
+      }
+      h += "</div>";
+      gruppi[g] += h;
+    });
+    h = (gruppi[1] ? '<h3 class="grp-t">Almeno</h3>' + gruppi[1] : "") + (gruppi[0] ? '<h3 class="grp-t">Fino a</h3>' + gruppi[0] : "");
+    $("week").innerHTML = h;
+    var p = st.week.split("-");
+    $("since").textContent = "Settimana da lunedì " + new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("it-IT", {day:"numeric", month:"long"});
+  }
+  function toast(s){
+    var el = $("toast"); el.textContent = s; el.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function(){ el.classList.remove("on"); }, 1800);
+  }
+  function catName(k){ return CATS.filter(function(c){ return c[0] === k; })[0][1]; }
+
+  /* ---------- tabella ---------- */
+  function drawTable(){
+    var h = '<table class="cas"><thead><tr><th class="corner"></th>';
+    for (var d = 1; d <= 7; d++) h += "<th>" + d + "° giorno</th>";
+    h += "</tr></thead><tbody>";
+    D.d.forEach(function(m, mi){
+      var mk = kind(m.t);
+      h += '<tr><th class="meal">' + esc(m.t) + (m.nota ? "<i>" + esc(m.nota) + "</i>" : "") + "</th>";
+      for (var di = 0; di < 7; di++) {
+        var day = m.g[di];
+        h += "<td>";
+        if (day === "L") h += '<div class="lib">Pasto libero 🍕</div>';
+        else if (!day || !day.length) h += '<div class="vu">—</div>';
+        else day.forEach(function(f, fi){
+          if (!f[0]) { h += '<div class="fx">' + esc(f[1]) + "</div>"; return; }
+          var id = mi + "." + di + "." + fi;
+          var cl = classify(f, mk).filter(function(x){ return D.q[x[0]]; }), ic = cl.filter(function(x){ return x[0] !== "verdure"; }).length ? ICON[cl.filter(function(x){ return x[0] !== "verdure"; })[0][0]] : "";
+          h += '<button type="button" class="fi c' + f[0] + (st.eaten[id] ? " on" : "") + '" data-id="' + id + '">' +
+            esc(f[1]) + (f[2] ? "<b>" + esc(f[2]) + (/^\d+$/.test(f[2]) ? " g" : "") + "</b>" : "") +
+            (ic ? '<span class="ic">' + ic + "</span>" : "") + "</button>";
+        });
+        h += "</td>";
+      }
+      h += "</tr>";
+    });
+    $("tw").innerHTML = h + "</tbody></table>";
+  }
+
+  $("tw").addEventListener("click", function(e){
+    var b = e.target.closest(".fi"); if (!b) return;
+    var w = st.week; checkWeek(); if (w !== st.week) drawTable();
+    var id = b.dataset.id, on = !st.eaten[id];
+    if (on) st.eaten[id] = 1; else delete st.eaten[id];
+    var el = document.querySelector('.fi[data-id="' + id + '"]'); if (el) el.classList.toggle("on", on);
+    var p = id.split("."), m = D.d[+p[0]], f = m.g[+p[1]][+p[2]];
+    var cl = classify(f, kind(m.t)).filter(function(x){ return D.q[x[0]]; });
+    save(); drawWeek();
+    if (cl.length) {
+      var k = cl[0][0], t = totals();
+      toast(on ? ICON[k] + " " + catName(k) + ": " + (t[k] || 0) + " questa settimana (" + rangeTxt(D.q[k]) + ")" : "Tolto");
+    }
+  });
+  $("week").addEventListener("click", function(e){
+    var b = e.target.closest("[data-p],[data-m]"); if (!b) return;
+    var w = st.week; checkWeek(); if (w !== st.week) drawTable();
+    var k = b.dataset.p || b.dataset.m, t = totals();
+    if (b.dataset.p) st.man[k] = (st.man[k] || 0) + 1;
+    else if ((t[k] || 0) > 0) st.man[k] = (st.man[k] || 0) - 1;
+    save(); drawWeek();
+  });
+  $("nuova").addEventListener("click", function(){
+    if (!confirm("Vuoi ricominciare la settimana da zero?")) return;
+    newWeek(); save(); drawTable(); drawWeek();
+    window.scrollTo({top: $("tw").offsetTop - 80, behavior: "smooth"});
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && D) { var w = st.week; checkWeek(); if (w !== st.week) { drawTable(); drawWeek(); } }
+  });
+
+  function spesa(){
+    var mo = new Date().getMonth();
+    var s = mo === 11 || mo < 2 ? 0 : mo < 5 ? 1 : mo < 8 ? 2 : 3;
+    $("spesa").href = SPESA + STAG[s][0] + "/";
+    $("spesa").textContent = "🛒 La tua lista della spesa " + STAG[s][1].split(" ")[0];
+    $("others").innerHTML = "Le altre stagioni: " + STAG.filter(function(x, j){ return j !== s; })
+      .map(function(x){ return '<a href="' + SPESA + x[0] + '/">' + x[1] + "</a>"; }).join(" · ");
+  }
+
+  function start(data){
+    D = data;
+    KEY = "cassetta::" + (D.id || "x") + "::v2";
+    st = {week:"", eaten:{}, man:{}, last:null};
+    try { var raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch(e){}
+    checkWeek(); save();
+    if (D.esempio) { $("esempio").hidden = false; $("ciao").textContent = "La cassetta degli attrezzi"; }
+    if (D.n) { $("ciao").textContent = "Ciao " + D.n + " 👋"; document.title = "La cassetta di " + D.n; }
+    (D.x || []).forEach(function(t){ var li = document.createElement("li"); li.textContent = t; $("notes").appendChild(li); });
+    drawTable(); drawWeek(); spesa();
+    $("tutto").hidden = false;
+  }
+  function fail(msg){ $("err").innerHTML = msg; $("err").hidden = false; }
+
+  function b64bytes(s){
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+  function decode(h){
+    if (h.indexOf("z1.") !== 0) return Promise.reject(new Error("formato"));
+    var ds = new DecompressionStream("deflate-raw");
+    return new Response(new Blob([b64bytes(h.slice(3))]).stream().pipeThrough(ds)).text().then(JSON.parse);
+  }
+
+  if (window.CASSETTA) { start(window.CASSETTA); return; }
+  var h = location.hash.slice(1);
+  if (!h) { try { h = localStorage.getItem("cassetta::ultimo") || ""; } catch(e){} }
+  if (!h) { fail("Per aprire la tua cassetta degli attrezzi usa il link personale che ti ho mandato su WhatsApp."); return; }
+  if (typeof DecompressionStream === "undefined") { fail("Questo browser è un po’ vecchio per aprire la cassetta. Prova ad aggiornare il telefono, oppure scrivimi."); return; }
+  decode(h).then(function(data){
+    try { localStorage.setItem("cassetta::ultimo", h); } catch(e){}
+    start(data);
+  }).catch(function(){
+    fail("Il link sembra incompleto. Riaprilo dal messaggio che ti ho mandato, toccandolo direttamente.");
+  });
+})();
+</script>
+</body>
+</html>
