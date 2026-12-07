@@ -8,14 +8,16 @@
 (function () {
   if (window.InvioSicuro) return;
 
-  var TIMEOUT_MS = 20000;
+  var TIMEOUT_MS = 12000;
+  /* Secondo servizio automatico: Web3Forms (gratis, 250 invii/mese, solo dal browser). Parte solo se FormSubmit fallisce. */
+  var WEB3FORMS_KEY = "4fec4791-5943-4e52-a95d-596a357b2cd2";
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
 
   function isFormSubmit(url) { return String(url || "").indexOf("formsubmit.co") !== -1; }
 
   function okRisposta(j) { return !!(j && (j.success === true || j.success === "true")); }
 
-  function conTimeout(url, init) {
+  function conTimeout(url, init, ms) {
     init = init || {};
     var opts = {};
     for (var k in init) opts[k] = init[k];
@@ -25,7 +27,7 @@
       var t = setTimeout(function () {
         if (ctrl) ctrl.abort();
         reject(new Error("timeout"));
-      }, TIMEOUT_MS);
+      }, ms || TIMEOUT_MS);
       origFetch(url, opts).then(function (r) { clearTimeout(t); resolve(r); },
                                 function (e) { clearTimeout(t); reject(e); });
     });
@@ -210,6 +212,37 @@
     return ov;
   }
 
+  /* ---------- riserva: Web3Forms ---------- */
+
+  function riserva(info) {
+    if (!WEB3FORMS_KEY) return Promise.reject(new Error("nessuna riserva"));
+    var dati = {
+      access_key: WEB3FORMS_KEY,
+      subject: info.titolo,
+      from_name: "Moduli Stella",
+      "Inviato con": "Web3Forms (FormSubmit non rispondeva)",
+      Contenuto: info.testo
+    };
+    return conTimeout("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(dati)
+    }, 15000).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) {
+        if (!r.ok || !okRisposta(j)) throw new Error("web3forms non riuscito");
+      });
+    });
+  }
+
+  function provaFormSubmit(url, init) {
+    return conTimeout(url, init).then(function (res) {
+      return res.clone().json().catch(function () { return null; }).then(function (j) {
+        if (!res.ok || !okRisposta(j)) throw new Error("formsubmit non riuscito");
+        return res;
+      });
+    });
+  }
+
   /* ---------- 1) pagine che inviano con fetch (bussola, occhiometro, esercizi, ecc.) ---------- */
 
   if (origFetch) {
@@ -217,14 +250,14 @@
       var url = typeof input === "string" ? input : (input && input.url) || "";
       if (!isFormSubmit(url)) return origFetch(input, init);
       var info = objToInfo(bodyToObj(init && init.body));
-      return conTimeout(url, init).then(function (res) {
-        return res.clone().json().catch(function () { return null; }).then(function (j) {
-          if (!res.ok || !okRisposta(j)) { mostra(info, { errore: true }); throw new Error("formsubmit non riuscito"); }
-          return res;
+      return provaFormSubmit(url, init).catch(function () {
+        return riserva(info).then(function () {
+          return new Response(JSON.stringify({ success: "true", via: "web3forms" }),
+                              { status: 200, headers: { "Content-Type": "application/json" } });
+        }, function () {
+          mostra(info, { errore: true });
+          throw new Error("invio non riuscito");
         });
-      }, function (err) {
-        mostra(info, { errore: true });
-        throw err;
       });
     };
   }
@@ -247,12 +280,8 @@
     fd.delete("_next");
     var ajax = form.getAttribute("action").replace("formsubmit.co/ajax/", "formsubmit.co/").replace("formsubmit.co/", "formsubmit.co/ajax/");
 
-    conTimeout(ajax, { method: "POST", body: fd, headers: { Accept: "application/json" } })
-      .then(function (r) {
-        return r.json().catch(function () { return null; }).then(function (j) {
-          if (!r.ok || !okRisposta(j)) throw new Error("formsubmit non riuscito");
-        });
-      })
+    provaFormSubmit(ajax, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+      .catch(function () { return riserva(info); })
       .then(function () {
         if (next) { window.location.href = next; return; }
         if (btn) { btn.disabled = false; btn.textContent = "Inviato ✓"; }
