@@ -95,7 +95,13 @@
   .foot-left p{margin:2px 0;}
 
   [hidden]{display:none !important;}
+  .avviso-dispositivo{background:#fff6e3;border:1px solid #e6cfa3;border-radius:10px;padding:13px 16px;font-size:14px;line-height:1.5;margin:0 0 22px;color:#5a4330;}
+  .altri-modi{text-align:center;margin:28px 0 10px;padding:18px 16px;border:1px dashed #d8c8b4;border-radius:12px;background:#fff;}
+  .altri-modi .am-t{font-weight:700;font-size:15px;margin:0 0 6px;}
+  .altri-modi .am-p{font-size:13.5px;color:#6b5744;margin:0 auto 12px;max-width:440px;}
+  .altri-modi button{font-family:inherit;font-weight:600;font-size:14.5px;border-radius:30px;padding:11px 20px;margin:4px;cursor:pointer;border:1.5px solid #5a4330;background:#fff;color:#5a4330;}
 </style>
+  <script src="/moduli-stella/invio-sicuro.js"></script>
 </head>
 <body>
 
@@ -114,6 +120,7 @@
   </section>
 
   <main>
+    <div class="avviso-dispositivo">📱 <strong>Compila sempre dallo stesso telefono o computer.</strong> Il diario si salva solo sul dispositivo dove scrivi e non passa da uno all'altro. Se l'hai messo sulla Home del telefono, aprilo sempre da lì. Se ti serve cambiare dispositivo, usa il pulsante «Continua su un altro dispositivo» in fondo alla pagina.</div>
     <form id="diario-form" action="https://formsubmit.co/pollini-m@hotmail.com" method="POST">
       <input type="hidden" name="_subject" value="Nuovo diario alimentare — Federica Carbone" />
       <input type="hidden" name="_template" value="table" />
@@ -542,6 +549,15 @@
       </div>
     </form>
 
+    <div class="altri-modi" id="altri-modi">
+      <p class="am-t">Altri modi per mandarmelo</p>
+      <p class="am-p">Se il pulsante di invio non funziona, copia tutto e mandamelo su WhatsApp, oppure scaricalo come file. Quello che hai scritto resta comunque salvato qui.</p>
+      <div>
+        <button type="button" id="btn-copia-diario">Copia o scarica il diario</button>
+        <button type="button" id="btn-sposta-diario">Continua su un altro dispositivo</button>
+      </div>
+    </div>
+
     <div class="thankyou" id="thankyou" hidden>
       <h2 id="thankyou-title">Grazie Federica! 🌿</h2>
       <p>Il tuo diario è arrivato, lo guardo con calma.</p>
@@ -594,9 +610,63 @@
   if (location.search.indexOf('inviato=1') !== -1) {
     form.hidden = true;
     document.getElementById('thankyou').hidden = false;
-    clearSaved();
     window.scrollTo(0,0);
   }
+</script>
+
+<script>
+/* DIARIO-EXTRA: copia/scarica sempre disponibili + spostamento tra dispositivi */
+(function(){
+  var form = document.getElementById("diario-form");
+  if(!form) return;
+  var PREFIX = (typeof STORAGE_PREFIX !== "undefined") ? STORAGE_PREFIX : "diario-alimentare::";
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+
+  function campi(){
+    return Array.prototype.filter.call(form.elements, function(el){
+      return el.name && el.name.charAt(0) !== "_" && el.type !== "hidden" && el.type !== "submit" && el.type !== "button";
+    });
+  }
+  function b64enc(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+  function b64dec(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
+
+  document.getElementById("btn-copia-diario").addEventListener("click", function(){
+    if(!window.InvioSicuro){ alert("Ricarica la pagina e riprova."); return; }
+    InvioSicuro.mostra(InvioSicuro.formToInfo(form), {});
+  });
+
+  document.getElementById("btn-sposta-diario").addEventListener("click", function(){
+    var d = {};
+    campi().forEach(function(el){ if(String(el.value).trim()) d[el.name] = el.value; });
+    var link = location.origin + location.pathname + "#trasferisci=" + b64enc(JSON.stringify({v:1, d:d}));
+    if(!window.InvioSicuro){ prompt("Copia questo link e aprilo sull’altro dispositivo:", link); return; }
+    InvioSicuro.mostra({titolo:"Il mio diario alimentare", testo:link}, {
+      titolo: "Continua su un altro dispositivo",
+      intro: "Con questo link porti sull’altro telefono o computer tutto quello che hai scritto fin qui.",
+      passi: ["Tocca «Copia il link».",
+              "Mandalo a te stessa, per esempio su WhatsApp o per email, e aprilo sull’altro dispositivo.",
+              "Da lì in poi scrivi solo sul nuovo dispositivo."],
+      etichettaCopia: "Copia il link", scarica: false, condividi: true
+    });
+  });
+
+  if(location.hash.indexOf("#trasferisci=") === 0){
+    var dati = null;
+    try{ dati = JSON.parse(b64dec(location.hash.slice(13))).d; }catch(e){}
+    history.replaceState(null, "", location.pathname + location.search);
+    if(!dati){ alert("Il link non è completo: copialo di nuovo dall’altro dispositivo e riprova."); return; }
+    var giaScritto = campi().some(function(el){ return el.type !== "range" && String(el.value).trim(); });
+    if(giaScritto && !confirm("Vuoi caricare qui il diario che arriva dall’altro dispositivo? Quello che è già scritto su questo dispositivo verrà sostituito.")) return;
+    Object.keys(dati).forEach(function(k){
+      var el = form.elements[k];
+      if(!el || el.type === "hidden") return;
+      el.value = dati[k];
+      try{ localStorage.setItem(PREFIX + k, dati[k]); }catch(e){}
+      if(el.type === "range" && el.nextElementSibling) el.nextElementSibling.textContent = dati[k];
+    });
+    alert("Fatto! Il tuo diario adesso è anche qui. Da ora in poi continua a scrivere su questo dispositivo.");
+  }
+})();
 </script>
 
 </body>
