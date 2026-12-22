@@ -5,323 +5,368 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Passaporto">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ead9c5">
 <title>Passaporto di Natale · Mariastella Pollini</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Pagina unica senza dati: il passaporto si apre solo dal link personale (#id.chiave), i dati sono cifrati in d/. */
   :root{
     --cream:#faf6ee; --beige:#ead9c5; --soft:#f3eadc; --brown:#4a3527; --deep:#55402e;
-    --rule:#d9c6ac; --muted:#7a6754; --rose:#a9647a; --rose-soft:#f6e7ea;
-    --blu:#2d9bd8; --verde:#6aa63a; --max:640px;
+    --rule:#d9c6ac; --muted:#7a6754; --rose:#a9647a; --rose-soft:#f6e7ea; --verde:#6aa63a; --max:560px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;background:var(--cream);}
   body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--brown);line-height:1.5;-webkit-font-smoothing:antialiased;}
   .wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));}
-  .hero{background:var(--beige);padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:22px;}
+  .hero{background:var(--beige);padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:22px;}
   .eyebrow{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);}
   .dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;display:block}
-  h1{font-weight:800;font-size:clamp(30px,8.5vw,40px);line-height:1.08;margin:12px 0 10px;letter-spacing:-.01em;}
-  .hero p{margin:0 0 14px;font-size:14.5px;max-width:52ch;}
-  label.nome{display:block;font-weight:600;font-size:13px;margin-bottom:6px;}
-  input#nome{width:100%;font-family:inherit;font-size:16px;color:var(--brown);border:1.5px solid var(--rule);border-radius:12px;padding:11px 14px;background:#fff;}
-  input#nome:focus{outline:2px solid var(--deep);outline-offset:1px;}
-  .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:16px;font-size:13px;}
-  .legend span{display:flex;align-items:center;gap:8px;}
-  .legend .hab svg{width:17px;height:17px;}
+  h1{font-weight:800;font-size:clamp(30px,8.5vw,40px);line-height:1.08;margin:12px 0 8px;letter-spacing:-.01em;}
+  .hero p{margin:0;font-size:14px;max-width:46ch;}
+  .back{display:inline-block;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--deep);text-decoration:none;}
 
-  main .wrap{padding-top:20px;padding-bottom:30px;display:flex;flex-direction:column;gap:14px;}
-  .rule-box{background:var(--deep);color:var(--cream);border-radius:14px;padding:14px 16px;font-size:13.5px;}
-  .rule-box b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--beige);margin-bottom:6px;}
-  .rule-box p{margin:0}
-  .ticket-box{background:#fff;border:1.5px solid var(--rose);border-radius:14px;padding:14px 16px;font-size:13.5px;}
-  .ticket-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;}
-  .ticket-top b{font-size:15px;}
-  .ticket-n{min-width:44px;height:44px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none;}
-  .ticket-box p{margin:0 0 6px}
-  .ticket-box .ticket-note{color:var(--muted);font-size:12px;margin:0;}
-  .sfida-row small{display:block;font-weight:400;font-size:12px;color:var(--muted);}
+  main .wrap{padding-top:18px;padding-bottom:30px;display:flex;flex-direction:column;gap:16px;}
+  .names{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .names a{display:block;background:#fff;border:1.5px solid var(--rule);border-radius:14px;padding:14px 12px;text-align:center;font-weight:600;font-size:15px;color:var(--brown);text-decoration:none;}
+  .names a:active{transform:scale(.97);}
+  .names a:focus-visible{outline:2px solid var(--deep);outline-offset:2px;}
 
-  details.week{background:#fff;border:1px solid var(--rule);border-radius:16px;overflow:hidden;}
-  details.week[open]{box-shadow:0 2px 0 var(--rule);}
-  summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 14px;}
-  summary::-webkit-details-marker{display:none}
-  .num{width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--cream);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;}
-  .num.fine{background:var(--rose);font-size:9px;letter-spacing:.04em;}
-  .sum-txt{flex:1;min-width:0;}
-  .sum-date{font-size:11.5px;color:var(--muted);font-weight:500;}
-  .sum-title{font-weight:700;font-size:15px;line-height:1.25;}
-  .sum-tag{font-size:11px;font-weight:600;color:var(--rose);margin-top:2px;}
-  .stamp-mini{width:40px;height:40px;flex:none;}
+  .card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px;}
+  .ttl{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;justify-items:center;}
+  .stamps svg{width:100%;max-width:58px;height:auto;}
+  .stamps .s{text-align:center;font-size:10.5px;color:var(--muted);}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--muted);}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .legend svg{width:18px;height:18px;}
 
-  .week-body{padding:0 14px 16px;}
-  .sfida-desc{font-size:13.5px;background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px;}
-  .days{display:flex;flex-direction:column;gap:6px;}
-  .day{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;}
-  .day.today{background:var(--rose-soft);}
-  .day.future{opacity:.38;}
-  .dlabel{width:62px;flex:none;font-size:12.5px;line-height:1.2;}
-  .dlabel b{display:block;font-size:13.5px;}
-  .day.today .dlabel b::after{content:" · oggi";color:var(--rose);font-size:11px;}
-  .icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1;}
-  .hab{appearance:none;border:1.5px solid var(--rule);background:var(--c-soft);border-radius:12px;height:46px;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .12s ease, background .15s ease;}
-  .hab svg{width:24px;height:24px;}
-  .hab svg *{fill:var(--c-off);}
-  .hab[aria-pressed="true"]{background:var(--c);border-color:var(--c);}
-  .hab[aria-pressed="true"] svg *{fill:#fff;}
-  .hab[aria-pressed="true"] svg .hole{fill:var(--c);}
-  .hab svg .hole{fill:var(--c-soft);}
-  .hab:active{transform:scale(.94);}
-  .hab:disabled{cursor:not-allowed;}
-  .hab:focus-visible{outline:2px solid var(--deep);outline-offset:2px;}
-  .acqua{--c:var(--blu);--c-soft:#e3f1fa;--c-off:#9ccbe8;}
-  .passi{--c:var(--deep);--c-soft:#efe6db;--c-off:#bfa98f;}
-  .pasti{--c:var(--verde);--c-soft:#ebf4e2;--c-off:#b5d59a;}
-  .frutta{--c:var(--rose);--c-soft:#f6e7ea;--c-off:#d9b0bd;}
+  .steps-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px;}
+  .steps-head b{font-size:15px;}
+  .chart svg{width:100%;height:auto;display:block;}
+  .chart-note{font-size:12px;color:var(--muted);margin:6px 0 0;}
 
-  .counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0 70px;font-size:12px;text-align:center;color:var(--muted);}
-  .counts b{color:var(--brown);font-size:14px;}
-  .counts .ok b{color:var(--verde);}
-  .sfida-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px;border:1.5px dashed var(--rule);border-radius:12px;}
-  .sfida-row span{font-weight:600;font-size:14px;}
-  .switch{appearance:none;border:1.5px solid var(--rule);background:#fff;border-radius:22px;padding:8px 16px;font-family:inherit;font-size:14px;font-weight:600;color:var(--brown);cursor:pointer;flex:none;}
-  .switch[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:var(--cream);}
-  .status{margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center;}
-  .status.won{color:var(--rose);font-weight:600;}
-  .send{display:block;width:100%;margin-top:12px;border:none;border-radius:30px;background:var(--rose);color:#fff;font-family:inherit;font-weight:600;font-size:15.5px;padding:14px 18px;cursor:pointer;}
-  .send:disabled{opacity:.6;cursor:default;}
-  .sent-note{font-size:12.5px;color:var(--muted);text-align:center;margin:8px 0 0;}
-  .msg-err{color:#b0413e;}
+  .tip{padding:12px 0;border-top:1px solid var(--soft);}
+  .tip:first-of-type{border-top:none;padding-top:0;}
+  .tip b{display:block;font-size:14.5px;margin-bottom:2px;}
+  .tip p{margin:0;font-size:14px;}
 
-  .big-stamp{display:none;justify-content:center;margin-top:12px;}
-  .big-stamp.show{display:flex;animation:pop .45s ease;}
-  .big-stamp svg{width:96px;height:96px;transform:rotate(-9deg);}
-  @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
-  @media (prefers-reduced-motion:reduce){.big-stamp.show{animation:none}.hab{transition:none}}
+  .tools p{margin:0 0 8px;font-size:14px;}
+  .tools p:last-child{margin:0;}
+
+  .menu h2{font-weight:800;font-size:22px;margin:0 0 4px;}
+  .menu .intro{font-size:13.5px;color:var(--muted);margin:0 0 6px;}
+  .dish{padding:14px 0;border-top:1px solid var(--soft);}
+  .dish .course{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);}
+  .dish h3{font-size:16px;font-weight:700;margin:2px 0 6px;line-height:1.3;}
+  .dish .ing{font-size:13px;color:var(--muted);margin:0 0 6px;}
+  .dish p{font-size:14px;margin:0 0 6px;}
+  .dish p:last-child{margin:0;}
+  .vivi{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:6px;font-size:14px;}
+  .vivi b{display:block;margin-bottom:4px;}
+  .vivi p{margin:0 0 6px}.vivi p:last-child{margin:0}
 
   .foot{background:var(--deep);color:var(--cream);font-size:12px;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));}
   .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--deep);color:var(--cream);padding:10px 18px;border-radius:22px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;white-space:nowrap;}
-  .toast.show{opacity:1}
+  .sos-btn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:999px;background:var(--rose);color:#fff;font:700 15px 'Poppins',sans-serif;padding:13px 22px;box-shadow:0 6px 18px rgba(74,53,39,.28);cursor:pointer;}
+  .sos-btn:focus-visible{outline:3px solid var(--deep);outline-offset:3px;}
+  .sos-bg{position:fixed;inset:0;background:rgba(74,53,39,.45);z-index:30;}
+  .sos{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:88vh;overflow-y:auto;background:var(--cream);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);padding:8px 0 calc(22px + env(safe-area-inset-bottom));animation:su .22s ease-out;}
+  @keyframes su{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.sos{animation:none}}
+  .sos-grip{width:42px;height:5px;border-radius:3px;background:var(--rule);margin:2px auto 8px;}
+  .sos-in{max-width:var(--max);margin:0 auto;padding:0 16px;}
+  .sos-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;}
+  .sos-head h2{font-size:20px;font-weight:800;margin:0;}
+  .sos-x,.sos-back{border:0;background:var(--soft);color:var(--deep);border-radius:999px;font:600 14px 'Poppins',sans-serif;padding:8px 14px;min-height:40px;cursor:pointer;}
+  .sos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .sos-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:1.5px solid var(--rule);border-radius:14px;padding:12px;min-height:92px;font:600 14px/1.3 'Poppins',sans-serif;color:var(--brown);cursor:pointer;}
+  .sos-card:active{transform:scale(.97);}
+  .sos-card:focus-visible,.sos-x:focus-visible,.sos-back:focus-visible{outline:2px solid var(--deep);outline-offset:2px;}
+  .sos-card .em,.sos-t .em{font-size:26px;line-height:1;}
+  .sos-t{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:0 0 12px;line-height:1.25;}
+  .sos-per{background:var(--rose-soft);border-radius:12px;padding:12px 14px;margin:0 0 12px;}
+  .sos-per b{display:block;color:var(--rose);font-size:13px;margin-bottom:2px;}
+  .sos-per p{margin:0;font-size:14.5px;}
+  .sos-p{font-size:14.5px;margin:0 0 10px;}
+  .sos-note{font-size:12.5px;color:var(--muted);margin:16px 0 0;}
+  main .wrap{padding-bottom:20px;}
+  .foot{padding-bottom:calc(80px + env(safe-area-inset-bottom)) !important;}
 </style>
-  <script src="/moduli-stella/invio-sicuro.js"></script>
 </head>
 <body>
 
-<header class="hero"><div class="wrap">
-  <div class="eyebrow"><span>Percorso Equilibrium · 21 ott - 21 dic</span><span class="dots"><i style="background:#f2cf3a"></i><i style="background:#2d9bd8"></i><i style="background:#f3a52b"></i><i style="background:#8cc152"></i></span></div>
-  <h1>Passaporto di Natale</h1>
-  <p>Ogni sera tocchi le icone della tua giornata. Quando hai fatto la micro-sfida la segni, e a fine settimana la mandi alla tua nutrizionista con un tocco.</p>
-  <label class="nome" for="nome">Questo passaporto appartiene a</label>
-  <input id="nome" type="text" autocomplete="name" placeholder="Nome e cognome">
-  <div class="legend" id="legend"></div>
-</div></header>
+<header class="hero"><div class="wrap" id="hero"></div></header>
+<main><div class="wrap" id="main"></div></main>
 
-<main><div class="wrap">
-  <div class="rule-box">
-    <b>Il timbro te lo guadagni quando</b>
-    <p>hai fatto la micro-sfida e hai almeno 5 giorni su 7 di ogni icona (nella tappa finale 4 su 6). Qualche giorno senza spunta ci sta.</p>
-  </div>
-  <div class="ticket-box">
-    <div class="ticket-top"><b>🎟️ Più martedì, più biglietti</b><span class="ticket-n" id="ticketN">0</span></div>
-    <p>Ogni martedì <b>dalle 18 alle 21</b> manda nel gruppo, in un solo messaggio, lo screen della media passi della settimana (almeno 6.000) e la foto della micro-sfida. Ogni martedì valido è 1 biglietto per l'estrazione di Natale, e chi li fa tutti e 9 ne riceve 1 in più.</p>
-    <p class="ticket-note">Il numero qui è il tuo promemoria: i biglietti validi li verifica Mariastella.</p>
-  </div>
-  <div id="weeks"></div>
-</div></main>
+<div id="comuni" hidden>
+<section class="wrap" style="padding-bottom:30px">
+  <div class="card menu" id="menu">
+    <h2>🎄 Il menu di Natale</h2>
 
+    <div class="dish">
+      <div class="course">Antipasto</div>
+      <h3>Pesce spada affumicato con finocchi, arance e melagrana</h3>
+      <p class="ing">Pesce spada affumicato, finocchi, arance, melagrana, olio extravergine di oliva, succo di limone, pepe rosa.</p>
+      <p>Taglia i finocchi a fettine sottilissime e lasciali 10 minuti in acqua e ghiaccio, così diventano croccanti. Pela a vivo le arance e tagliale a fette. Emulsiona olio, limone, sale e pepe. Componi il piatto con finocchi, arance e pesce spada, poi completa con la melagrana, l'emulsione e le barbe del finocchio.</p>
+    </div>
+
+    <div class="dish">
+      <div class="course">Antipasto</div>
+      <h3>Cruditè di verdure con hummus di ceci</h3>
+      <p class="ing">Ceci già cotti, tahina, olio extravergine di oliva, limone, cumino, paprika. Carote, sedano, finocchi, peperoni e cetrioli a bastoncini.</p>
+      <p>Frulla i ceci con tahina, limone, un filo d'olio, cumino e qualche cucchiaio d'acqua fredda fino a ottenere una crema liscia. Servi con un filo d'olio, la paprika e le verdure intorno.</p>
+    </div>
+
+    <div class="dish">
+      <div class="course">Primo</div>
+      <h3>Risotto allo spumante con limone e rosmarino</h3>
+      <p class="ing">Riso Vialone nano, spumante, olio extravergine di oliva, una noce di burro, Grana Padano, rosmarino, scorza di limone, pepe rosa.</p>
+      <p>Tosta il riso a secco, aggiungi l'olio e sfuma con mezzo bicchiere di spumante. Porta a cottura in 15-17 minuti con acqua bollente leggermente salata. Spegni e manteca con altro spumante, il burro e il grana. Servi con gli aghi di rosmarino tostati in padella, la scorza di limone e il pepe rosa.</p>
+    </div>
+
+    <div class="dish">
+      <div class="course">Secondo</div>
+      <h3>Catalana di gamberi</h3>
+      <p>La ricetta la trovi nel tuo ricettario «Ricette pratiche e gustose». È un piatto a cui tengo tanto: la faceva sempre mia nonna a Natale 🤍</p>
+    </div>
+
+    <div class="dish">
+      <div class="course">Dolce</div>
+      <h3>Panettone con crema al mascarpone</h3>
+    </div>
+
+    <div class="vivi">
+      <b>Come viverlo a tavola</b>
+      <p>Un'ora e mezza prima fai uno spuntino, così ti siedi con una fame al 3. Assaggia un po' di tutto in porzioni piccole, partendo dalle cruditè. Puoi avanzare o fare il bis se la fame c'è ancora, e il panettone te lo godi con calma.</p>
+      <p>Se in qualche giorno di festa mangi un po' di più, in modo consapevole, non succede nulla. È proprio quello per cui ci siamo allenati in queste settimane: goderti le feste con equilibrio, ascoltando fame e sazietà.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:30px">
+  <div class="card menu" id="avanzi">
+    <h2>🍲 Gli avanzi delle feste</h2>
+    <p class="intro">Due idee con quello che può avanzare dal mio menu di Natale, con i colori e le porzioni della tua Cassetta degli attrezzi.</p>
+    <div class="dish">
+      <div class="course">Avanzano il risotto e la catalana</div>
+      <h3>Risotto al salto con i gamberi e insalata di finocchi e arance</h3>
+      <p class="ing">🟡 risotto allo spumante avanzato · 🔵 gamberi della catalana · 🟢 finocchi · 🟠 il filo d'olio della padella</p>
+      <p>Prendi la tua porzione di risotto a occhiometro, la schiacci in una padella antiaderente con un filo d'olio e la lasci dorare da tutti e due i lati, come una frittella croccante. Sopra i gamberi della catalana con le loro verdure. Accanto i finocchi a fettine sottili, con l'arancia e i chicchi di melagrana rimasti dall'antipasto.</p>
+    </div>
+    <div class="dish">
+      <div class="course">Avanzano il pesce spada, l'hummus e le cruditè</div>
+      <h3>Bruschette con hummus, pesce spada affumicato e cruditè</h3>
+      <p class="ing">🟡 pane tostato · 🔵 hummus e pesce spada (due BLU: metà e metà) · 🟢 cruditè e finocchi · 🟠 l'olio è già nell'hummus</p>
+      <p>Tosti il pane della tua porzione, spalmi l'hummus e sopra metti il pesce spada affumicato, con una grattata di scorza di limone o d'arancia. Le cruditè avanzate accanto, da intingere nell'hummus che resta. Pronto in 5 minuti, perfetto per il pranzo del 26.</p>
+    </div>
+    <h2 style="font-size:18px;margin:22px 0 4px">Ecco come mangiare altri avanzi dei cibi delle feste in maniera bilanciata</h2>
+    <div class="dish">
+      <div class="course">Il lesso del pranzo di Natale</div>
+      <h3>Insalata tiepida di lesso, patate e salsa verde</h3>
+      <p class="ing">🔵 lesso sfilacciato · 🟡 patate lesse · 🟢 sedano, cipolla rossa, insalata · 🟠 olio della salsa verde</p>
+      <p>Sfilacci la carne con le mani, la unisci alle patate a tocchetti e alle verdure. Per la salsa verde frulli prezzemolo, capperi, un po' di aceto e l'olio della tua porzione.</p>
+    </div>
+    <div class="dish">
+      <div class="course">Le lenticchie di Capodanno</div>
+      <h3>Vellutata di lenticchie e zucca con i crostini</h3>
+      <p class="ing">🔵 lenticchie · 🟢 zucca, carota, cipolla · 🟡 crostini di pane · 🟠 filo d'olio a crudo</p>
+      <p>Fai stufare zucca e verdure, aggiungi le lenticchie avanzate e frulli tutto. Sopra i crostini tostati, rosmarino e un filo d'olio.</p>
+    </div>
+    <div class="dish">
+      <div class="course">L'arrosto o il tacchino</div>
+      <h3>Piadina con arrosto, rucola e radicchio</h3>
+      <p class="ing">🟡 piadina · 🔵 arrosto a fettine sottili · 🟢 rucola e radicchio · 🟠 olio</p>
+      <p>Scaldi la piadina, la farcisci con l'arrosto e tanta verdura. Un cucchiaino di senape o il fondo dell'arrosto la rendono ancora più gustosa.</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="wrap" style="padding-bottom:30px">
+  <div class="card menu" id="dopo-festa">
+    <h2>🌅 Il giorno dopo la festa</h2>
+    <p class="intro">Cosa fare la mattina dopo un pranzo o una cena abbondante.</p>
+    <div class="dish">
+      <div class="course">1 · Si mangia</div>
+      <p>Niente digiuni e niente colazione saltata. Al risveglio un bicchiere d'acqua, poi ascolti la fame: se è più bassa del solito fai una colazione più leggera, per esempio uno yogurt con un frutto.</p>
+    </div>
+    <div class="dish">
+      <div class="course">2 · Pasti completi, porzioni seguendo la fame</div>
+      <p>A pranzo e a cena ci sono sempre tutti i colori. Se la fame è poca riduci un po' le porzioni di tutto, senza eliminare nulla, e tieni alto il volume con tanto VERDE fatto gustoso.</p>
+      <p class="ing">Tre idee: vellutata di zucca e ceci con i crostini · minestrone con farro e un filo d'olio · insalatona con uova, patate e verdure crude</p>
+    </div>
+    <div class="dish">
+      <div class="course">3 · Acqua e passi</div>
+      <p>Almeno 2 litri d'acqua (tisane e acqua calda contano) e una passeggiata di 20-30 minuti, meglio se all'aria aperta e con la luce del giorno.</p>
+    </div>
+    <div class="dish">
+      <div class="course">4 · La bilancia</div>
+      <p>Il numero del giorno dopo è fatto del pasto di ieri e di un po' d'acqua, e in 1-3 giorni torna al suo posto. Il corpo ragiona sulla media del mese.</p>
+    </div>
+    <div class="vivi">
+      <b>Se le feste sono più giorni di fila</b>
+      <p>Riapri il Modulo 4 – Fuori dalla routine: lì trovi come bilanciare dopo, con zuppe e vellutate già pronte da fare.</p>
+    </div>
+  </div>
+</section>
+
+
+</div>
 <footer class="foot"><div class="wrap">
   <span>Mariastella Pollini · Biologa nutrizionista</span>
-  <span>Si salva da sola su questo telefono</span>
+  <span>Equilibrium · Natale 2026</span>
 </div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="sos-btn" id="sosBtn" hidden aria-haspopup="dialog">🆘 Emergenze delle feste</button>
+<div class="sos-bg" id="sosBg" hidden></div>
+<div class="sos" id="sos" role="dialog" aria-modal="true" aria-labelledby="sosTitle" hidden>
+  <div class="sos-grip"></div>
+  <div class="sos-in" id="sosIn"></div>
+</div>
 
 <script>
 (function(){
-  // ---- configurazione ----
-  var EMAIL_ENDPOINT = "https://formsubmit.co/ajax/pollini-m@hotmail.com";
-  var KEY = "passaportoNatale.v1";
-  var PROVA = /[?&]prova/.test(location.search);
-  if (PROVA) KEY += ".prova";
+  var TITOLI = ["La ricetta del web bilanciata","Le tue regole e il primo cibo vietato","Lo spuntino sempre con voi","Si può lasciare nel piatto","Veloce ma buono","Il panettone in 10 fette","Prova generale","Il primo delle feste","Il dolce dopo 20 minuti"];
 
-  var HABITS = [
-    {k:"acqua",  label:"2 litri d'acqua"},
-    {k:"passi",  label:"6-8 mila passi"},
-    {k:"pasti",  label:"pasti completi e porzioni"},
-    {k:"frutta", label:"frutta in uno spuntino"}
-  ];
-  var ICON = {
-    acqua: '<svg viewBox="0 0 24 24"><path d="M12 2.5c3.4 4.6 6.3 8.1 6.3 11.6A6.3 6.3 0 0 1 5.7 14.1C5.7 10.6 8.6 7.1 12 2.5z"/></svg>',
-    passi: '<svg viewBox="0 0 24 24"><ellipse cx="8" cy="10.5" rx="3" ry="4.6"/><ellipse cx="8" cy="18.2" rx="2.2" ry="2"/><ellipse cx="16" cy="6.5" rx="3" ry="4.6"/><ellipse cx="16" cy="14.2" rx="2.2" ry="2"/></svg>',
-    pasti: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle class="hole" cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="2.8"/></svg>',
-    frutta:'<svg viewBox="0 0 24 24"><path d="M12 8.2c-1.6-1.2-6.8-1.9-7.6 3.6-.6 4.6 2.6 9.6 5.2 9.6 1.1 0 1.6-.6 2.4-.6s1.3.6 2.4.6c2.6 0 5.8-5 5.2-9.6-.8-5.5-6-4.8-7.6-3.6z"/><path d="M12.6 7.2c.2-2.4 1.6-4 4-4.4-.1 2.4-1.6 4-4 4.4z"/><rect x="11.3" y="3.6" width="1.4" height="4.6" rx=".7"/></svg>'
-  };
-  var MESI = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
-  var GG = ["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
-  var WEEKS = [
-    {n:1, start:"2026-10-21", days:7, title:"Le tue regole", desc:"Compila «Le mie regole alimentari» nella Bussola Interna e scrivi i tuoi 3 cibi vietati."},
-    {n:2, start:"2026-10-28", days:7, title:"Un cibo vietato in settimana", desc:"Uno dei tuoi 3 cibi, tra lunedì e giovedì, dentro un pasto bilanciato. Ti siedi con una fame al 3 e ti fermi alla piacevole sazietà."},
-    {n:3, start:"2026-11-04", days:7, title:"Il cibo del cuore, con calma", desc:"Esercizio «Consapevolezza» almeno 2 volte: porzione nel piattino, a tavola, telefono spento. Dopo 20 minuti ti ascolti."},
-    {n:4, start:"2026-11-11", days:7, title:"Colazione al bar, in un giorno qualunque", desc:"Cornetto (GIALLO + ROSSO) e cappuccino (BLU) in un giorno lavorativo, poi ascolti la fame fino a pranzo."},
-    {n:5, start:"2026-11-18", days:7, title:"Fame o bisogno?", desc:"Prima di ogni voglia fuori pasto ti fermi 2 minuti: mano su stomaco o fronte, numero della fame, Bussola Interna."},
-    {n:6, start:"2026-11-25", days:7, title:"Il panettone in 10 fette", desc:"10 fette in freezer. Una fetta è il GIALLO + ROSSO della colazione, con latte o yogurt (BLU)."},
-    {n:7, start:"2026-12-02", days:7, title:"Prova generale", desc:"Un'occasione vera con i 3 strumenti di Fuori dalla routine: fame e sazietà, occhiometro, bilanciare dopo."},
-    {n:8, start:"2026-12-09", days:7, title:"I regali di cibo", desc:"2-3 pezzi nel piattino a merenda con un po' di BLU, il resto lontano dalla vista."},
-    {n:9, start:"2026-12-16", days:6, title:"Il tuo piano di Natale", desc:"Per 24, 25, 26, 31, 1 e 6 scrivi il pasto della festa, quando fai i passi e come bilanci il giorno dopo."}
+  var EMERGENZE = [
+    {k:"gonfia", e:"😮‍💨", t:"Mi sento gonfia",
+     g:["Succede, soprattutto dopo pasti più salati, più ricchi o mangiati di fretta, e passa da sé in uno o due giorni.","Bevi acqua e una tisana calda (finocchio, zenzero o camomilla) e fai 15-20 minuti di passeggiata, meglio dopo il pasto.","Al pasto dopo mangi normale, con la tua Cassetta, preferendo verdura cotta (zucchine, carote, zucca) e masticando con calma. Niente pasti saltati: con lo stomaco vuoto arrivi solo con più fame al pasto dopo."]},
+    {k:"dipiu", e:"🍽️", t:"Ho mangiato più del solito",
+     g:["Un pasto abbondante non cambia niente: il corpo ragiona sulla media delle settimane, non sul singolo giorno.","Il pasto dopo non si salta. Aspetti che torni la fame, anche se arriva più tardi del solito, e fai un pasto completo: tanto VERDE, il BLU della tua Cassetta e il GIALLO secondo la fame che hai.","Acqua, una passeggiata e si riparte dalle tue basi."]},
+    {k:"dolci", e:"🍫", t:"Ho mangiato troppi dolci",
+     g:["Ci sta, sono le feste e i dolci sono ovunque. Conta quello che fai la maggior parte delle volte.","La prossima volta che arriva la voglia, aspetta 20 minuti e chiediti: «cosa succede se non lo mangio?». Se la voglia resta, scegli il dolce che ti piace davvero, una porzione piccola, seduta e gustata.","I pasti di oggi restano normali e completi, con la frutta nello spuntino."]},
+    {k:"affamata", e:"😫", t:"Arrivo affamata al pranzo o al cenone",
+     g:["Con la fame a 1 o 2 si mangia veloce e tanto, e la sazietà arriva tardi.","Un'ora e mezza prima fai uno spuntino (un frutto con uno yogurt, un pezzetto di grana o qualche mandorla) e bevi un bicchiere d'acqua. Mai saltare un pasto per «tenersi spazio» per la sera.","A tavola parti dalla verdura e posa la forchetta tra un boccone e l'altro."]},
+    {k:"alcol", e:"🥂", t:"Ho bevuto, o so che berrò",
+     g:["Scegli tu le occasioni in cui ne vale la pena, invece di brindare a ogni giro.","Bevi sempre mangiando, alterna ogni bicchiere con un bicchiere d'acqua e tieni il calice in mano, così non te lo riempiono senza che te ne accorgi.","Il giorno dopo tanta acqua, pasti normali e una passeggiata."]},
+    {k:"emotiva", e:"😔", t:"Sono stanca o nervosa e cerco il cibo",
+     g:["Prima di aprire la dispensa fermati un momento e chiediti: «ho fame nella pancia, o sto cercando altro? Riposo, compagnia, una pausa?».","Se è fame, mangi, e va benissimo. Se è altro, prova a darti proprio quella cosa per 15-20 minuti: una tisana seduta, una telefonata, una doccia, due passi fuori. La voglia sale come un'onda e poi scende.","E se alla fine mangi lo stesso, va bene così: al pasto dopo torni alle tue basi."],
+     gd:["Se arriva un momento difficile con il cibo, prima di tutto: non sei sbagliata e non hai rovinato niente.","Respira, bevi un bicchiere d'acqua e allontanati dalla cucina per qualche minuto: una tisana in un'altra stanza, una telefonata, una doccia.","Se è andata come non volevi, il pasto dopo lo fai normale e completo, senza saltarlo. Scrivi due righe su cosa c'era prima (stanchezza, un'emozione, l'ora): a gennaio le guardiamo insieme, con calma."]},
+    {k:"tempo", e:"⏱️", t:"Non ho tempo o non c'è niente in casa",
+     g:["Un pasto completo si assembla in 5 minuti, con le quantità della tua Cassetta.","GIALLO: pane, piadina, gallette o cereali già cotti in busta. BLU: tonno o sgombro in scatola, uova, legumi in barattolo, affettato, fiocchi di latte. VERDE: insalata in busta, verdure grigliate surgelate, pomodorini. ARANCIONE: il tuo filo d'olio.","Se sei fuori, al bar va benissimo un panino con verdure e un frutto."]},
+    {k:"bilancia", e:"⚖️", t:"Mi sono pesata ed è salito",
+     g:["Nelle feste la bilancia segna soprattutto acqua, sale e il cibo ancora nella pancia: dopo un pranzo abbondante si sale anche di 1-2 kg in un giorno e si torna giù in 2-3 giorni. Il grasso non si forma in una sera.","Il mio consiglio: lasciala nell'armadio fino a gennaio. Poi guardiamo insieme le misure, che raccontano molto di più."]},
+    {k:"malata", e:"🤒", t:"Sto male (influenza, gola, stomaco)",
+     g:["Riposo, e tanta acqua, brodo e tisane.","Mangia seguendo la fame, anche poco e più spesso: minestrine con pastina o riso, una proteina morbida (uovo, pesce, fiocchi di latte, pollo), verdure e frutta cotte. Quando torni in forze riprendi la tua Cassetta.","Se hai febbre alta che non scende, dolore forte o vomito che non passa, chiama il tuo medico o la guardia medica."]}
   ];
 
-  // ---- stato ----
-  var S = {nome:"", d:{}, sfida:{}, sent:{}, foto:{}};
-  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); S.nome=o.nome||""; S.d=o.d||{}; S.sfida=o.sfida||{}; S.sent=o.sent||{}; S.foto=o.foto||{}; } } catch(e) {}
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 
-  function pad(n){ return (n<10?"0":"")+n; }
-  function iso(dt){ return dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate()); }
-  function parse(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
-  function addDays(dt,n){ var x=new Date(dt); x.setDate(x.getDate()+n); return x; }
-  var TODAY = PROVA ? "2026-12-21" : iso(new Date());
-  function weekDates(w){ var out=[], d0=parse(w.start); for (var i=0;i<w.days;i++) out.push(addDays(d0,i)); return out; }
-  function tueLabel(w){ var ds=weekDates(w), t=ds[ds.length-1]; return (t.getDay()===2 ? "Martedì " : "Lunedì ")+t.getDate()+" "+MESI[t.getMonth()]; }
-  function shortRange(w){ var ds=weekDates(w), a=ds[0], b=ds[ds.length-1]; return a.getDate()+" "+MESI[a.getMonth()]+" - "+b.getDate()+" "+MESI[b.getMonth()]; }
-
-  function stats(w){
-    var ds = weekDates(w), c = {acqua:0,passi:0,pasti:0,frutta:0}, piene = 0;
-    ds.forEach(function(dt){ var r = S.d[iso(dt)] || {}, all = true;
-      HABITS.forEach(function(h){ if (r[h.k]) c[h.k]++; else all = false; });
-      if (all) piene++; });
-    var soglia = w.days === 7 ? 5 : 4;
-    var okAll = HABITS.every(function(h){ return c[h.k] >= soglia; });
-    return {c:c, piene:piene, soglia:soglia, sfida:!!S.sfida[w.n], timbro: okAll && !!S.sfida[w.n]};
+  function stamp(n, lvl){
+    var lab = n === 9 ? "★" : String(n);
+    if (lvl === 2) return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#a9647a" stroke="#a9647a" stroke-width="5"/><circle cx="50" cy="50" r="36" fill="none" stroke="#f6e7ea" stroke-width="2"/><text x="50" y="63" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="36" fill="#fff">'+lab+'</text></svg>';
+    if (lvl === 1) return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#f6e7ea" stroke="#a9647a" stroke-width="5"/><text x="50" y="63" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="36" fill="#a9647a">'+lab+'</text></svg>';
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#d9c6ac" stroke-width="3" stroke-dasharray="9 7"/><text x="50" y="63" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="34" fill="#d9c6ac">'+lab+'</text></svg>';
   }
 
-  function stampSVG(w, big){
-    var inner = w.n === 9
-      ? '<path fill="#a9647a" d="M50 30l5.6 12.2 13.3 1.4-10 9 2.9 13.1L50 59l-11.8 6.7 2.9-13.1-10-9 13.3-1.4z"/>'
-      : '<text x="50" y="'+(big?61:63)+'" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="'+(big?34:40)+'" fill="#a9647a">'+w.n+'</text>';
-    var label = big ? '<text x="50" y="30" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.2" fill="#a9647a">'+(w.n===9?"TAPPA FINALE":"SETTIMANA")+'</text><text x="50" y="78" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.2" fill="#a9647a">TIMBRATA</text>' : '';
-    return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#f6e7ea" stroke="#a9647a" stroke-width="5"/><circle cx="50" cy="50" r="38" fill="none" stroke="#a9647a" stroke-width="1.6"/>'+inner+label+'</svg>';
-  }
-  var EMPTY_STAMP = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#d9c6ac" stroke-width="3" stroke-dasharray="9 7"/></svg>';
-
-  // ---- legenda ----
-  document.getElementById("legend").innerHTML = HABITS.map(function(h){
-    return '<span><i class="hab '+h.k+'" aria-pressed="true" style="width:28px;height:28px;border-radius:8px;flex:none">'+ICON[h.k]+'</i>'+h.label+'</span>';
-  }).join("");
-
-  // ---- settimane ----
-  var root = document.getElementById("weeks");
-  var currentN = 1;
-  WEEKS.forEach(function(w){ if (iso(parse(w.start)) <= TODAY) currentN = w.n; });
-
-  WEEKS.forEach(function(w){
-    var det = document.createElement("details");
-    det.className = "week"; det.id = "s"+w.n;
-    if (w.n === currentN) det.open = true;
-    var html = '<summary><span class="num'+(w.n===9?' fine':'')+'">'+(w.n===9?'FINE':w.n)+'</span>'
-      + '<span class="sum-txt"><span class="sum-date">'+(w.n===9?'Tappa finale · ':'Settimana '+w.n+' · ')+shortRange(w)+'</span><span class="sum-title" style="display:block">'+w.title+'</span><span class="sum-tag"></span></span>'
-      + '<span class="stamp-mini"></span></summary>'
-      + '<div class="week-body"><p class="sfida-desc"><b>Micro-sfida:</b> '+w.desc+'</p><div class="days">';
-    weekDates(w).forEach(function(dt){
-      var k = iso(dt), fut = k > TODAY;
-      html += '<div class="day'+(k===TODAY?' today':'')+(fut?' future':'')+'"><span class="dlabel"><b>'+GG[dt.getDay()]+'</b>'+dt.getDate()+' '+MESI[dt.getMonth()]+'</span><span class="icons">';
-      HABITS.forEach(function(h){
-        html += '<button type="button" class="hab '+h.k+'" data-day="'+k+'" data-h="'+h.k+'" aria-label="'+h.label+', '+dt.getDate()+' '+MESI[dt.getMonth()]+'" aria-pressed="false"'+(fut?' disabled':'')+'>'+ICON[h.k]+'</button>';
-      });
-      html += '</span></div>';
+  function chart(p){
+    var W = 320, H = 150, padL = 4, padB = 22, top = 14, bw = 24, gap = (W - padL*2 - bw*9) / 8;
+    var vals = p.w.map(function(x){ return x && x[0] ? x[0] : 0; });
+    var max = Math.max(p.obiettivo || 0, Math.max.apply(null, vals)) * 1.12;
+    var y = function(v){ return top + (H - padB - top) * (1 - v / max); };
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Media passi nelle 9 settimane">';
+    if (p.obiettivo) { var yo = y(p.obiettivo); s += '<line x1="0" x2="'+W+'" y1="'+yo+'" y2="'+yo+'" stroke="#a9647a" stroke-width="1.5" stroke-dasharray="5 4"/>'; }
+    p.w.forEach(function(x, i){
+      var cx = padL + i*(bw+gap);
+      if (x && x[0]) { var h = (H - padB) - y(x[0]); s += '<rect x="'+cx+'" y="'+y(x[0])+'" width="'+bw+'" height="'+h+'" rx="5" fill="'+(p.obiettivo && x[0] >= p.obiettivo ? '#6aa63a' : '#bfa98f')+'"><title>Settimana '+(i+1)+': '+fmt(x[0])+'</title></rect>'; }
+      else s += '<text x="'+(cx+bw/2)+'" y="'+(H-padB-4)+'" text-anchor="middle" font-size="12" fill="#d9c6ac">·</text>';
+      s += '<text x="'+(cx+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10.5" fill="#7a6754">'+(i===8?'★':i+1)+'</text>';
     });
-    html += '</div><div class="counts"></div>'
-      + '<div class="sfida-row"><span>Micro-sfida fatta?</span><button type="button" class="switch" data-sfida="'+w.n+'" aria-pressed="false">Non ancora</button></div>'
-      + '<div class="sfida-row"><span>📸 Foto nel gruppo<small>'+tueLabel(w)+', 18-21: screen passi + foto sfida</small></span><button type="button" class="switch" data-foto="'+w.n+'" aria-pressed="false">Non ancora</button></div>'
-      + '<div class="big-stamp">'+stampSVG(w,true)+'</div>'
-      + '<p class="status"></p>'
-      + '<button type="button" class="send" data-send="'+w.n+'">Invia la settimana alla tua nutrizionista</button>'
-      + '<p class="sent-note"></p></div>';
-    det.innerHTML = html;
-    root.appendChild(det);
-  });
-
-  function paintWeek(w){
-    var det = document.getElementById("s"+w.n), st = stats(w);
-    det.querySelectorAll(".hab").forEach(function(b){ var r = S.d[b.dataset.day]||{}; b.setAttribute("aria-pressed", r[b.dataset.h] ? "true" : "false"); });
-    det.querySelector(".counts").innerHTML = HABITS.map(function(h){ return '<span class="'+(st.c[h.k]>=st.soglia?'ok':'')+'"><b>'+st.c[h.k]+'</b>/'+w.days+'</span>'; }).join("");
-    var sw = det.querySelector(".switch"); sw.setAttribute("aria-pressed", st.sfida ? "true":"false"); sw.textContent = st.sfida ? "Fatta ✓" : "Non ancora";
-    det.querySelector(".stamp-mini").innerHTML = st.timbro ? stampSVG(w,false) : EMPTY_STAMP;
-    var bs = det.querySelector(".big-stamp"); bs.classList.toggle("show", st.timbro);
-    var status = det.querySelector(".status");
-    if (st.timbro) { status.textContent = "Settimana timbrata! 🎉"; status.className = "status won"; }
-    else {
-      var manca = HABITS.filter(function(h){ return st.c[h.k] < st.soglia; }).map(function(h){ return h.label.split(" ")[h.k==="passi"?3:0]; });
-      var parts = [];
-      if (!st.sfida) parts.push("la micro-sfida");
-      HABITS.forEach(function(h){ var m = st.soglia - st.c[h.k]; if (m > 0) parts.push(m+" "+(m===1?"giorno":"giorni")+" di "+({acqua:"acqua",passi:"passi",pasti:"pasti completi",frutta:"frutta"})[h.k]); });
-      status.textContent = "Per il timbro mancano: " + parts.join(", ");
-      status.className = "status";
-    }
-    var sf = det.querySelector("[data-foto]"); sf.setAttribute("aria-pressed", S.foto[w.n] ? "true" : "false"); sf.textContent = S.foto[w.n] ? "Mandata ✓" : "Non ancora";
-    det.querySelector(".sum-tag").textContent = S.sent[w.n] ? "Inviata il " + S.sent[w.n] : "";
-    det.querySelector(".sent-note").textContent = S.sent[w.n] ? "Inviata il " + S.sent[w.n] + ". Se aggiungi qualcosa puoi inviarla di nuovo." : "";
-  }
-  WEEKS.forEach(paintWeek);
-  function paintTickets(){ var n = 0; WEEKS.forEach(function(w){ if (S.foto[w.n]) n++; }); if (n === 9) n++; document.getElementById("ticketN").textContent = n; }
-  paintTickets();
-  function weekOf(day){ for (var i=WEEKS.length-1;i>=0;i--) if (day >= WEEKS[i].start) return WEEKS[i]; return WEEKS[0]; }
-
-  var toastEl = document.getElementById("toast"), tt;
-  function toast(m){ toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200); }
-
-  var nome = document.getElementById("nome");
-  nome.value = S.nome;
-  nome.addEventListener("input", function(){ S.nome = nome.value; save(); });
-
-  root.addEventListener("click", function(e){
-    var b = e.target.closest("button"); if (!b || b.disabled) return;
-    if (b.dataset.h) {
-      var r = S.d[b.dataset.day] = S.d[b.dataset.day] || {};
-      r[b.dataset.h] = !r[b.dataset.h]; save(); paintWeek(weekOf(b.dataset.day));
-    } else if (b.dataset.sfida) {
-      var n = +b.dataset.sfida; S.sfida[n] = !S.sfida[n]; save(); paintWeek(WEEKS[n-1]);
-    } else if (b.dataset.foto) {
-      var nf = +b.dataset.foto; S.foto[nf] = !S.foto[nf]; save(); paintWeek(WEEKS[nf-1]); paintTickets();
-    } else if (b.dataset.send) {
-      send(WEEKS[+b.dataset.send-1], b);
-    }
-  });
-
-  function send(w, btn){
-    if (!S.nome.trim()) { toast("Scrivi prima il tuo nome in alto"); nome.focus(); window.scrollTo({top:0,behavior:"smooth"}); return; }
-    var st = stats(w), ds = weekDates(w);
-    var dettaglio = ds.map(function(dt){ var r = S.d[iso(dt)]||{}; return GG[dt.getDay()]+" "+dt.getDate()+" "+MESI[dt.getMonth()]+": "+HABITS.map(function(h){ return (r[h.k]?"✓ ":"✗ ")+h.k; }).join("  "); }).join("\n");
-    var nomeW = (w.n===9 ? "Tappa finale" : "Settimana "+w.n);
-    var email = {
-      _subject: (PROVA ? "[PROVA] " : "") + "Passaporto di Natale · " + nomeW + " · " + S.nome.trim(),
-      _template: "table", _captcha: "false",
-      "Nome": S.nome.trim(),
-      "Settimana": nomeW + " (" + shortRange(w) + ") · " + w.title,
-      "Acqua": st.c.acqua + "/" + w.days, "Passi": st.c.passi + "/" + w.days,
-      "Pasti completi": st.c.pasti + "/" + w.days, "Frutta": st.c.frutta + "/" + w.days,
-      "Micro-sfida fatta": st.sfida ? "sì" : "no",
-      "Timbro": st.timbro ? "sì, settimana completa" : "no",
-      "Giornate piene (tutte e 4)": st.piene + "/" + w.days,
-      "Foto nel gruppo (secondo lei)": S.foto[w.n] ? "sì" : "no",
-      "Dettaglio giorni": dettaglio
-    };
-    btn.disabled = true; btn.textContent = "Invio in corso...";
-    fetch(EMAIL_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(email)})
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        if (j && (j.success === "true" || j.success === true)) {
-          var now = new Date(); S.sent[w.n] = now.getDate()+" "+MESI[now.getMonth()]+" alle "+pad(now.getHours())+":"+pad(now.getMinutes()); save();
-          toast("Inviata! Mariastella la riceve per email 🌿");
-        } else { throw new Error("no"); }
-      })
-      .catch(function(){ toast("Invio non riuscito: controlla la connessione e riprova"); })
-      .then(function(){ btn.disabled = false; btn.textContent = "Invia la settimana alla tua nutrizionista"; paintWeek(w); });
+    return s + '</svg>';
   }
 
-  var cur = document.getElementById("s"+currentN);
-  if (cur && currentN > 1 && !/noscroll/.test(location.search)) setTimeout(function(){ cur.scrollIntoView({block:"start"}); }, 60);
+  var hero = document.getElementById("hero"), main = document.getElementById("main");
+  var EYEBROW = '<div class="eyebrow"><span>Equilibrium · Natale 2026</span><span class="dots"><i style="background:#f2cf3a"></i><i style="background:#2d9bd8"></i><i style="background:#f3a52b"></i><i style="background:#8cc152"></i></span></div>';
+
+  function messaggio(t){
+    document.getElementById("comuni").hidden = true;
+    hero.innerHTML = EYEBROW + '<h1>Passaporto di Natale 🎄</h1><p>' + t + '</p>';
+    main.innerHTML = '';
+  }
+
+  // ---- lettura sicura: #id.chiave → d/id.json cifrato (AES-GCM) ----
+  function b64u(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while (s.length % 4) s += "="; var b = atob(s), a = new Uint8Array(b.length); for (var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
+  function carica(){
+    var h = location.hash.slice(1).split(".");
+    if (h.length !== 2 || !h[0] || !h[1]) { messaggio("Apri il passaporto dal link che ti ho mandato su WhatsApp: è personale e porta solo al tuo 🤍"); return; }
+    if (!window.crypto || !crypto.subtle) { messaggio("Questo browser non riesce ad aprire il passaporto. Prova ad aprire il link con Safari o Chrome."); return; }
+    fetch("d/" + encodeURIComponent(h[0]) + ".json", {cache:"no-store"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(f){
+      return crypto.subtle.importKey("raw", b64u(h[1]), "AES-GCM", false, ["decrypt"]).then(function(k){
+        return crypto.subtle.decrypt({name:"AES-GCM", iv:b64u(f.iv)}, k, b64u(f.ct));
+      });
+    }).then(function(buf){
+      passport(JSON.parse(new TextDecoder().decode(buf)));
+    }).catch(function(){ messaggio("Non riesco ad aprire questo passaporto. Controlla di aver copiato il link per intero, oppure riaprilo dal messaggio WhatsApp."); });
+  }
+
+  var P = null;
+  function passport(p){
+    P = p;
+    document.getElementById("comuni").hidden = false;
+    document.getElementById("sosBtn").hidden = false;
+    document.title = "Il passaporto di " + p.nome + " · Natale 2026";
+    hero.innerHTML = EYEBROW + '<h1>Il passaporto di ' + esc(p.nome) + '</h1><p>' + (p.w ? 'Le tue 9 settimane della challenge, i consigli che ho scritto per te e il menu di Natale.' : 'I consigli che ho scritto per te e il menu di Natale.') + ' In basso trovi il tasto 🆘 per le emergenze delle feste.</p>';
+    var html = '';
+    if (p.w) {
+      var st = '<div class="stamps">' + p.w.map(function(x, i){ var lvl = x ? x[1] + x[2] : 0; return '<div class="s">' + stamp(i+1, lvl) + '</div>'; }).join("") + '</div>';
+      var leg = '<div class="legend"><span>'+stamp("",2)+'passi + foto</span><span>'+stamp("",1)+'uno dei due</span></div>';
+      html += '<div class="card"><p class="ttl">I tuoi timbri</p>' + st + leg + '</div>';
+      var conPassi = p.w.filter(function(x){ return x && x[0]; });
+      if (conPassi.length >= 2) {
+        var best = Math.max.apply(null, conPassi.map(function(x){ return x[0]; }));
+        var head = p.obiettivo
+          ? '<span>Partenza<br><b>'+(p.partenza ? fmt(p.partenza) : '—')+'</b></span><span style="text-align:center;color:var(--rose)">Obiettivo<br><b>'+fmt(p.obiettivo)+'</b></span><span style="text-align:right">La tua settimana migliore<br><b>'+fmt(best)+'</b></span>'
+          : '<span>La tua settimana migliore<br><b>'+fmt(best)+'</b></span>';
+        html += '<div class="card chart"><p class="ttl">I tuoi passi</p><div class="steps-head">'+head+'</div>' + chart(p) + '<p class="chart-note">' + (p.nota_passi ? esc(p.nota_passi) : (p.obiettivo ? 'La linea tratteggiata è il tuo obiettivo. In verde le settimane in cui l\'hai raggiunto.' : 'La media dei passi delle settimane in cui hai mandato lo screen.')) + '</p></div>';
+      }
+    }
+    html += '<div class="card"><p class="ttl">I miei consigli per te</p>'
+      + '<div class="tip"><b>🌿 Cosa ti porti a casa</b><p>'+esc(p.tips.casa)+'</p></div>'
+      + '<div class="tip"><b>🎄 Per le feste</b><p>'+esc(p.tips.feste)+'</p></div>'
+      + '<div class="tip"><b>☀️ Per gennaio</b><p>'+esc(p.tips.gennaio)+'</p></div></div>';
+    html += '<div class="card tools"><p class="ttl">Dal 24 dicembre al 6 gennaio</p>'
+      + '<p>🍽️ Mangia quando hai fame e fermati alla piacevole sazietà.</p>'
+      + '<p>👀 Occhiometro sul piatto, anche fuori casa.</p>'
+      + '<p>⚖️ Se un giorno vai oltre, bilancia nei pasti dopo, senza digiuni.</p>'
+      + '<p>👟 E i passi, che sotto le feste fanno bene anche all\'umore.</p></div>';
+    main.innerHTML = html;
+  }
+
+  // ---- tasto emergenze (foglio dal basso) ----
+  var sos = document.getElementById("sos"), sosIn = document.getElementById("sosIn"), sosBg = document.getElementById("sosBg"), sosBtn = document.getElementById("sosBtn");
+  function lista(){
+    sosIn.innerHTML = '<div class="sos-head"><h2 id="sosTitle">🆘 Cosa ti succede?</h2><button class="sos-x" data-chiudi aria-label="Chiudi">✕</button></div>'
+      + '<div class="sos-grid">' + EMERGENZE.map(function(m, i){ return '<button class="sos-card" data-i="'+i+'"><span class="em">'+m.e+'</span>'+esc(m.t)+'</button>'; }).join("") + '</div>'
+      + '<p class="sos-note">Dal 23 dicembre al 4 gennaio non leggo i messaggi: ti ho lasciato questo tasto apposta. Ci sentiamo a gennaio 🤍</p>';
+  }
+  function dettaglio(i){
+    var m = EMERGENZE[i], per = P && P.e && P.e[m.k], righe = (P && P.delicato && m.gd) ? m.gd : m.g;
+    sosIn.innerHTML = '<div class="sos-head"><button class="sos-back" data-lista>‹ Tutte</button><button class="sos-x" data-chiudi aria-label="Chiudi">✕</button></div>'
+      + '<h2 id="sosTitle" class="sos-t"><span class="em">'+m.e+'</span>'+esc(m.t)+'</h2>'
+      + (per ? '<div class="sos-per"><b>Per te, '+esc(P.nome)+'</b><p>'+esc(per)+'</p></div>' : '')
+      + righe.map(function(r){ return '<p class="sos-p">'+esc(r)+'</p>'; }).join("")
+      + '<p class="sos-note">Dal 23 dicembre al 4 gennaio non leggo i messaggi: ti ho lasciato questo tasto apposta. Ci sentiamo a gennaio 🤍</p>';
+    sos.scrollTop = 0;
+  }
+  function apri(){ lista(); sos.hidden = false; sosBg.hidden = false; document.body.style.overflow = "hidden"; setTimeout(function(){ var b = sosIn.querySelector(".sos-card"); if (b) b.focus(); }, 50); }
+  function chiudi(){ sos.hidden = true; sosBg.hidden = true; document.body.style.overflow = ""; sosBtn.focus(); }
+  sosBtn.addEventListener("click", apri);
+  sosBg.addEventListener("click", chiudi);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !sos.hidden) chiudi(); });
+  sosIn.addEventListener("click", function(e){
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.hasAttribute("data-chiudi")) chiudi();
+    else if (t.hasAttribute("data-lista")) lista();
+    else if (t.hasAttribute("data-i")) dettaglio(+t.getAttribute("data-i"));
+  });
+
+  window.addEventListener("hashchange", carica);
+  carica();
 })();
 </script>
 </body>
