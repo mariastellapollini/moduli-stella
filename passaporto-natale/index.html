@@ -71,7 +71,23 @@
 
   .foot{background:var(--deep);color:var(--cream);font-size:12px;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));}
   .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-  .sos-btn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:999px;background:var(--rose);color:#fff;font:700 15px 'Poppins',sans-serif;padding:13px 22px;box-shadow:0 6px 18px rgba(74,53,39,.28);cursor:pointer;}
+  .sos-btn{position:fixed;left:12px;right:12px;margin:0 auto;max-width:520px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;border:3px solid #fff;border-radius:18px;background:var(--rose);color:#fff;font:800 18px 'Poppins',sans-serif;padding:16px 18px;box-shadow:0 8px 26px rgba(169,100,122,.55);cursor:pointer;animation:pulsa 2.4s ease-in-out infinite;}
+  .sos-btn small{display:block;font-weight:500;font-size:12.5px;opacity:.92;margin-top:2px;}
+  @keyframes pulsa{0%,100%{box-shadow:0 8px 26px rgba(169,100,122,.55)}50%{box-shadow:0 8px 34px rgba(169,100,122,.9),0 0 0 6px rgba(169,100,122,.18)}}
+  @media (prefers-reduced-motion:reduce){.sos-btn{animation:none}}
+  .sos-box{background:var(--rose-soft);border:2px solid var(--rose);}
+  .sos-box-t{font-size:20px;font-weight:800;color:var(--rose);margin:0 0 6px;}
+  .sos-box p{margin:0 0 12px;}
+  .sos-box-btn{width:100%;border:0;border-radius:14px;background:var(--rose);color:#fff;font:800 16px 'Poppins',sans-serif;padding:14px;min-height:48px;cursor:pointer;}
+  .sos-box-btn:focus-visible{outline:3px solid var(--deep);outline-offset:3px;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px;}
+  .stat-grid .sb{background:var(--soft);border-radius:12px;padding:9px 11px;font-size:12.5px;color:var(--muted);line-height:1.3;}
+  .stat-grid .sb b{display:block;font-size:17px;color:var(--brown);margin-top:2px;}
+  .stat-grid .sb.rosa b{color:var(--rose);}
+  .stat-grid .sb.forte{background:var(--brown);color:#efe3d2;}
+  .stat-grid .sb.forte b{color:#fff;}
+  .stat-grid .sb.verde b{color:#4f8a2a;}
+  .stat-sub{font-size:12px;color:var(--muted);margin:0 0 10px;}
   .sos-btn:focus-visible{outline:3px solid var(--deep);outline-offset:3px;}
   .sos-bg{position:fixed;inset:0;background:rgba(74,53,39,.45);z-index:30;}
   .sos{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:88vh;overflow-y:auto;background:var(--cream);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);padding:8px 0 calc(22px + env(safe-area-inset-bottom));animation:su .22s ease-out;}
@@ -92,9 +108,8 @@
   .sos-per b{display:block;color:var(--rose);font-size:13px;margin-bottom:2px;}
   .sos-per p{margin:0;font-size:14.5px;}
   .sos-p{font-size:14.5px;margin:0 0 10px;}
-  .sos-note{font-size:12.5px;color:var(--muted);margin:16px 0 0;}
   main .wrap{padding-bottom:20px;}
-  .foot{padding-bottom:calc(80px + env(safe-area-inset-bottom)) !important;}
+  .foot{padding-bottom:calc(110px + env(safe-area-inset-bottom)) !important;}
 </style>
 </head>
 <body>
@@ -221,7 +236,7 @@
   <span>Equilibrium · Natale 2026</span>
 </div></footer>
 
-<button class="sos-btn" id="sosBtn" hidden aria-haspopup="dialog">🆘 Emergenze delle feste</button>
+<button class="sos-btn" id="sosBtn" hidden aria-haspopup="dialog">🆘 Emergenze delle feste<small>Tocca qui: un consiglio pratico per ogni emergenza</small></button>
 <div class="sos-bg" id="sosBg" hidden></div>
 <div class="sos" id="sos" role="dialog" aria-modal="true" aria-labelledby="sosTitle" hidden>
   <div class="sos-grip"></div>
@@ -311,18 +326,28 @@
     document.getElementById("sosBtn").hidden = false;
     document.title = "Il passaporto di " + p.nome + " · Natale 2026";
     hero.innerHTML = EYEBROW + '<h1>Il passaporto di ' + esc(p.nome) + '</h1><p>' + (p.w ? 'Le tue 9 settimane della challenge, i consigli che ho scritto per te e il menu di Natale.' : 'I consigli che ho scritto per te e il menu di Natale.') + ' In basso trovi il tasto 🆘 per le emergenze delle feste.</p>';
-    var html = '';
+    var html = '<div class="card sos-box"><p class="sos-box-t">🆘 Emergenze delle feste</p><p>Dal 23 dicembre al 4 gennaio non sono reperibile su WhatsApp. Per questo ti ho lasciato qui un tasto: scegli cosa ti sta succedendo e trovi un consiglio pratico, scritto per te.</p><button class="sos-box-btn" data-apri-sos>Apri le emergenze</button></div>';
     if (p.w) {
       var st = '<div class="stamps">' + p.w.map(function(x, i){ var lvl = x ? x[1] + x[2] : 0; return '<div class="s">' + stamp(i+1, lvl) + '</div>'; }).join("") + '</div>';
-      var leg = '<div class="legend"><span>'+stamp("",2)+'passi + foto</span><span>'+stamp("",1)+'uno dei due</span></div>';
+      var leg = p.obiettivo
+        ? '<div class="legend"><span>'+stamp("",2)+'obiettivo passi raggiunto + foto della sfida</span><span>'+stamp("",1)+'solo uno dei due</span></div>'
+        : '<div class="legend"><span>'+stamp("",2)+'screen dei passi + foto della sfida</span><span>'+stamp("",1)+'solo uno dei due</span></div>';
       html += '<div class="card"><p class="ttl">I tuoi timbri</p>' + st + leg + '</div>';
       var conPassi = p.w.filter(function(x){ return x && x[0]; });
       if (conPassi.length >= 2) {
         var best = Math.max.apply(null, conPassi.map(function(x){ return x[0]; }));
-        var head = p.obiettivo
-          ? '<span>Partenza<br><b>'+(p.partenza ? fmt(p.partenza) : '—')+'</b></span><span style="text-align:center;color:var(--rose)">Obiettivo<br><b>'+fmt(p.obiettivo)+'</b></span><span style="text-align:right">La tua settimana migliore<br><b>'+fmt(best)+'</b></span>'
-          : '<span>La tua settimana migliore<br><b>'+fmt(best)+'</b></span>';
-        html += '<div class="card chart"><p class="ttl">I tuoi passi</p><div class="steps-head">'+head+'</div>' + chart(p) + '<p class="chart-note">' + (p.nota_passi ? esc(p.nota_passi) : (p.obiettivo ? 'La linea tratteggiata è il tuo obiettivo. In verde le settimane in cui l\'hai raggiunto.' : 'La media dei passi delle settimane in cui hai mandato lo screen.')) + '</p></div>';
+        var da = p.media_da || 1;
+        var perMedia = p.w.filter(function(x, i){ return x && x[0] && i + 1 >= da; });
+        var media = Math.round(perMedia.reduce(function(s, x){ return s + x[0]; }, 0) / perMedia.length);
+        var box = function(l, v, c){ return '<div class="sb'+(c ? ' '+c : '')+'"><span>'+l+'</span><b>'+v+'</b></div>'; };
+        var head = '<div class="stat-grid">';
+        if (p.partenza) head += box('Partenza', fmt(p.partenza) + ' passi');
+        if (p.obiettivo) head += box('Obiettivo', fmt(p.obiettivo) + ' passi', 'rosa');
+        head += box(da > 1 ? 'La tua media dalla settimana ' + da : 'La tua media nella challenge', fmt(media) + ' passi', 'forte');
+        if (p.partenza) { var inc = Math.round((media - p.partenza) / p.partenza * 100); head += box('Rispetto all\'inizio', (inc >= 0 ? '+' : '') + inc + '%', inc > 0 ? 'verde' : ''); }
+        head += box('La tua settimana migliore', fmt(best) + ' passi');
+        head += '</div><p class="stat-sub">' + (da > 1 ? 'Media calcolata dalla settimana ' + da + ', senza tutore, sulle ' + perMedia.length + ' settimane con lo screen dei passi.' : 'Media calcolata sulle ' + perMedia.length + ' settimane in cui hai mandato lo screen dei passi.') + '</p>';
+        html += '<div class="card chart"><p class="ttl">I tuoi passi</p>'+head+'' + chart(p) + '<p class="chart-note">' + (p.nota_passi ? esc(p.nota_passi) : (p.obiettivo ? 'La linea tratteggiata è il tuo obiettivo. In verde le settimane in cui l\'hai raggiunto.' : 'La media dei passi delle settimane in cui hai mandato lo screen.')) + '</p></div>';
       }
     }
     html += '<div class="card"><p class="ttl">I miei consigli per te</p>'
@@ -341,21 +366,20 @@
   var sos = document.getElementById("sos"), sosIn = document.getElementById("sosIn"), sosBg = document.getElementById("sosBg"), sosBtn = document.getElementById("sosBtn");
   function lista(){
     sosIn.innerHTML = '<div class="sos-head"><h2 id="sosTitle">🆘 Cosa ti succede?</h2><button class="sos-x" data-chiudi aria-label="Chiudi">✕</button></div>'
-      + '<div class="sos-grid">' + EMERGENZE.map(function(m, i){ return '<button class="sos-card" data-i="'+i+'"><span class="em">'+m.e+'</span>'+esc(m.t)+'</button>'; }).join("") + '</div>'
-      + '<p class="sos-note">Dal 23 dicembre al 4 gennaio non leggo i messaggi: ti ho lasciato questo tasto apposta. Ci sentiamo a gennaio 🤍</p>';
+      + '<div class="sos-grid">' + EMERGENZE.map(function(m, i){ return '<button class="sos-card" data-i="'+i+'"><span class="em">'+m.e+'</span>'+esc(m.t)+'</button>'; }).join("") + '</div>';
   }
   function dettaglio(i){
     var m = EMERGENZE[i], per = P && P.e && P.e[m.k], righe = (P && P.delicato && m.gd) ? m.gd : m.g;
     sosIn.innerHTML = '<div class="sos-head"><button class="sos-back" data-lista>‹ Tutte</button><button class="sos-x" data-chiudi aria-label="Chiudi">✕</button></div>'
       + '<h2 id="sosTitle" class="sos-t"><span class="em">'+m.e+'</span>'+esc(m.t)+'</h2>'
       + (per ? '<div class="sos-per"><b>Per te, '+esc(P.nome)+'</b><p>'+esc(per)+'</p></div>' : '')
-      + righe.map(function(r){ return '<p class="sos-p">'+esc(r)+'</p>'; }).join("")
-      + '<p class="sos-note">Dal 23 dicembre al 4 gennaio non leggo i messaggi: ti ho lasciato questo tasto apposta. Ci sentiamo a gennaio 🤍</p>';
+      + righe.map(function(r){ return '<p class="sos-p">'+esc(r)+'</p>'; }).join("");
     sos.scrollTop = 0;
   }
   function apri(){ lista(); sos.hidden = false; sosBg.hidden = false; document.body.style.overflow = "hidden"; setTimeout(function(){ var b = sosIn.querySelector(".sos-card"); if (b) b.focus(); }, 50); }
   function chiudi(){ sos.hidden = true; sosBg.hidden = true; document.body.style.overflow = ""; sosBtn.focus(); }
   sosBtn.addEventListener("click", apri);
+  main.addEventListener("click", function(e){ if (e.target.closest("[data-apri-sos]")) apri(); });
   sosBg.addEventListener("click", chiudi);
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !sos.hidden) chiudi(); });
   sosIn.addEventListener("click", function(e){
